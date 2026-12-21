@@ -1,0 +1,42 @@
+# Decisões e o que deu errado
+
+Um registro por onda. As escolhas de tecnologia, com alternativas e medições, estão em [tecnologias](03-stack.md).
+
+## Onda 1: leitura do PDF
+
+### Decisões
+
+| Decidi | Em vez de | Por quê |
+| --- | --- | --- |
+| Reconhecer títulos e itens pelo negrito | Usar só o texto da linha | "S-2200" e "1.2" aparecem o tempo todo como citação no meio das frases. O negrito separa título de citação. |
+| Aceitar número sem negrito quando ele é o próximo da sequência, começa uma frase e a linha anterior não termina citando um item | Exigir negrito sempre | O manual deixa cerca de 95 itens por versão sem negrito, quase todos no terceiro nível. |
+| Tratar cada termo do glossário como um item | Deixar o glossário como um texto único | Uma pergunta sobre "agentes nocivos" deve citar a definição, e não um anexo de cinco páginas. |
+| Transformar cada linha de tabela em `célula \| célula` | Descartar tabelas ou guardar imagens | O texto continua pesquisável e fica no item em que a tabela aparece. |
+| Identificar item repetido por número e página | Usar só o número | O próprio manual repete números: `S-1202` 9 e 9.1, e `S-2500` 2.1. |
+| Usar a edição limpa da versão 05.2025 | Usar a edição "com marcações" | A limpa não traz os destaques das mudanças. |
+| Conferir o SHA-256 do PDF ao baixar | Confiar no link | Se o governo trocar o arquivo, o gabarito pode deixar de valer. O comando para e avisa. |
+| Não guardar no repositório o PDF nem o texto lido | Publicar os dados prontos | A licença CC BY-ND não permite distribuir versão modificada. |
+| Pular no CI os testes que usam os PDFs | Baixar os PDFs a cada execução | O CI não depende do site do governo. Esses testes rodam na máquina de quem baixou o manual. |
+
+### O que deu errado
+
+| Problema | Como apareceu | Correção |
+| --- | --- | --- |
+| 23 títulos de evento não foram reconhecidos | A contagem não batia com o sumário | O travessão do título não está em negrito. A leitura passou a ignorar pontuação nessa conta. |
+| "1 - Produtor" e "1.146/70" viraram itens | Quebras na numeração | A regra do número ficou mais estrita, com teste para cada caso. |
+| Itens com o número sozinho na linha, antes de uma tabela, sumiram | Quebras na numeração do `S-1260` e do `S-5003` | A regra passou a aceitar o número sozinho. |
+| Itens sem negrito foram engolidos pelo item anterior | Uma frase do gabarito, no `S-1020` 1.4.1, não foi encontrada | Entrou a segunda regra da tabela acima. |
+| A primeira versão dessa regra ainda perdia itens | Revisão da lista de números que ficaram dentro de outros itens | A regra exigia ponto final na linha anterior, mas títulos não têm ponto. Agora ela olha se a linha anterior cita um item. |
+| Glossário e Anexo II ficaram dentro do `S-8299`, o último evento | O último item do evento tinha mais de 2.400 palavras | Os anexos viraram seções próprias. |
+
+O teste do sumário não pegou os dois últimos problemas, porque todos os eventos estavam lá. Eles só apareceram olhando o tamanho dos itens e o que ficou dentro deles.
+
+### Conferência visual
+
+Sorteei 30 itens das duas versões (`uv run python -m assistente sortear 30 --semente 7`). O Claude comparou o texto lido com a imagem do começo e do fim de cada item no PDF. Os 30 tinham início, fim e seção corretos.
+
+### Limites conhecidos
+
+- Tabelas com células mescladas ou cabeçalho em mais de uma linha podem sair desalinhadas.
+- Alguns itens são longos. O maior tem cerca de 3.400 palavras (`S-1200` 5.1, versão 13.2026). A divisão em trechos é assunto da onda 2.
+- As regras foram feitas para este manual. Outro PDF exigiria novas regras.

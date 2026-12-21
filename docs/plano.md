@@ -43,12 +43,12 @@ flowchart LR
 
 **Aceite**
 
-- [ ] Todos os eventos do sumário são encontrados nas duas versões.
-- [ ] Os dois blocos do `S-2500` ficam separados.
-- [ ] As frases do gabarito de desenvolvimento caem no item e na página indicados: 100%.
-- [ ] Em 30 itens sorteados, pelo menos 28 têm início, fim e seção corretos.
-- [ ] Frases que atravessam páginas saem inteiras, sem o número da página no meio.
-- [ ] As tabelas são listadas, e o relatório diz como cada uma foi tratada.
+- [x] Todos os eventos do sumário são encontrados nas duas versões.
+- [x] Os dois blocos do `S-2500` ficam separados.
+- [x] As frases do gabarito de desenvolvimento caem no item e na página indicados: 100%.
+- [x] Em 30 itens sorteados, pelo menos 28 têm início, fim e seção corretos.
+- [x] Frases que atravessam páginas saem inteiras, sem o número da página no meio.
+- [x] As tabelas são listadas, e o relatório diz como cada uma foi tratada.
 
 **Se falhar:** testar o Docling por no máximo uma rodada. Se também falhar, citar seção e página, sem o item, e rever a especificação com você antes de seguir.
 
