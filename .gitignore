@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# PDFs do eSocial e texto processado: a licença CC BY-ND não permite redistribuir versões modificadas
+dados/

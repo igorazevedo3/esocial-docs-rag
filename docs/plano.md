@@ -1,0 +1,141 @@
+# Plano em ondas
+
+21/12/2026. Aprovado por Igor. Uma onda por vez, cada uma em uma branch e uma PR. Igor faz o merge.
+
+## Regras de toda onda
+
+1. Critérios de aceite escritos na PR antes do código.
+2. Testes primeiro, depois o código mínimo.
+3. `./scripts/verify.sh` e CI passando: lint, tipos e testes, sem chamar o LLM.
+4. A PR explica cada parte em linguagem simples e traz um roteiro de teste manual.
+5. Decisões e erros vão para `docs/decisoes.md`.
+6. A próxima onda só começa depois do merge e do seu sinal.
+
+## Visão geral
+
+```mermaid
+flowchart LR
+    o1[1. Prova de risco<br/>ler o PDF] --> o2[2. Índice e<br/>busca]
+    o2 --> o3[3. Medir a<br/>busca]
+    o3 --> o4[4. Resposta<br/>com citação]
+    o4 --> o5[5. Agentic e<br/>medir a resposta]
+    o5 --> o6[6. API e<br/>página]
+    o6 --> o7[7. Lançamento]
+    o7 -.-> o8[8. Ao vivo<br/>primeiro corte]
+```
+
+| Onda | Branch | Sua parte |
+| --- | --- | --- |
+| 1 | `onda/1-leitura` | Conferir 10 itens contra o PDF |
+| 2 | `onda/2-busca` | Fazer buscas no terminal |
+| 3 | `onda/3-evals-busca` | Ler a matriz e escolher a busca |
+| 4 | `onda/4-resposta` | Fazer perguntas e abrir os links |
+| 5 | `onda/5-agentic` | Conferir 15 notas do juiz |
+| 6 | `onda/6-pagina` | Usar a página e rodar o Docker |
+| 7 | `onda/7-lancamento` | Entregar as reservadas, confirmar travas, publicar |
+| 8 | `onda/8-ao-vivo` | Configurar Supabase e limite de gasto |
+
+## Onda 1: prova de risco
+
+**Dúvida a resolver:** dá para reconhecer seção, bloco e item no PDF com qualidade suficiente para citar?
+
+**Entrega:** coleta dos PDFs com conferência de hash, leitura com pdfplumber, limpeza e lista de itens com etiquetas. Inclui o teste do gabarito e a estrutura inicial do repositório com CI.
+
+**Aceite**
+
+- [ ] Todos os eventos do sumário são encontrados nas duas versões.
+- [ ] Os dois blocos do `S-2500` ficam separados.
+- [ ] As frases do gabarito de desenvolvimento caem no item e na página indicados: 100%.
+- [ ] Em 30 itens sorteados, pelo menos 28 têm início, fim e seção corretos.
+- [ ] Frases que atravessam páginas saem inteiras, sem o número da página no meio.
+- [ ] As tabelas são listadas, e o relatório diz como cada uma foi tratada.
+
+**Se falhar:** testar o Docling por no máximo uma rodada. Se também falhar, citar seção e página, sem o item, e rever a especificação com você antes de seguir.
+
+## Onda 2: índice e busca
+
+**Entrega:** os dois chunkings, Postgres com pgvector, BM25, fusão RRF e um comando que mostra a posição de cada trecho em cada etapa.
+
+**Aceite**
+
+- [ ] Indexar duas vezes não duplica trechos.
+- [ ] Filtro por versão nunca devolve trecho da outra.
+- [ ] Buscar `{qtdHrsSem}` e `S-2206` pelo BM25 traz trechos com esses termos.
+- [ ] A fusão reproduz o exemplo do [desenho](02-desenho.md).
+- [ ] `docker compose up` sobe o banco e indexa com uma chave.
+
+## Onda 3: medir a busca
+
+**Entrega:** recall@k e MRR, os dois rerankers, a escolha entre os embeddings `small` e `large` e a matriz de 10 linhas.
+
+**Aceite**
+
+- [ ] As métricas têm testes com resultados calculados à mão.
+- [ ] Cada linha traz qualidade, latência e custo, com data e configuração.
+- [ ] Cada fonte perdida aponta a etapa culpada: leitura, busca ou ordenação.
+- [ ] Os tempos dos rerankers são medidos um por vez.
+
+**Espera prevista:** o mLateOn pode levar até 46 minutos para indexar tudo nesta máquina. Acontece uma vez, e o resultado fica guardado.
+
+## Onda 4: resposta com citação
+
+**Entrega:** o fluxo no LangGraph com os finalistas ingênuo e reranker, a conferência de citações, a recusa e o Langfuse opcional.
+
+**Aceite**
+
+- [ ] Citação com frase inexistente é barrada em teste.
+- [ ] Versão fora da base devolve `versao_nao_coberta`.
+- [ ] Falha do LLM vira mensagem clara, sem resposta pela metade.
+- [ ] Custo e tokens ficam registrados por pergunta.
+
+## Onda 5: agentic e medir a resposta
+
+**Entrega:** a decisão de buscar de novo, uma busca por versão nas comparações, o Ragas, o juiz e a comparação dos três finalistas.
+
+**Aceite**
+
+- [ ] Nunca há mais de uma busca extra, e um teste garante isso.
+- [ ] Você conferiu 15 notas do juiz, com pelo menos 13 concordâncias.
+- [ ] A vencedora sai da regra escrita na especificação.
+- [ ] O relatório mostra em quais tipos de pergunta o agentic ganha e perde.
+
+## Onda 6: API e página
+
+**Entrega:** FastAPI, página em Streamlit com diagnóstico, execuções gravadas e Docker completo. **Você aprova um protótipo antes do código da página**, lição do Metric Investigator.
+
+**Aceite**
+
+- [ ] CLI, API e página dão a mesma resposta para a mesma execução gravada.
+- [ ] O diagnóstico mostra a posição em cada etapa.
+- [ ] Um clone limpo funciona seguindo só o README.
+
+## Onda 7: lançamento
+
+**Entrega:** rodada reservada, README em PT-BR e inglês, licença, página pública com execuções gravadas.
+
+**Aceite**
+
+- [ ] Configuração congelada em commit antes da rodada reservada.
+- [ ] Metas e travas atendidas.
+- [ ] Todo número do README aponta para um resultado salvo.
+- [ ] Fonte, licença do manual e autoria com IA declaradas.
+
+## Onda 8: pergunta ao vivo
+
+Primeira da lista de cortes. Entra só depois do lançamento.
+
+**Aceite**
+
+- [ ] Limite por visitante e teto diário funcionando, com teste.
+- [ ] Limite rígido de gasto ligado na OpenAI.
+- [ ] Com o banco fora do ar, as execuções gravadas continuam abrindo.
+
+## Prazo
+
+| Dia | Ondas | O que decide o ritmo |
+| --- | --- | --- |
+| 22/12 | 1 a 4 | Sua revisão, seus merges e a indexação do mLateOn |
+| 23/12 | 5 a 7 | Conferência do juiz, protótipo da página e rodada reservada |
+| Depois | 8 | Contas externas |
+
+**Confiança: baixa.** O plano supõe que você responda a cada PR em pouco tempo, nos dois dias em que o contract-extractor também fecha. Uma trava acionada na onda 7 já estoura a data. Nesse caso, o prazo cede, e as travas ficam.

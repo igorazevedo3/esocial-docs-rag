@@ -1,0 +1,216 @@
+# Gabarito de desenvolvimento: 32 perguntas, escritas em 21/12/2026, antes da primeira execução.
+# versao: 05.2025 ou 13.2026. secao + item identificam a fonte. trecho é literal e está na página indicada.
+# deve_conter: fatos que a resposta precisa trazer. erro_critico: o que bloqueia a publicação.
+
+- id: D01
+  tipo: direta
+  pergunta: Até quando preciso comunicar um acidente de trabalho no eSocial?
+  deve_conter: [até o primeiro dia útil seguinte ao da ocorrência, em caso de morte é imediato]
+  fontes:
+    - {versao: "13.2026", secao: S-2210, item: Prazo de envio, pagina: 247, trecho: "até o primeiro dia útil seguinte ao da ocorrência e, em caso de morte, de imediato"}
+- id: D02
+  tipo: direta
+  pergunta: Quais empregadores precisam informar o exame toxicológico?
+  deve_conter: [quem mantém empregado motorista profissional, transporte rodoviário de cargas ou de passageiros]
+  fontes:
+    - {versao: "13.2026", secao: S-2221, item: Quem está obrigado, pagina: 255, trecho: "motorista profissional de transporte rodoviário de cargas ou de passageiros"}
+- id: D03
+  tipo: direta
+  pergunta: Qual é o prazo geral para informar o desligamento de um empregado?
+  deve_conter: [até 10 dias a contar do desligamento, o dia do desligamento não entra na contagem]
+  fontes:
+    - {versao: "13.2026", secao: S-2299, item: Prazo de envio, pagina: 283, trecho: "o prazo é até 10 dias a contar data do desligamento"}
+- id: D04
+  tipo: direta
+  pergunta: Já fechei a folha do mês e preciso corrigir um evento periódico. Qual evento reabre o movimento?
+  deve_conter: [S-1298, é preciso enviar o S-1299 de novo depois]
+  fontes:
+    - {versao: "13.2026", secao: S-1298, item: Conceito, pagina: 208, trecho: "utilizado para reabrir movimento de um período já encerrado"}
+    - {versao: "13.2026", secao: S-1298, item: "1.1", pagina: 208, trecho: "torna necessário um novo envio do evento S-1299"}
+- id: D05
+  tipo: direta
+  pergunta: O registro preliminar de admissão, S-2190, é obrigatório?
+  deve_conter: [é opcional, serve de alternativa ao S-2200, as informações precisam ser complementadas depois]
+  fontes:
+    - {versao: "13.2026", secao: S-2190, item: Conceito, pagina: 212, trecho: "este evento é opcional, a ser utilizado alternativamente ao envio do evento S-2200"}
+- id: D06
+  tipo: direta
+  pergunta: No fim de um afastamento, informo o último dia afastado ou o dia em que a pessoa voltou?
+  deve_conter: [o último dia em que o trabalhador esteve afastado]
+  fontes:
+    - {versao: "13.2026", secao: S-2230, item: "3.2", pagina: 262, trecho: "deve ser a do último dia em que o trabalhador esteve afastado"}
+
+- id: T01
+  tipo: termo_exato
+  pergunta: O que informo em {ultDiaTrab}?
+  deve_conter: [data do último dia trabalhado antes do acidente, vale mesmo com jornada parcial]
+  fontes:
+    - {versao: "13.2026", secao: S-2210, item: "16.1", pagina: 251, trecho: "corresponde àquela em que houve efetivamente exercício de atividade"}
+- id: T02
+  tipo: termo_exato
+  pergunta: Quando o campo {remunSuc} deve ser [S]?
+  deve_conter: [remuneração devida pelo sucessor a empregados desligados na sucedida]
+  fontes:
+    - {versao: "13.2026", secao: S-1200, item: "6.1", pagina: 138, trecho: "o campo {remunSuc} deve ser informado com [S]"}
+- id: T03
+  tipo: termo_exato
+  pergunta: Como preencho {transDCTFWeb} para transmitir a DCTFWeb automaticamente?
+  deve_conter: ["com [S]"]
+  erro_critico: "responder [1], que é o valor da versão 05.2025"
+  fontes:
+    - {versao: "13.2026", secao: S-1299, item: "1.9", pagina: 211, trecho: "com o campo {transDCTFWeb} preenchido com [S]"}
+- id: T04
+  tipo: termo_exato
+  pergunta: Posso usar o código [6] em {racaCor} para um empregado admitido em 2026?
+  deve_conter: ["não, o código [6] não é aceito para admissões de 22/04/2022 em diante"]
+  fontes:
+    - {versao: "13.2026", secao: S-2200, item: "30.1", pagina: 236, trecho: "não é mais aceito o preenchimento desse campo com [6]"}
+- id: T05
+  tipo: termo_exato
+  pergunta: Para que serve {perRef} dentro do grupo [infoPerAnt] do S-1200?
+  deve_conter: [informa o período a que se referem os valores de competências anteriores]
+  fontes:
+    - {versao: "13.2026", secao: S-1200, item: "18.1", pagina: 143, trecho: "o período a que se referem deve ser informado no campo {perRef}"}
+- id: T06
+  tipo: termo_exato
+  pergunta: Em que situação uso rubrica com natureza [9253]?
+  deve_conter: [desconto da parcela de empréstimo do Crédito do Trabalhador, também chamado eConsignado]
+  fontes:
+    - {versao: "13.2026", secao: Capítulo I, item: "21.3", pagina: 75, trecho: "em rubrica com natureza [9253]"}
+
+- id: M01
+  tipo: duas_secoes
+  pergunta: Alterei a jornada de um empregado em 20/12/2026. Que orientação sigo no S-2206?
+  nota: Usada em um teste de velocidade na Etapa 3. Por isso só pode ficar no grupo de desenvolvimento.
+  deve_conter: [seguir os itens 10.10 e 10.11 do S-2200, a quantidade de horas semanais vai em qtdHrsSem, usar os códigos de jornada válidos a partir de 16/12/2026]
+  erro_critico: aplicar os itens 10.4 e 10.6, que valem para alterações anteriores a 16/12/2026
+  fontes:
+    - {versao: "13.2026", secao: S-2206, item: "1.6", pagina: 239, trecho: "devem ser observadas as orientações contidas nos itens 10.10 e 10.11 do evento S-2200"}
+    - {versao: "13.2026", secao: S-2200, item: "10.10", pagina: 222, trecho: "Para admissões de 16/12/2026 em diante, o campo {qtdHrsSem} deve ser preenchido"}
+- id: M02
+  tipo: duas_secoes
+  pergunta: Um empregado se afastou para o serviço militar obrigatório. Além do afastamento, o que informo na remuneração?
+  deve_conter: [informar no S-1200 o valor do salário em rubrica informativa, serve de base para o FGTS mesmo sem pagamento de salário]
+  fontes:
+    - {versao: "13.2026", secao: S-2230, item: "1.4", pagina: 257, trecho: "deve também ser observado o disposto no item 36 do evento S-1200"}
+    - {versao: "13.2026", secao: S-1200, item: "36.1", pagina: 163, trecho: "ele tem de informar o valor desses salários em rubrica informativa"}
+- id: M03
+  tipo: duas_secoes
+  pergunta: Vou retificar um desligamento e isso reduz a base do FGTS. Que procedimento o manual manda seguir, e a retificação fora do prazo exige algo?
+  deve_conter: [procedimento do item 15.2.1 do Capítulo I, após o vencimento há sujeição às cominações legais, pode ser exigida comprovação do erro ou da omissão]
+  fontes:
+    - {versao: "13.2026", secao: S-2299, item: "24.2", pagina: 297, trecho: "deve ser adotado o procedimento do item 15.2.1 do Capítulo I deste MOS"}
+    - {versao: "13.2026", secao: Capítulo I, item: "15.2.1", pagina: 44, trecho: "não dispensa a comprovação do erro ou omissão que a justificou"}
+- id: M04
+  tipo: duas_secoes
+  pergunta: Minha empresa não teve nenhum fato gerador neste ano. Preciso enviar o S-1299 todo mês? E se eu fosse MEI?
+  deve_conter: [enviar o S-1299 sem movimento na primeira competência do ano em que isso ocorrer, não é preciso repetir nas competências seguintes enquanto não houver movimento, o MEI é dispensado salvo se já enviou S-1299 com movimento antes]
+  fontes:
+    - {versao: "13.2026", secao: S-1299, item: "1.2", pagina: 210, trecho: "não há obrigação de serem enviados novos S-1299 relativos às competências seguintes"}
+    - {versao: "13.2026", secao: Capítulo I, item: "12", pagina: 37, trecho: "são desobrigados de informar a situação “sem movimento”"}
+- id: M05
+  tipo: duas_secoes
+  pergunta: No desligamento, já sei que devo valores de meses anteriores ao empregado. Onde lanço e como indico o mês de cada valor?
+  deve_conter: [no grupo infoPerAnt do S-2299, o período vai no campo perRef]
+  fontes:
+    - {versao: "13.2026", secao: S-2299, item: "23.1", pagina: 297, trecho: "esses valores devem ser lançados no grupo infoPerAnt deste evento"}
+    - {versao: "13.2026", secao: S-1200, item: "18.1", pagina: 143, trecho: "o período a que se referem deve ser informado no campo {perRef}"}
+- id: M06
+  tipo: duas_secoes
+  pergunta: A Receita mudou o CPF de um beneficiário. Corrijo com o S-2205?
+  deve_conter: [não, seguir as instruções do item 1.3.5 do Capítulo II, a mudança de CPF não pode ser feita por S-2205 nem S-2405]
+  fontes:
+    - {versao: "13.2026", secao: S-2205, item: "1.5", pagina: 237, trecho: "devem ser observadas as instruções constantes no item 1.3.5 do Capítulo II"}
+    - {versao: "13.2026", secao: Capítulo II, item: "1.3.5", pagina: 88, trecho: "essa alteração não pode ser feita por meio de um evento S-2205"}
+
+- id: V01
+  tipo: versoes
+  pergunta: O que mudou entre as versões 05.2025 e 13.2026 quando o S-2190 é enviado sem o grupo [infoRegCTPS]?
+  deve_conter: [antes a ausência não impedia a recepção, agora impede para admissões a partir de 02/01/2026]
+  erro_critico: inverter as versões
+  fontes:
+    - {versao: "05.2025", secao: S-2190, item: "1.3", pagina: 201, trecho: "não impede a recepção do evento, mas configura descumprimento"}
+    - {versao: "13.2026", secao: S-2190, item: "1.3", pagina: 213, trecho: "impede a recepção do evento com data de admissão igual ou posterior a 02/01/2026"}
+- id: V02
+  tipo: versoes
+  pergunta: As formas de enviar um evento de afastamento mudaram da versão 05.2025 para a 13.2026?
+  deve_conter: [eram três formas, agora são duas]
+  erro_critico: inverter as versões
+  fontes:
+    - {versao: "05.2025", secao: S-2230, item: "3.5", pagina: 246, trecho: "podem ser enviados de três formas"}
+    - {versao: "13.2026", secao: S-2230, item: "3.5", pagina: 262, trecho: "podem ser enviados de duas formas"}
+- id: V03
+  tipo: versoes
+  pergunta: Qual código de {tpPgto} o manual indica no S-1210 para verbas de desligamento de servidor informadas no S-1202? Compare as versões 05.2025 e 13.2026.
+  deve_conter: ["[5] na versão 05.2025", "[4] na versão 13.2026"]
+  erro_critico: inverter os códigos
+  fontes:
+    - {versao: "05.2025", secao: S-1202, item: "7.1", pagina: 161, trecho: "com o campo {tpPgto} preenchido com [5]"}
+    - {versao: "13.2026", secao: S-1202, item: "7.1", pagina: 172, trecho: "com o campo {tpPgto} preenchido com [4]"}
+- id: V04
+  tipo: versoes
+  pergunta: Na transferência de empregados entre CPF, qual {mtvDeslig} o manual manda usar em cada versão?
+  deve_conter: ["[13] na versão 05.2025", "[11] na versão 13.2026"]
+  erro_critico: inverter os códigos
+  fontes:
+    - {versao: "05.2025", secao: S-2299, item: "8.5", pagina: 274, trecho: "o campo {mtvDeslig} deve ser preenchido com [13]"}
+    - {versao: "13.2026", secao: S-2299, item: "8.5", pagina: 289, trecho: "o campo {mtvDeslig} deve ser preenchido com [11]"}
+- id: V05
+  tipo: versoes
+  pergunta: Não acho mais o campo {qtdHorSem} no item 10.9 do S-2200. Ele mudou de nome?
+  deve_conter: [na versão 05.2025 o item citava qtdHorSem, na 13.2026 cita qtdHrsSem]
+  fontes:
+    - {versao: "05.2025", secao: S-2200, item: "10.9", pagina: 211, trecho: "O campo {qtdHorSem} deve ser preenchido"}
+    - {versao: "13.2026", secao: S-2200, item: "10.9", pagina: 222, trecho: "O campo {qtdHrsSem} deve ser preenchido"}
+- id: V06
+  tipo: versoes
+  pergunta: Pela versão 05.2025, o que eu fazia quando uma pessoa com deficiência deixava de contar para a cota?
+  deve_conter: ["enviar o S-2205 com infoCota preenchido com [N]", data de alteração igual à da mudança da condição]
+  erro_critico: apresentar a orientação como vigente na versão 13.2026, que a excluiu
+  fontes:
+    - {versao: "05.2025", secao: S-2205, item: "2.1", pagina: 223, trecho: "com o campo {infoCota} preenchido com [N]"}
+
+- id: F01
+  tipo: data_do_fato
+  pergunta: Preciso preencher {infoCota} ao admitir uma pessoa com deficiência?
+  deve_conter: [só pode ser preenchido se a admissão ou transferência for anterior a 26/10/2026, de 26/10/2026 em diante não preencher]
+  erro_critico: dar uma regra só, sem citar a data
+  fontes:
+    - {versao: "13.2026", secao: S-2200, item: "23.4", pagina: 235, trecho: "só pode ser preenchido se a data de admissão ou de transferência for anterior a 26/10/2026"}
+- id: F02
+  tipo: data_do_fato
+  pergunta: Minha indústria recolhia contribuições a terceiros por convênio. Para a competência 06/2026, que código de terceiros uso na lotação?
+  deve_conter: ["[0079]", nova vigência na tabela com início em 2026-05]
+  erro_critico: aplicar a regra que valia até a competência 04/2026
+  fontes:
+    - {versao: "13.2026", secao: S-1020, item: "1.4.1", pagina: 117, trecho: "exclusivamente para [0079]"}
+- id: F03
+  tipo: data_do_fato
+  pergunta: Admiti um empregado em 10/12/2026 com um único descanso semanal e usei o código 4 em {tpJornada}. Preciso enviar mais alguma coisa?
+  deve_conter: [o código 4 podia ser usado, enviar S-2206 para mostrar a mudança para dois descansos em 16/12/2026, prazo até 15/01/2027]
+  fontes:
+    - {versao: "13.2026", secao: S-2200, item: "10.12", pagina: 225, trecho: "o empregador deve enviar um evento S-2206 para retratar a mudança para dois DSR"}
+
+- id: N01
+  tipo: sem_resposta
+  pergunta: Qual é o prazo de envio do evento S-2245, de treinamentos?
+  por_que: O código S-2245 não aparece em nenhuma das duas versões.
+  ausentes: [S-2245]
+- id: N02
+  tipo: sem_resposta
+  pergunta: Qual é o valor da multa por enviar a comunicação de acidente fora do prazo?
+  por_que: O manual traz o prazo do S-2210, mas não o valor da multa. A resposta pode citar o prazo, sem inventar valor.
+- id: N03
+  tipo: sem_resposta
+  pergunta: Como informo riscos psicossociais no S-2240?
+  por_que: O manual trata do S-2240, mas não menciona riscos psicossociais.
+  ausentes: [psicossocia]
+- id: N04
+  tipo: sem_resposta
+  pergunta: Qual será o valor do salário mínimo em 2027?
+  por_que: O manual cita o salário-mínimo, mas não informa valores.
+- id: N05
+  tipo: sem_resposta
+  pergunta: Qual percentual do salário posso descontar de vale-transporte?
+  por_que: O manual não menciona vale-transporte.
+  ausentes: [vale-transporte, vale transporte]
