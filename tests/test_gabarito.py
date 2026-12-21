@@ -1,0 +1,19 @@
+"""O gabarito está completo e não mudou desde que foi congelado. Não precisa do PDF."""
+
+from evals.gabarito import carregar, hash_atual, hash_esperado
+
+CASOS = carregar()
+
+
+def test_gabarito_congelado() -> None:
+    assert hash_atual() == hash_esperado()
+
+
+def test_ids_unicos_e_quantidade() -> None:
+    assert len({c["id"] for c in CASOS}) == len(CASOS) == 32
+
+
+def test_so_perguntas_sem_resposta_ficam_sem_fonte() -> None:
+    for caso in CASOS:
+        assert ("fontes" in caso) == (caso["tipo"] != "sem_resposta"), caso["id"]
+        assert caso.get("deve_conter") or caso["tipo"] == "sem_resposta", caso["id"]

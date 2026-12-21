@@ -20,8 +20,8 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.mypy]
 strict = true
-files = ["assistente"]
+files = ["assistente", "evals"]
 
 [[tool.mypy.overrides]]
-module = ["pdfplumber.*"]
+module = ["pdfplumber.*", "yaml.*"]
 ignore_missing_imports = true
