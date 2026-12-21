@@ -11,6 +11,15 @@ permissions:
 jobs:
   verificar:
     runs-on: ubuntu-latest
+    services:
+      banco:
+        image: pgvector/pgvector:1.0.0-pg17
+        env:
+          POSTGRES_USER: esocial
+          POSTGRES_PASSWORD: esocial
+          POSTGRES_DB: esocial
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1 -U esocial" --health-interval 2s --health-retries 30
     steps:
       - uses: actions/checkout@v6
         with:
@@ -20,3 +29,15 @@ jobs:
           version: "0.12.16"
       - run: uv sync --frozen
       - run: ./scripts/verify.sh
+
+  # Sem chave, o app deve subir, falar com o banco e explicar o que falta.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker compose build
+      - run: |
+          docker compose run --rm app indexar 2>&1 | tee saida.txt || true
+          grep "Falta a OPENAI_API_KEY" saida.txt
