@@ -40,3 +40,24 @@ Sorteei 30 itens das duas versões (`uv run python -m assistente sortear 30 --se
 - Tabelas com células mescladas ou cabeçalho em mais de uma linha podem sair desalinhadas.
 - Alguns itens são longos. O maior tem cerca de 3.400 palavras (`S-1200` 5.1, versão 13.2026). A divisão em trechos é assunto da onda 2.
 - As regras foram feitas para este manual. Outro PDF exigiria novas regras.
+
+## Onda 2: índice e busca
+
+### Decisões
+
+| Decidi | Em vez de | Por quê |
+| --- | --- | --- |
+| Trechos de até 300 palavras nos dois cortes, com 50 repetidas no corte por tamanho | Tamanhos diferentes para cada corte | Com o mesmo teto, a comparação mede onde se corta, e não quanto texto cabe. Os números são um ponto de partida comum, sem medição. |
+| Título sozinho vira cabeçalho dos itens de dentro dele | Um trecho por item, sempre | Cerca de 500 itens por versão são só um título. Como trecho, apareceriam na busca sem responder nada. |
+| O corte por tamanho não recebe cabeçalho | Dar o cabeçalho aos dois | Ele é a linha de base. O cabeçalho é parte do que o corte por item oferece. |
+| O id do trecho é calculado a partir do conteúdo | Numerar em sequência | Indexar de novo não duplica nem paga de novo. Se um item muda, só ele é refeito. |
+| Vetores em uma tabela separada, com o nome do modelo | Uma coluna no trecho | A onda 3 compara dois modelos de embedding sem mudar o banco. |
+| Um índice BM25 por versão e por corte | Um índice só, com filtro | A versão errada não tem como aparecer, e as palavras raras são contadas dentro de cada versão. |
+| Cada busca entrega 50 candidatos à fusão | Entregar 20 | Um trecho em 30º nas duas listas ainda pode subir. A busca já compara tudo, então o custo é o mesmo. |
+| Parar com aviso quando faltam vetores | Buscar no que existe | Um índice pela metade daria uma resposta pior sem ninguém perceber. |
+| Testar o banco no CI com vetores falsos | Chamar a OpenAI no CI | O teste é grátis, não precisa de chave e tem resultado conhecido. |
+
+### Limites conhecidos
+
+- Quando uma tabela longa é dividida, só a primeira parte leva o cabeçalho das colunas.
+- No BM25, `demissão` não encontra `demissões`. A busca vetorial precisa cobrir isso.
