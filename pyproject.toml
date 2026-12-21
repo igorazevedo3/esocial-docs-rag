@@ -1,0 +1,27 @@
+[project]
+name = "esocial-docs-rag"
+version = "0.1.0"
+description = "Assistente que responde sobre o Manual do eSocial com citação de fontes"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pdfplumber>=0.11.11,<0.12"]
+
+[dependency-groups]
+dev = ["mypy>=1", "pytest>=8", "pyyaml>=6", "ruff>=0.9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+files = ["assistente", "evals"]
+
+[[tool.mypy.overrides]]
+module = ["pdfplumber.*", "yaml.*"]
+ignore_missing_imports = true

@@ -16,7 +16,7 @@ Os outros cases compararam agente contra chamada única, estágios de maturidade
 
 | Consolidação | Publicada em | Páginas |
 | --- | --- | ---: |
-| [Até a NO 05.2025](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-05-2025-com-marcacoes.pdf) | 29/08/2025 | 405 |
+| [Até a NO 05.2025](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-05-2025.pdf) | 29/08/2025 | 405 |
 | [Até a NO 13.2026](https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf) | 02/12/2026 | 435 |
 
 NO é a Nota Orientativa, que lista os itens alterados em relação à consolidação anterior. As notas de 01.2024 a 13.2026 estão no [índice oficial](https://www.gov.br/esocial/pt-br/documentacao-tecnica).
@@ -30,7 +30,7 @@ NO é a Nota Orientativa, que lista os itens alterados em relação à consolida
 **Pontos de atenção**
 
 - **Parsing.** Os dois PDFs têm texto extraível na amostra de páginas testada, mas não têm marcadores de seção. Os títulos precisam ser reconhecidos no texto para a citação funcionar. É o candidato à prova de risco.
-- **Versões.** Ainda falta confirmar na Etapa 4 se ficam estas duas. A de 2025 foi baixada na edição "com marcações", que destaca mudanças em verde.
+- **Versões.** Ficam estas duas. A de 2025 é usada na edição limpa, sem os destaques em verde da edição "com marcações".
 - **Licença.** O site do eSocial usa [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/deed.pt-br), que não permite distribuir versões modificadas. Conduta proposta: baixar os PDFs do gov.br na instalação, não incluir no repositório os PDFs nem o texto processado e exibir só trechos literais curtos, com fonte. O art. 8º, IV, da [Lei 9.610/98](https://www2.camara.leg.br/legin/fed/lei/1998/lei-9610-19-fevereiro-1998-365399-normaatualizada-pl.html) exclui atos oficiais da proteção autoral, mas não sei se isso alcança o manual. Por isso, sigo a regra mais restritiva.
 - **Escopo.** O assistente localiza e cita o manual. Não dá orientação trabalhista ou jurídica.
 
