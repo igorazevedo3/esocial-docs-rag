@@ -38,6 +38,7 @@ FONTES = {
         "999d0cd0c246ca715aa4248f69a9bb6a9939c6f65950798cb937b9db8d767f62",
     ),
 }
+MAIS_RECENTE = "13.2026"
 
 
 class PdfDiferente(Exception):
