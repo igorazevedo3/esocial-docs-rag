@@ -57,6 +57,20 @@ Sorteei 30 itens das duas versões (`uv run python -m assistente sortear 30 --se
 | Parar com aviso quando faltam vetores | Buscar no que existe | Um índice pela metade daria uma resposta pior sem ninguém perceber. |
 | Testar o banco no CI com vetores falsos | Chamar a OpenAI no CI | O teste é grátis, não precisa de chave e tem resultado conhecido. |
 
+### O que apareceu nas primeiras buscas
+
+Não ajustei nada por causa destes casos. A onda 3 mede com o gabarito inteiro. Posições na versão 13.2026, com o corte por item:
+
+| Pergunta | Trecho | Vetorial | BM25 | Híbrida |
+| --- | --- | ---: | ---: | ---: |
+| O que é rubrica? | Definição no glossário | 7º | fora dos 50 | 40º |
+| Alterei a jornada em 20/12/2026. Que orientação sigo no S-2206? | `S-2206` 1.6, que remete à regra | 1º | 1º | 1º |
+| A mesma | `S-2200` 10.4, a regra **antiga** | 12º | 4º | 4º |
+| A mesma | `S-2200` 10.10, a regra nova | 8º | 27º | 10º |
+
+- **A híbrida pode piorar a vetorial.** Na primeira pergunta, "rubrica" aparece em trechos demais para o BM25 distinguir a definição, e a fusão empurra o trecho certo para baixo.
+- **A regra da data errada chega antes da certa.** É a falha que o desenho previa, e o motivo da busca extra do agentic.
+
 ### Limites conhecidos
 
 - Quando uma tabela longa é dividida, só a primeira parte leva o cabeçalho das colunas.

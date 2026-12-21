@@ -12,7 +12,9 @@ A leitura do manual e a busca. Ainda não há resposta escrita, só os trechos e
 
 ```bash
 cp .env.example .env    # preencha a OPENAI_API_KEY
-docker compose up       # baixa o manual, liga o banco e indexa
+docker compose up       # baixa o manual, liga o banco e indexa em cerca de 1 minuto
+
+# em outro terminal, quando a indexação terminar
 docker compose run --rm app buscar "Alterei a jornada de um empregado. O que envio?"
 ```
 
