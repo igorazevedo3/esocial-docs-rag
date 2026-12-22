@@ -24,11 +24,13 @@ from assistente.embeddings import cliente
 from assistente.responder import CONFIGS
 from assistente.trechos import Trecho
 from evals.busca import PASTA
-from evals.gabarito import carregar
+from evals.gabarito import carregar_tudo
 
 MODELO = "gpt-6.1-terra"
 PRECO_ENTRADA, PRECO_SAIDA = 1.00, 5.00
 """US$ por milhão de tokens, conferido em 21/12/2026."""
+DESCONTO_FLEX = 0.5
+"""O modo Flex é o mesmo modelo, sem pressa, pela metade do preço."""
 EM_PARALELO = 8
 
 INSTRUCAO = """\
@@ -124,20 +126,26 @@ def nota_final(caso: dict[str, Any], situacao: str, avaliacao: Avaliacao) -> dic
 def julgar(caso: dict[str, Any], execucao: dict[str, Any], lidos: list[Trecho]) -> dict[str, Any]:
     if execucao["resposta"] is None:
         return {"certa": False, "suspeitas": [], "avaliacao": None, "custo_usd": 0.0}
-    resposta = cliente().responses.parse(
-        model=MODELO,
-        instructions=INSTRUCAO,
-        input=montar_mensagem(caso, execucao, lidos),
-        text_format=Avaliacao,
-        reasoning={"effort": "medium"},
-        store=False,
+    resposta = (
+        cliente()
+        .with_options(timeout=900)
+        .responses.parse(
+            model=MODELO,
+            instructions=INSTRUCAO,
+            input=montar_mensagem(caso, execucao, lidos),
+            text_format=Avaliacao,
+            reasoning={"effort": "medium"},
+            store=False,
+            service_tier="flex",
+        )
     )
+    desconto = DESCONTO_FLEX if resposta.service_tier == "flex" else 1.0
     avaliacao, uso = resposta.output_parsed, resposta.usage
     assert avaliacao is not None and uso is not None
     return {
         **nota_final(caso, execucao["resposta"]["situacao"], avaliacao),
         "avaliacao": avaliacao.model_dump(),
-        "custo_usd": (uso.input_tokens * PRECO_ENTRADA + uso.output_tokens * PRECO_SAIDA) / 1e6,
+        "custo_usd": (uso.input_tokens * PRECO_ENTRADA + uso.output_tokens * PRECO_SAIDA) / 1e6 * desconto,
     }
 
 
@@ -197,7 +205,7 @@ def main() -> int:
     )
     args = opcoes.parse_args()
     arquivo, dados = ler_execucao(args.arquivo)
-    casos, guardados = {c["id"]: c for c in carregar()}, todos_os_trechos()
+    casos, guardados = {c["id"]: c for c in carregar_tudo()}, todos_os_trechos()
     pares = [(linha["config"], p) for linha in dados["linhas"] for p in linha["perguntas"]]
     lidos = [trechos_lidos(p["execucao"], guardados) for _, p in pares]
     respondidas = [i for i, (_, p) in enumerate(pares) if p["situacao"] == "respondida"]

@@ -7,7 +7,7 @@ from assistente.fontes import FONTES
 from assistente.itens import montar_itens
 from assistente.leitura import itens_do_manual
 from assistente.trechos import CHUNKINGS, MAXIMO
-from evals.gabarito import carregar
+from evals.gabarito import carregar_tudo
 from evals.leitura import conferir_gabarito, eventos_faltando, quebras_de_numeracao, travessias_de_pagina
 
 pytestmark = pytest.mark.skipif(
@@ -71,7 +71,7 @@ def test_numero_da_pagina_nao_entra_no_texto(versao: str) -> None:
 def test_nenhuma_frase_do_gabarito_se_perde_no_corte(versao: str, chunking: str) -> None:
     trechos = CHUNKINGS[chunking](itens_do_manual(versao))
     textos = ["".join(t.texto.split()) for t in trechos]
-    for caso in carregar():
+    for caso in carregar_tudo():
         for fonte in caso.get("fontes", []):
             if fonte["versao"] == versao:
                 assert any("".join(fonte["trecho"].split()) in t for t in textos), caso["id"]

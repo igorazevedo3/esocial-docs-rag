@@ -351,3 +351,27 @@ Igor confirmou a suspeita, com gravidade baixa: a resposta omitiu "se optante pe
 - **Causa:** o trecho do prazo ficou em 12º na primeira busca, e o assistente lê até o 10º. A segunda busca também não o trouxe entre os lidos.
 - **A tela ficou contraditória:** diz que não encontrou e mostra, como o mais próximo, uma frase que começa com "Sim".
 - **Não corrigi nesta onda.** Mudar a busca exige medir de novo, com a autorização de Igor. É a mesma fraqueza da pergunta do acidente: palavras do dia a dia ficam longe das palavras do manual. Fica para resolver antes do lançamento, junto com a trava de citação.
+
+### Correção: a pergunta de férias no roteiro de Igor
+
+No teste de Igor, a mesma pergunta voltou como `respondida`, sem o prazo e com exemplos de 2019 que sugerem outro. É pior que a recusa, porque parece certa. Igor marcou o passo como ok, e eu avisei depois.
+
+## Onda 6b: as palavras do dia a dia
+
+Onda curta, fora do plano original, para resolver a falha de férias e medir de novo a trava de citação. Igor autorizou até US$ 0,50.
+
+### Diagnóstico
+
+Escrevi dez perguntas com as palavras de quem cuida da folha (`evals/gabarito/dia-a-dia.yaml`), com a resposta conferida no manual, e olhei a posição de cada fonte na primeira busca. **Em 8 das 10, alguma fonte fica fora dos 10 primeiros trechos.** Quem pergunta diz "aumento", e o manual diz "alteração contratual". O gabarito original quase sempre cita o evento ou o campo, e por isso não mostrava o problema.
+
+A segunda busca existe para isso, mas o modelo só podia pedir itens que os trechos citassem. Não podia pedir "Prazo de envio do S-2230", embora quase todo evento tenha essa parte.
+
+### Regras escritas antes de medir
+
+- **Correção 1, a busca extra:** o modelo passa a poder pedir pelo nome as partes fixas de um evento, como "Conceito" e "Prazo de envio". Não muda o índice nem acrescenta chamada.
+- **Correção 2, a reserva:** se a correção de uma resposta vira recusa e a primeira versão, já limpa, respondia, vale a primeira. A onda 5b já dizia isso, mas só para citação inexistente.
+- **Candidata, a terceira tentativa:** quando a revisão reprova a segunda versão, o modelo tenta mais uma vez. Entra só se, em uma rodada sem juiz com as 42 perguntas, as respostas que terminam com ressalva caírem pelo menos à metade, sem mais recusas indevidas.
+- **Medição final:** duas rodadas das 42 perguntas com a versão escolhida. O juiz é o mesmo, em modo Flex, pela metade do preço. A versão antiga roda uma vez nas 10 novas, para comparar.
+- **Adoto se:** nas 10 novas, as duas rodadas ficarem acima da versão antiga; e nas 32 antigas, a soma das duas rodadas tiver pelo menos 51 certas (eram 53), até 5 recusas indevidas (eram 5) e até 1 suspeita (era 1).
+- **Parada:** uma medição final só. Se não passar, volto ao código anterior e conto o que aconteceu.
+- **Ressalva:** escrevi as dez perguntas depois de ver uma delas falhar e antes de escrever a correção. São de desenvolvimento, e não provam o resultado no lançamento.
