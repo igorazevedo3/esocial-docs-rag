@@ -140,3 +140,37 @@ A primeira rodada nas 32 perguntas de desenvolvimento seguiu as regras acima (co
 
 - **Citação:** maiúsculas e a pontuação do fim deixaram de contar. Em M01 e F03, o modelo copiou um pedaço certo da frase, mas começou com maiúscula ou fechou com um ponto que não existe ali. A resposta era barrada duas vezes e virava recusa. A tela mostra sempre o texto original do manual.
 - **Instrução:** ficou proibido afirmar o que os trechos não informam. O modelo escrevia "os trechos não informam o valor da multa" com uma citação que não sustentava isso.
+
+### Decisões
+
+| Decidi | Em vez de | Por quê |
+| --- | --- | --- |
+| O modelo devolve só o número do trecho e a frase. Item, página e link saem do índice | Pedir a referência completa ao modelo | Ele não tem como inventar um item ou uma página. |
+| Uma recusa com citação ruim perde só essa afirmação | Pagar outra chamada para corrigir | O resultado já é uma recusa. |
+| Achar a versão com um padrão de texto | Usar o modelo | É grátis e tem teste para cada caso. Um jeito de escrever que o padrão não prevê passa sem ser notado, e vale a versão mais recente. |
+| Não reescrever a pergunta antes da busca, como o desenho previa | Reescrever na `melhor-busca` | A onda 3 mediu a busca com a pergunta original. Reescrever mudaria duas coisas ao mesmo tempo. |
+| Langfuse instalado sempre e ligado só com as chaves | Dependência opcional | Funciona no Docker só preenchendo o `.env`. |
+| Avaliar com 4 perguntas ao mesmo tempo | Uma por vez | As 64 respostas saem em cerca de 40 segundos. O preço é uma latência um pouco menos precisa. |
+
+### Resultado
+
+Os números estão no [relatório](relatorios/onda-4-resposta.md). Rodei duas vezes o mesmo código. Só a primeira rodada está no repositório:
+
+- **`melhor-busca`:** 23 de 27 respondidas, 5 de 5 recusas certas e 25 de 39 fontes citadas, iguais nas duas rodadas.
+- **`ingenuo`:** 21 de 27 na rodada oficial e 18 na repetição. As recusas certas foram 5 de 5 nas duas. O modelo varia, e diferenças pequenas não são confiáveis.
+- **Recusa indevida:** 4 de 27 (15%), acima da meta de 10%. Três são comparações entre versões (V01, V02, V03), que dependem da onda 5. A outra é T06, em que a busca deixou a fonte em 25º lugar.
+- **Resposta errada encontrada na leitura:** F03. A regra certa ficou em 8º, fora dos 5 trechos. O modelo respondeu com uma regra vizinha e citação verdadeira. **Conferir a citação prova que a frase existe, não que ela responde à pergunta.** Antes da mudança na conferência, este caso virava recusa por sorte.
+
+### O que deu errado
+
+| Problema | Como apareceu | Correção |
+| --- | --- | --- |
+| Citações certas eram barradas | M01 virava recusa na primeira pergunta real | Maiúscula e pontuação final deixaram de contar. |
+| A chave recusada na busca não virava erro registrado | Revisão antes do teste com chave inválida | O fluxo passou a tratar também o erro do embedding. |
+| O gabarito diz que o manual não menciona vale-transporte, mas ele cita "vales-transporte" | A recusa de N05 mostrou o exemplo do `S-1010` 8.1 | Nada mudou. O manual não traz o percentual, então a recusa continua certa. O gabarito está congelado. |
+
+### Limites conhecidos
+
+- Célula de tabela com menos de 4 palavras não pode ser citada. O modelo precisa citar outra frase.
+- Uma frase que atravessa dois itens é recusada, mesmo que exista no manual.
+- O Langfuse foi testado com um receptor local. Não testei com uma conta de verdade. Se ele estiver fora do ar, a resposta sai, mas o comando demora alguns segundos a mais.
