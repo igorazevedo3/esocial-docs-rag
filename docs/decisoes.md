@@ -86,4 +86,5 @@ Não ajustei nada por causa destes casos. A onda 3 mede com o gabarito inteiro. 
 - **Escolha do embedding:** conta as fontes que a busca vetorial pôs entre as 5 primeiras, somando os dois cortes (78 fontes). Se o `3-large` não vencer por mais de 2 fontes, fica o `3-small`, que custa 6,5 vezes menos.
 - **Latência:** tempo de espera de quem pergunta. Entram o embedding da pergunta, a busca e o reranker. Não entram carregar o modelo nem preparar os vetores do mLateOn, que se faz antes. Pergunta com duas versões soma as duas buscas.
 - **Rerankers:** medidos um de cada vez, no mesmo processo, depois de uma chamada de aquecimento.
+- **Melhor busca da matriz:** a que põe mais fontes entre as 5 primeiras. Se outra ficar a até 2 fontes dela, conta como empate e vence a de menor latência mediana. Ela vira o finalista "reranker" da onda 4, mesmo que não use reranker.
 - **Embedding da pergunta:** calculado uma vez por pergunta e modelo. Todas as linhas usam o mesmo vetor e o mesmo tempo medido, para a rede não favorecer uma linha.
