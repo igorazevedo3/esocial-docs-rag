@@ -368,15 +368,6 @@ def test_correcao_que_vira_recusa_perde_para_a_primeira_versao(correcao: tuple[B
     assert [a.texto for a in execucao.resposta.afirmacoes] == [f"Afirmação {BOA}"]
 
 
-def test_terceira_tentativa_so_na_configuracao_que_a_permite() -> None:
-    modelo = ModeloFalso(
-        decisao(True), escrita(BOA), revisao(False), escrita(BOA), revisao(False), escrita(BOA), revisao(True)
-    )
-    execucao = assistente(modelo).perguntar("Qual é o prazo?", "agentic-conferido-3")
-    assert execucao.resposta is not None and execucao.resposta.situacao == "respondida"
-    assert len(execucao.problemas) == 3
-
-
 def test_recusa_corta_sem_pagar_correcao_e_revisao_esquecida_nao_vale() -> None:
     execucao, modelo = perguntar_conferido(escrita(BOA, OUTRA, situacao="nao_encontrada"), revisao(True))
     assert len(execucao.resposta.afirmacoes) == 1 and len(modelo.mensagens) == 3

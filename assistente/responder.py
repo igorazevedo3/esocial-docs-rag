@@ -24,6 +24,7 @@ PADRAO = "agentic-conferido"
 """A vencedora da onda 5, mais a conferência de sustentação adotada na onda 5b."""
 PARA_O_MODELO = 5
 """Trechos de cada busca que o modelo lê."""
+TENTATIVAS = 2
 INCOMPLETA = "O modelo recusou a pergunta ou não terminou a resposta. Tente de novo."
 CANCELADA = "Busca cancelada."
 
@@ -39,8 +40,6 @@ class Config:
     agentic: bool = False
     sustentacao: bool = False
     """Confere se as frases citadas sustentam cada afirmação, e não só se existem."""
-    tentativas: int = 2
-    """Quantas vezes o modelo pode escrever, contando as correções."""
 
 
 CONFIGS = {
@@ -48,7 +47,6 @@ CONFIGS = {
     "melhor-busca": Config("item", "hibrida"),
     "agentic": Config("item", "hibrida", agentic=True),
     "agentic-conferido": Config("item", "hibrida", agentic=True, sustentacao=True),
-    "agentic-conferido-3": Config("item", "hibrida", agentic=True, sustentacao=True, tentativas=3),
 }
 
 INSTRUCAO = """\
@@ -533,7 +531,7 @@ class Assistente:
         elif not problemas or escrita.situacao == "nao_encontrada":
             # Em uma recusa, basta tirar o que não foi comprovado. Não vale pagar outra chamada.
             execucao.resposta = resposta
-        elif len(execucao.problemas) == CONFIGS[execucao.config].tentativas:
+        elif len(execucao.problemas) == TENTATIVAS:
             recusa = Resposta(situacao="nao_encontrada", versoes=versoes, aviso=aviso)
             execucao.resposta = reserva or recusa
         return {}
@@ -567,10 +565,7 @@ class Assistente:
         limpa, reserva = _manter(resposta, por_numero), estado.get("reserva")
         if limpa.situacao == "nao_encontrada" and reserva and reserva.situacao == "respondida":
             limpa = reserva
-        if (
-            resposta.situacao == "respondida"
-            and len(execucao.problemas) < CONFIGS[execucao.config].tentativas
-        ):
+        if resposta.situacao == "respondida" and len(execucao.problemas) < TENTATIVAS:
             execucao.resposta = None
             return {"reserva": limpa}
         execucao.resposta = limpa
