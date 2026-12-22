@@ -118,3 +118,18 @@ Os números estão no [relatório](relatorios/onda-3-busca.md).
 | A matriz registrou arquivos sem commit | O campo `codigo_sem_commit` | Eram o gerador do relatório e um teste, escritos enquanto a matriz rodava. O código que mede estava no commit `543b5ae`. |
 | O `tiktoken` baixava um arquivo ao ser importado | Revisão antes do CI | O download passou a acontecer só quando a contagem é usada. |
 | A cópia dos modelos copiou atalhos, e não os arquivos | O tamanho copiado era de 44 KB | Copiei os arquivos de verdade e apaguei as cópias duplicadas. |
+
+**Decisão do Igor na revisão, em 22/12/2026:** manter a regra. A busca da onda 4 é a do corte por item, híbrida, sem reranker.
+
+## Onda 4: resposta com citação
+
+### Regras escritas antes da primeira execução
+
+- **Duas configurações:** `ingenuo` (corte por tamanho, só vetorial) e `melhor-busca` (corte por item, híbrida). A especificação chama a segunda de "reranker". O nome mudou porque ela não usa um.
+- **O que muda entre elas é só a busca.** Instrução, modelo, conferência e número de trechos são iguais.
+- **Trechos enviados ao modelo:** os 5 primeiros, o mesmo corte do recall@5.
+- **Modelo:** `gpt-6-luna`, com esforço de raciocínio `low`. É um ponto de partida, sem medição.
+- **Citação válida:** a frase está inteira no texto do trecho citado e dentro de um item só. Espaços, tipo de aspas e tipo de travessão não contam. A frase precisa ter pelo menos 4 palavras.
+- **Correção:** a resposta com problema volta uma vez. No segundo erro, vira `nao_encontrada`, sem afirmações.
+- **Versão:** um padrão de texto a encontra na pergunta. Sem versão, vale a mais recente, e a resposta avisa. Com duas versões, esta onda usa só a mais recente e avisa. A comparação é da onda 5.
+- **O que esta onda mede:** situação devolvida, citação da fonte do gabarito, tentativas, custo e tempo. Correção e fidelidade precisam do juiz e ficam para a onda 5.
