@@ -276,8 +276,12 @@ def test_as_outras_configuracoes_nao_decidem_nem_comparam(config: str) -> None:
 OUTRA = "o prazo de envio é o dia 15"
 
 
-def revisao(*sustentadas: bool) -> Revisoes:
-    linhas = [{"numero": n, "motivo": "vai além", "sustentada": s} for n, s in enumerate(sustentadas, 1)]
+def revisao(*vereditos: bool | str, essenciais: tuple[int, ...] = (1,)) -> Revisoes:
+    nomes = {True: "sustentada", False: "nao_sustentada"}
+    linhas = [
+        {"numero": n, "motivo": "vai além", "essencial": n in essenciais, "veredito": nomes.get(v, v)}  # type: ignore[call-overload]
+        for n, v in enumerate(vereditos, 1)
+    ]
     return Revisoes.model_validate({"afirmacoes": linhas})
 
 
@@ -310,9 +314,24 @@ def test_na_segunda_falha_corta_e_refaz_os_numeros() -> None:
     assert [c.frase for c in execucao.resposta.citacoes] == [BOA]
 
 
-def test_sem_a_primeira_afirmacao_vira_recusa() -> None:
+def test_sem_a_parte_essencial_vira_recusa() -> None:
     execucao, _ = perguntar_conferido(escrita(BOA), revisao(False), escrita(BOA, OUTRA), revisao(False, True))
     assert execucao.resposta.situacao == "nao_encontrada"
+
+
+@pytest.mark.parametrize(
+    ("essenciais", "ficam", "situacao"),
+    [((1,), 1, "respondida"), ((1, 2), 2, "respondida"), ((2,), 1, "nao_encontrada")],
+)
+def test_falta_de_detalhe_so_corta_o_que_e_extra(
+    essenciais: tuple[int, ...], ficam: int, situacao: str
+) -> None:
+    primeira = "falta_detalhe" if 1 in essenciais else True
+    segunda = "falta_detalhe" if situacao == "respondida" else False
+    execucao, _ = perguntar_conferido(
+        escrita(BOA), revisao(False), escrita(BOA, OUTRA), revisao(primeira, segunda, essenciais=essenciais)
+    )
+    assert len(execucao.resposta.afirmacoes) == ficam and execucao.resposta.situacao == situacao
 
 
 def test_correcao_com_citacao_inventada_usa_a_primeira_versao_limpa() -> None:

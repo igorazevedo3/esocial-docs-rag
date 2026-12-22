@@ -277,3 +277,11 @@ Onda curta, fora do plano original. Igor confirmou travas de citação na onda 5
 As duas primeiras rodadas passaram na regra de adoção: as suspeitas foram de 3 para 0 e de 4 para 1, e as certas, de 25 para 25 e de 27 para 25. Mesmo assim, não parei ali. O revisor derrubava respostas certas, as recusas indevidas subiram para 3 de 27 e as duas metas, de correção e de recusa, deixaram de ser atingidas.
 
 Mudei a instrução do revisor uma vez: só reprovar por diferença que muda o que a pessoa faria, e não pedir citação para o que ela mesma contou na pergunta. A regra de adoção continua a mesma e vale para as duas rodadas novas.
+
+### Segunda mudança, e a última
+
+O ajuste anterior não melhorou. Somando as duas rodadas de cada versão, o revisor rigoroso deixou 1 suspeita e o afrouxado deixou 4, com as mesmas 50 respostas certas de 64.
+
+O problema era usar um rigor só. Cortar uma informação extra não custa nada, e cortar a parte que responde vira recusa. O revisor agora diz se a afirmação é essencial e dá um de três vereditos. No que é extra, sai qualquer dúvida. No que é essencial, sai só o que está errado.
+
+**Critério de parada, escrito antes de medir:** duas rodadas. Fica esta versão se a soma das suspeitas for de até 2 e a das certas, de pelo menos 50. Se não, volta o revisor rigoroso, porque a trava bloqueia o lançamento. Nos dois casos, não mexo mais na instrução. São as mesmas 32 perguntas, e cada ajuste me deixa mais perto de decorá-las.
