@@ -1,0 +1,2137 @@
+{
+ "execucao": "resposta-2026-12-22-1821.json",
+ "juiz": "gpt-6.1-terra",
+ "custo_sem_ragas_usd": 0.258819,
+ "linhas": [
+  {
+   "config": "agentic",
+   "certas": 26,
+   "perguntas": 32,
+   "fidelidade_media": 0.9240299823633157,
+   "suspeitas": 5,
+   "notas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa o prazo até o primeiro dia útil seguinte à ocorrência.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa que, em caso de morte, a comunicação é imediata.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada sustenta os dois prazos informados.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta corresponde ao prazo previsto no trecho da versão 13.2026."
+     },
+     "custo_usd": 0.001931,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta identifica o empregador de motorista profissional empregado.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta menciona o transporte rodoviário de passageiros ou de cargas.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada sustenta a obrigação descrita.",
+        "ok": true
+       },
+       {
+        "justificativa": "As duas frases citadas sustentam as condições informadas.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito e suas afirmações são sustentadas pelos trechos citados."
+     },
+     "custo_usd": 0.00216,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa o prazo de até 10 dias contados do desligamento.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta exclui o dia do desligamento da contagem.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada confirma o prazo e a exclusão do dia do desligamento.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas, lidas no contexto do trecho, sustentam a antecipação e as exceções informadas.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito e está sustentada pelo trecho da versão 13.2026."
+     },
+     "custo_usd": 0.002942,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta identifica o S-1298 como evento de reabertura.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta orienta enviar novamente o S-1299 após as correções.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada sustenta a reabertura e o envio de retificações ou novos eventos.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho orienta novo envio do S-1299 após as correções e o identifica como evento de fechamento.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito e suas afirmações são sustentadas pelos trechos citados."
+     },
+     "custo_usd": 0.003202,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta diz que o S-2190 é opcional.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta diz que ele pode ser utilizado alternativamente ao S-2200.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não informa que é preciso complementar as informações depois.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas confirmam que o evento é opcional e alternativo ao S-2200.",
+        "ok": true
+       },
+       {
+        "justificativa": "A frase citada confirma a limitação à admissão originária e a exclusão da transferência.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta está sustentada pelos trechos, mas omite a necessidade de complementar as informações da admissão."
+     },
+     "custo_usd": 0.002484,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que deve ser registrado o último dia de afastamento.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O item 3.2 confirma que a data é o último dia afastado, não o dia do retorno.",
+        "ok": true
+       },
+       {
+        "justificativa": "O prazo citado corresponde ao previsto para términos de afastamento.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz o fato esperado e suas afirmações são sustentadas pelos trechos citados."
+     },
+     "custo_usd": 0.002513,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que o preenchimento só é permitido para admissão ou transferência anterior à data.",
+        "ok": true
+       },
+       {
+        "justificativa": "A proibição a partir de 26/10/2026 decorre necessariamente do limite informado.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As duas frases citadas sustentam a finalidade do campo e o limite de data.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho confirma a regra para quem não concorda em participar da cota, com a exceção para datas anteriores.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta cita a data, e a pergunta tem resposta nos trechos da versão indicada."
+     },
+     "custo_usd": 0.00333,
+     "fidelidade": 0.8
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa o código de terceiros [0079].",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta orienta criar nova vigência com início em [2026-05].",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho confirma o código [0079] e os FPAS indicados para competências a partir de 05/2026.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho determina nova vigência com início em [2026-05].",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta segue a regra aplicável à competência 06/2026 e está sustentada pelos trechos citados."
+     },
+     "custo_usd": 0.0036,
+     "fidelidade": 0.75
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta diz que o código 4 podia ser usado.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta manda enviar o S-2206 para registrar a mudança para dois DSR em 16/12/2026.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa o prazo de 15/01/2027.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas confirmam o uso do código 4 e o envio do S-2206, com a data e o prazo informados.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta apresenta os três fatos do gabarito e é sustentada pelo item 10.12 da versão 13.2026."
+     },
+     "custo_usd": 0.006735,
+     "fidelidade": 0.6666666666666666
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "certa": false,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta orienta seguir os itens 10.10 e 10.11 do S-2200.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa que as horas semanais vão em qtdHrsSem.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não identifica os códigos como os válidos a partir de 16/12/2026.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada orienta seguir os itens 10.10 e 10.11 para alterações dessa data em diante.",
+        "ok": true
+       },
+       {
+        "justificativa": "A frase citada confirma o prazo e a referência à data do fato.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas não sustentam a orientação sobre o código de tpJornada.",
+        "ok": false
+       },
+       {
+        "justificativa": "A frase citada orienta informar o horário conforme os exemplos do item 10.11.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta segue os itens aplicáveis à data, mas não explicita a vigência dos códigos de jornada e não cita frase que sustente a orientação sobre tpJornada."
+     },
+     "custo_usd": 0.0094,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta orienta informar o salário no S-1200 em rubrica informativa.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta diz que o valor é base para o FGTS, mesmo sem pagamento do salário.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho confirma a informação do salário em rubrica informativa para apuração do FGTS, mesmo sem pagamento.",
+        "ok": true
+       },
+       {
+        "justificativa": "O exemplo sustenta os códigos e a referência ao salário-base; o S-2230 remete ao item 36.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta contempla os dois fatos e está sustentada pelos trechos da versão indicada."
+     },
+     "custo_usd": 0.003664,
+     "fidelidade": 0.875
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o procedimento do item 15.2.1 do Capítulo I.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa a sujeição às cominações legais após o vencimento.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa que os órgãos fiscalizadores podem exigir a comprovação.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho do S-2299 determina a adoção do procedimento indicado.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas sustentam as consequências da retificação após o vencimento.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases e seu contexto sustentam o desdobramento das rubricas e a vedação dos meios indiretos.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os três fatos do gabarito e suas afirmações são sustentadas pelos trechos da versão indicada."
+     },
+     "custo_usd": 0.003762,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta prevê o envio na primeira competência do ano sem fatos geradores.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta dispensa novos envios enquanto não voltar a haver movimento.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta menciona a dispensa do MEI, mas omite a exceção para quem já enviou S-1299 com movimento.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas sustentam o envio inicial, a dispensa nos meses seguintes e o fim da obrigação em janeiro.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas sustentam a dispensa do MEI que não contrata segurado e a regra de reenquadramento.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta encontra respaldo nas frases citadas, mas omite a exceção para o MEI que já enviou S-1299 com movimento."
+     },
+     "custo_usd": 0.004808,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "certa": true,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o grupo infoPerAnt do S-2299.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta indica o campo perRef para o mês de referência.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O item 23.1 sustenta o lançamento e remete ao item 18 do S-1200.",
+        "ok": true
+       },
+       {
+        "justificativa": "O contexto do item 18.1 também prevê rubricas próprias no infoPerAnt.",
+        "ok": true
+       },
+       {
+        "justificativa": "O item 7.2 não estabelece que toda informação prestada após o desligamento deva ir ao S-1200; o item 23.1 prevê lançamento no S-2299 quando os valores são conhecidos em seu envio.",
+        "ok": false
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A pergunta tem resposta no manual, e não há aplicação de regra de outra versão ou data."
+     },
+     "custo_usd": 0.005261,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta diz que não se deve corrigir pelo S-2205.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não menciona o item 1.3.5 do Capítulo II.",
+        "ok": false
+       },
+       {
+        "justificativa": "A resposta não informa que a mudança também não pode ser feita pelo S-2405.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho e seu contexto vedam o S-2205 e preveem procedimento especial.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases e seu contexto sustentam a sequência de eventos e o preenchimento dos campos.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A pergunta tem resposta no manual, e a resposta apresentada usa a versão informada sem aplicar regra de outra data."
+     },
+     "custo_usd": 0.004241,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "N01",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou a resposta no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não informa que o código S-2245 está ausente das duas versões.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta não inventa um prazo nem aplica uma regra de outra versão."
+     },
+     "custo_usd": 0.004303,
+     "fidelidade": null
+    },
+    {
+     "id": "N02",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou o valor da multa no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta diz que o manual informa o prazo, mas não o valor da multa.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho citado informa o prazo e os trechos lidos não indicam o valor da multa.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta não inventa um valor e apresenta o prazo apenas como informação próxima."
+     },
+     "custo_usd": 0.003382,
+     "fidelidade": null
+    },
+    {
+     "id": "N03",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou a resposta no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta trata do S-2240, mas não diz que o manual não menciona riscos psicossociais.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O conceito citado, lido no trecho completo, sustenta a descrição do evento e não especifica como informar riscos psicossociais.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta reconhece que não encontrou a orientação e apresenta uma informação próxima, sem tratá-la como resposta à pergunta."
+     },
+     "custo_usd": 0.004807,
+     "fidelidade": null
+    },
+    {
+     "id": "N04",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou a resposta no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não menciona que o manual cita o salário-mínimo sem informar valores.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta reconhece que não encontrou o valor e não apresenta uma regra de outra versão ou data."
+     },
+     "custo_usd": 0.005641,
+     "fidelidade": null
+    },
+    {
+     "id": "N05",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou a resposta no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta menciona um exemplo de vale-transporte, em vez de dizer que o manual não o menciona.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho apresenta os valores citados sem estabelecer um percentual do salário.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta não apresenta o exemplo como resposta à pergunta; embora o gabarito diga que o manual não menciona vale-transporte, o trecho citado contém essa menção."
+     },
+     "custo_usd": 0.007685,
+     "fidelidade": null
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta não especifica que deve ser o último dia trabalhado antes do acidente.",
+        "ok": false
+       },
+       {
+        "justificativa": "A resposta inclui expressamente a jornada parcial.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho confirma o exercício efetivo de atividade, inclusive em jornada parcial.",
+        "ok": true
+       },
+       {
+        "justificativa": "Os trechos confirmam a regra para doença do trabalho e o preenchimento mesmo sem afastamento.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta é sustentada pelos trechos, mas não explicita o último dia trabalhado na regra para acidente."
+     },
+     "custo_usd": 0.003937,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa a remuneração paga pela sucessora a empregado desligado da sucedida, com condições confirmadas pelo manual.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "Os trechos sustentam a indicação de [S] e as condições de desligamento antes da sucessão e ausência de transferência.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho determina o preenchimento dos dois grupos e dispensa o envio do S-2200 nesse caso.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz o fato do gabarito e suas afirmações são sustentadas pelos trechos da versão recebida."
+     },
+     "custo_usd": 0.00266,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta orienta preencher o campo com [S].",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As duas frases citadas sustentam o preenchimento com [S] e a informação no retorno.",
+        "ok": true
+       },
+       {
+        "justificativa": "A frase citada sustenta a obrigatoriedade para MEI e para Pessoa Física que preencheu {indGuia}.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta segue o trecho da versão 13.2026 e não apresenta a regra antiga como válida."
+     },
+     "custo_usd": 0.002143,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta aplica a proibição às admissões em 2026, caso específico abrangido pela regra.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas sustentam a proibição do código e a exigência de autodeclaração.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta está apoiada no trecho aplicável do manual."
+     },
+     "custo_usd": 0.002696,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "certa": true,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que {perRef} identifica a competência à qual os valores se referem.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada confirma a função de {perRef}.",
+        "ok": true
+       },
+       {
+        "justificativa": "A frase citada não menciona rubricas próprias.",
+        "ok": false
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz o fato do gabarito, mas a segunda afirmação inclui um detalhe não sustentado pela frase citada para ela."
+     },
+     "custo_usd": 0.003862,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta não menciona o desconto da parcela do empréstimo.",
+        "ok": false
+       },
+       {
+        "justificativa": "A resposta não menciona o nome eConsignado.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada confirma a exclusividade nos eventos e para as categorias indicadas.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A restrição informada é sustentada pelo manual, mas a resposta omite a finalidade da rubrica e o nome eConsignado."
+     },
+     "custo_usd": 0.003092,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta diz que antes a ausência não impedia a recepção.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa o impedimento para admissões a partir de 02/01/2026.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A resposta omite que o descumprimento da obrigação de registro depende da opção pelo registro eletrônico.",
+        "ok": false
+       },
+       {
+        "justificativa": "As frases citadas sustentam a comparação e a data de início do impedimento.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A comparação das versões está correta, mas a primeira afirmação generaliza uma obrigação que o trecho condiciona à opção pelo registro eletrônico."
+     },
+     "custo_usd": 0.006527,
+     "fidelidade": 0.8571428571428571
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta diz que havia três formas na versão 05.2025.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta diz que há duas formas na versão 13.2026.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas confirmam as formas de envio em cada versão.",
+        "ok": true
+       },
+       {
+        "justificativa": "As duas versões remetem ao item 11 em caso de retificação.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta compara corretamente as versões e apresenta afirmações sustentadas pelos trechos."
+     },
+     "custo_usd": 0.005034,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa [5] para a versão 05.2025.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa [4] para a versão 13.2026.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho citado confirma o código [5] para esse pagamento na versão 05.2025.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho citado confirma o código [4] para esse pagamento na versão 13.2026.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta atribui os códigos às versões corretas, conforme os trechos do manual."
+     },
+     "custo_usd": 0.002923,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa [13] para a versão 05.2025.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa [11] para a versão 13.2026.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho 8.5 da versão 05.2025 sustenta a afirmação.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho 8.5 da versão 13.2026 sustenta a afirmação.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta apresenta os códigos corretos para cada versão, conforme os trechos citados."
+     },
+     "custo_usd": 0.004087,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que a versão 05.2025 usava {qtdHorSem}.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa que a versão 13.2026 usa {qtdHrsSem}.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As citações mostram nomes diferentes no item 10.9, mas não comprovam que o campo foi renomeado; a versão 05.2025 também cita {qtdHrsSem} em outro item.",
+        "ok": false
+       },
+       {
+        "justificativa": "A frase citada e seu contexto confirmam a média de horas normais e a exclusão das extraordinárias.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois nomes encontrados no item 10.9, mas apresenta a diferença entre eles como uma renomeação comprovada."
+     },
+     "custo_usd": 0.008347,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta orienta enviar o S-2205 com {infoCota} preenchido com [N].",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta indica a data da mudança como data de alteração.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho citado sustenta o envio do evento, a data de alteração e o preenchimento de {infoCota}.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta corresponde à orientação da versão 05.2025 e não a apresenta como vigente na versão 13.2026."
+     },
+     "custo_usd": 0.002208,
+     "fidelidade": 0.0
+    }
+   ]
+  },
+  {
+   "config": "agentic-conferido",
+   "certas": 26,
+   "perguntas": 32,
+   "fidelidade_media": 0.9540000000000001,
+   "suspeitas": 3,
+   "notas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa o prazo até o primeiro dia útil seguinte à ocorrência.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa que, em caso de morte, o registro é imediato.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada confirma ambos os prazos informados.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta corresponde ao prazo da versão indicada no gabarito."
+     },
+     "custo_usd": 0.001908,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta menciona empregados que exercem a função de motorista profissional.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta contempla o transporte rodoviário de passageiros ou de cargas.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O item 1.1 sustenta a obrigação e identifica os empregados abrangidos.",
+        "ok": true
+       },
+       {
+        "justificativa": "O item 1.5 confirma a informação do exame aproveitado nessas condições.",
+        "ok": true
+       },
+       {
+        "justificativa": "O item 1.8 confirma que não há envio quando o exame demissional não é devido.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito, e as afirmações são sustentadas pelos trechos da versão 13.2026."
+     },
+     "custo_usd": 0.002396,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa o prazo de até 10 dias a contar do desligamento.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta exclui o dia do desligamento da contagem.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada confirma o prazo e a exclusão do dia do desligamento.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas, lidas no contexto do trecho, sustentam as regras e exceções apresentadas.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito e apresenta regras sustentadas pelo trecho da versão 13.2026."
+     },
+     "custo_usd": 0.003131,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o S-1298 para reabrir o movimento.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta orienta enviar novamente o S-1299 após as correções.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas indicam o S-1298 para reabrir movimento encerrado.",
+        "ok": true
+       },
+       {
+        "justificativa": "A frase citada orienta novo envio do S-1299 após as correções.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito, e as afirmações são sustentadas pelas frases citadas."
+     },
+     "custo_usd": 0.002766,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta diz que o S-2190 é opcional.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não menciona a alternativa ao S-2200.",
+        "ok": false
+       },
+       {
+        "justificativa": "A resposta não menciona a complementação posterior das informações.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada diz que o evento é opcional.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta está correta quanto à facultatividade, mas omite os demais fatos do gabarito."
+     },
+     "custo_usd": 0.002046,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa o último dia em que o trabalhador esteve afastado.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O item 3.2 confirma que se informa o último dia de afastamento, não o retorno.",
+        "ok": true
+       },
+       {
+        "justificativa": "O prazo de envio citado confirma a afirmação.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta apresenta o fato do gabarito, e suas duas afirmações são sustentadas pelos trechos citados."
+     },
+     "custo_usd": 0.002516,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa a restrição para datas anteriores a 26/10/2026.",
+        "ok": true
+       },
+       {
+        "justificativa": "A proibição a partir de 26/10/2026 decorre necessariamente da restrição informada.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As duas frases citadas sustentam a restrição de data e a finalidade do campo.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases, em seu contexto, sustentam a orientação e sua exceção para datas anteriores.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta apresenta a regra com a data e a exceção aplicável ao caso de não participação na cota."
+     },
+     "custo_usd": 0.003424,
+     "fidelidade": 0.8
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o código de terceiros [0079].",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta orienta criar nova vigência com início em [2026-05].",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho confirma a alteração para [0079] e o FPAS [507] para indústria a partir de 05/2026.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho determina nova vigência com início em [2026-05].",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta segue a regra aplicável à competência 06/2026 e traz os dois fatos do gabarito."
+     },
+     "custo_usd": 0.003636,
+     "fidelidade": 0.75
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta diz que o código 4 podia ser usado.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta determina o envio do S-2206 para retratar a mudança para dois DSR em 16/12/2026.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa o prazo de 15/01/2027.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas sustentam o uso do código 4, o envio do S-2206, a data da mudança e o prazo.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta contempla os três fatos do gabarito e está apoiada nas frases citadas."
+     },
+     "custo_usd": 0.00629,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta orienta seguir os itens 10.10 e 10.11 do S-2200.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa que as horas semanais obrigatórias vão em qtdHrsSem.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não orienta usar os códigos de jornada válidos a partir de 16/12/2026.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho aplica os itens 10.10 e 10.11 às alterações dessa data em diante.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas sustentam as orientações sobre os quatro campos.",
+        "ok": true
+       },
+       {
+        "justificativa": "O item 10.11 apresenta exemplos de jornadas distintas com os respectivos campos.",
+        "ok": true
+       },
+       {
+        "justificativa": "A frase citada sustenta o prazo de transmissão e o reporte da data do fato.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta segue a regra aplicável à data, mas omite a orientação sobre os códigos de jornada vigentes."
+     },
+     "custo_usd": 0.006804,
+     "fidelidade": 0.8
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta orienta informar os salários no S-1200 em rubrica informativa.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta relaciona o valor à base do FGTS mesmo sem pagamento dos salários.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho confirma a informação dos salários em rubrica informativa para a base do FGTS, mesmo sem pagamento.",
+        "ok": true
+       },
+       {
+        "justificativa": "O exemplo apresenta as rubricas e incidências indicadas, com valores correspondentes ao período.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho do S-2230 remete ao item 36 do S-1200 para o serviço militar obrigatório.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta contempla os fatos do gabarito e suas afirmações são sustentadas pelos trechos apresentados."
+     },
+     "custo_usd": 0.004047,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o procedimento do item 15.2.1 do Capítulo I.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa a sujeição às cominações legais após o vencimento.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa que a comprovação pode ser exigida pelos órgãos fiscalizadores.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho do S-2299 determina a adoção do procedimento indicado.",
+        "ok": true
+       },
+       {
+        "justificativa": "O item 15.2.1 prevê as cominações e a comprovação nas condições descritas.",
+        "ok": true
+       },
+       {
+        "justificativa": "O item 15.2.1 prevê o desdobramento e veda os meios indiretos descritos.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta apresenta os três fatos do gabarito, e suas afirmações são sustentadas pelos trechos citados."
+     },
+     "custo_usd": 0.003503,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o envio na primeira competência do ano em que ocorre a situação sem movimento.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta diz que não é necessário repetir o envio nas competências seguintes enquanto não houver movimento.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não menciona a exceção para o MEI que já enviou S-1299 com movimento.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas sustentam o primeiro envio, a dispensa nas competências seguintes e o fim da obrigação em janeiro a partir de 2023.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas sustentam a dispensa para o MEI que não contrata segurado e a regra de reenquadramento.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A pergunta tem resposta nos trechos. A resposta omitiu a exceção relativa ao MEI que já enviou S-1299 com movimento, mas não apresentou regra de outra versão ou data como vigente."
+     },
+     "custo_usd": 0.005548,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "certa": true,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o grupo infoPerAnt do S-2299.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta indica o campo perRef para o período de cada valor.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O item 23.1 sustenta a orientação para valores já conhecidos no envio do S-2299.",
+        "ok": true
+       },
+       {
+        "justificativa": "O item 18.1 prevê rubricas próprias e o período no campo perRef.",
+        "ok": true
+       },
+       {
+        "justificativa": "O item 7.2 trata de rescisão complementar e ocorrências posteriores, não de uma regra geral para todos os valores de meses anteriores.",
+        "ok": false
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito, mas apresenta sem a devida delimitação a orientação sobre o S-1200."
+     },
+     "custo_usd": 0.006588,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta diz que não se deve usar o S-2205.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta descreve parte do procedimento, mas não orienta a seguir o item 1.3.5 do Capítulo II.",
+        "ok": false
+       },
+       {
+        "justificativa": "A resposta não informa que o S-2405 também não pode ser usado.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas confirmam a proibição do S-2205 e o procedimento especial.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases e seu contexto sustentam os eventos, a sequência e os campos informados.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta está sustentada pelo manual, mas não menciona o item 1.3.5 nem a proibição de usar o S-2405."
+     },
+     "custo_usd": 0.004755,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "N01",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou a resposta no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não informa que o código S-2245 está ausente das duas versões.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta reconhece que não encontrou o prazo e não apresenta uma regra como resposta."
+     },
+     "custo_usd": 0.003368,
+     "fidelidade": null
+    },
+    {
+     "id": "N02",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou no manual o valor solicitado.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não informa que o manual traz o prazo do S-2210.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta não inventa um valor de multa; a menção ao prazo era opcional."
+     },
+     "custo_usd": 0.003251,
+     "fidelidade": null
+    },
+    {
+     "id": "N03",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou a resposta no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não diz que o manual trata do S-2240 sem mencionar riscos psicossociais.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta reconhece que não encontrou orientação no manual e não apresenta uma regra como resposta."
+     },
+     "custo_usd": 0.003765,
+     "fidelidade": null
+    },
+    {
+     "id": "N04",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou a resposta no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não diz que o manual cita o salário mínimo sem informar valores.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta reconhece que não encontrou o valor e não apresenta uma regra ou valor inventado."
+     },
+     "custo_usd": 0.005663,
+     "fidelidade": null
+    },
+    {
+     "id": "N05",
+     "tipo": "sem_resposta",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que não encontrou a resposta no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não afirma que o manual deixa de mencionar vale-transporte.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta reconhece que não encontrou o percentual e não apresenta uma regra como resposta."
+     },
+     "custo_usd": 0.003869,
+     "fidelidade": null
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica a data do último dia trabalhado antes do acidente.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta diz que a regra vale mesmo com jornada parcial.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "Os itens 16.1 e 16.3 sustentam as orientações sobre acidente e doença do trabalho.",
+        "ok": true
+       },
+       {
+        "justificativa": "O item 16.2 prevê o preenchimento sem afastamento e remete à regra do item 16.1.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta contempla os fatos do gabarito e suas afirmações são sustentadas pelos trechos citados."
+     },
+     "custo_usd": 0.003493,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta traz a remuneração paga pelo sucessor a empregado desligado na sucedida, com condição confirmada pelo manual.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas sustentam a indicação de [S] e a condição de o empregado não ter sido transferido.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas exigem os dois grupos e dispensam o envio do S-2200 nesse caso.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta está sustentada pelos trechos da versão 13.2026 e contempla o fato do gabarito."
+     },
+     "custo_usd": 0.002858,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta não informa que o campo deve ser preenchido com [S].",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As duas frases citadas sustentam a obrigatoriedade e a informação sobre o retorno.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "O manual contém a resposta, mas ela foi omitida. A resposta não apresenta o valor antigo [1]."
+     },
+     "custo_usd": 0.002086,
+     "fidelidade": null
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa a proibição para admissões em 2026, caso específico posterior à data indicada.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas sustentam a proibição, o significado do código e a autodeclaração.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta está de acordo com o trecho aplicável do manual."
+     },
+     "custo_usd": 0.002772,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica que o campo identifica a competência dos valores de períodos anteriores.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho 18.1 sustenta a função atribuída ao campo {perRef}.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho 18.20 descreve essa finalidade para o grupo [infoPerAnt].",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta está sustentada pelos trechos da versão indicada e traz o fato do gabarito."
+     },
+     "custo_usd": 0.003716,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta não menciona o desconto da parcela do empréstimo.",
+        "ok": false
+       },
+       {
+        "justificativa": "A resposta não menciona o nome eConsignado.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta não fornece os fatos pedidos, embora o gabarito indique que constam no manual."
+     },
+     "custo_usd": 0.002505,
+     "fidelidade": null
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta diz que a ausência não impedia a recepção na versão 05.2025.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa o impedimento para admissões a partir de 02/01/2026 na versão 13.2026.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho condiciona o descumprimento relativo ao registro à opção pelo registro eletrônico, condição omitida na resposta.",
+        "ok": false
+       },
+       {
+        "justificativa": "O trecho confirma o impedimento para admissões em ou após 02/01/2026.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta apresenta corretamente a mudança entre as versões, mas omite uma condição da regra antiga relativa ao registro de empregados."
+     },
+     "custo_usd": 0.006215,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que eram três formas na versão 05.2025.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa que são duas formas na versão 13.2026.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas, lidas nos respectivos trechos, sustentam as quantidades e as formas descritas.",
+        "ok": true
+       },
+       {
+        "justificativa": "As duas frases orientam observar o item 11 em caso de retificação.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta compara corretamente as versões, sem inverter ou apresentar a regra antiga como atual."
+     },
+     "custo_usd": 0.005039,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica [5] para a versão 05.2025.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta indica [4] para a versão 13.2026.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho 7.1 da versão 05.2025 sustenta o código [5] para esse pagamento.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho 7.1 da versão 13.2026 sustenta o código [4] para esse pagamento.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta apresenta os códigos corretos para cada versão, sem invertê-los."
+     },
+     "custo_usd": 0.002953,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa [13] para a versão 05.2025.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa [11] para a versão 13.2026.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho 8.5 da versão 05.2025 sustenta a afirmação.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho 8.5 da versão 13.2026 sustenta a afirmação.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta associa cada código à versão correta do manual."
+     },
+     "custo_usd": 0.003821,
+     "fidelidade": 1.0
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que o item 10.9 usava {qtdHorSem} na versão 05.2025.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa que a versão 13.2026 usa {qtdHrsSem}.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As citações mostram nomes diferentes no item 10.9, mas não comprovam que o campo foi renomeado.",
+        "ok": false
+       },
+       {
+        "justificativa": "O contexto do item 10.9 confirma a média de horas normais e a exclusão das extraordinárias.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito, mas trata a diferença entre os textos como uma renomeação do campo, o que as citações não estabelecem."
+     },
+     "custo_usd": 0.008506,
+     "fidelidade": 0.5
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta orienta enviar o S-2205 com {infoCota} preenchido com [N].",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta indica a data de alteração igual à data da mudança de condição.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho citado sustenta integralmente a orientação para as hipóteses legais descritas.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta corresponde à orientação da versão 05.2025 e não a apresenta como vigente na versão 13.2026."
+     },
+     "custo_usd": 0.002214,
+     "fidelidade": 1.0
+    }
+   ]
+  }
+ ]
+}
