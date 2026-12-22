@@ -1,6 +1,6 @@
 # Onda 4: a resposta, sem juiz
 
-Gerado por `uv run python -m evals.resposta --relatorio`. Não edite à mão.
+Gerado na onda 4. A partir da onda 5, os números atuais estão no [relatório novo](onda-5-resposta.md).
 
 Execução de 2026-12-22T13:51:47+00:00, commit `6fdd695`, modelo `gpt-6-luna`, esforço `low`, 5 trechos por pergunta. Dados: [`resposta-2026-12-22-1351.json`](../../evals/resultados/resposta-2026-12-22-1351.json).
 

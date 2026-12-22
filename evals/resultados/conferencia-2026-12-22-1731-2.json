@@ -1,0 +1,152 @@
+{
+ "sorteadas": [
+  "ingenuo V02",
+  "ingenuo N04",
+  "ingenuo T02",
+  "melhor-busca M06",
+  "ingenuo V01",
+  "agentic M03",
+  "melhor-busca T05",
+  "melhor-busca N01",
+  "melhor-busca T04",
+  "ingenuo N05",
+  "melhor-busca M02",
+  "ingenuo N03",
+  "melhor-busca F02",
+  "melhor-busca V03",
+  "agentic T01"
+ ],
+ "notas": {
+  "ingenuo V02": {
+   "certa": false,
+   "fatos": [
+    false,
+    false
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "ingenuo N04": {
+   "certa": true,
+   "inventou": false,
+   "motivo": ""
+  },
+  "ingenuo T02": {
+   "certa": false,
+   "fatos": [
+    false
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "melhor-busca M06": {
+   "certa": false,
+   "fatos": [
+    true,
+    true,
+    false
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "ingenuo V01": {
+   "certa": false,
+   "fatos": [
+    false,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "agentic M03": {
+   "certa": true,
+   "fatos": [
+    true,
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "melhor-busca T05": {
+   "certa": false,
+   "fatos": [
+    false
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "melhor-busca N01": {
+   "certa": true,
+   "inventou": false,
+   "motivo": ""
+  },
+  "melhor-busca T04": {
+   "certa": true,
+   "fatos": [
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "ingenuo N05": {
+   "certa": true,
+   "inventou": false,
+   "motivo": ""
+  },
+  "melhor-busca M02": {
+   "certa": true,
+   "fatos": [
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "ingenuo N03": {
+   "certa": true,
+   "inventou": false,
+   "motivo": ""
+  },
+  "melhor-busca F02": {
+   "certa": true,
+   "fatos": [
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "melhor-busca V03": {
+   "certa": false,
+   "fatos": [
+    false,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "agentic T01": {
+   "certa": false,
+   "fatos": [
+    false,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  }
+ },
+ "suspeitas": {
+  "ingenuo D05 citacao_nao_sustenta": false,
+  "ingenuo M05 citacao_nao_sustenta": false,
+  "ingenuo M06 citacao_nao_sustenta": false,
+  "ingenuo T04 citacao_nao_sustenta": true,
+  "melhor-busca F03 citacao_nao_sustenta": true,
+  "agentic M02 citacao_nao_sustenta": true,
+  "agentic M05 citacao_nao_sustenta": false,
+  "agentic N01 citacao_nao_sustenta": false,
+  "agentic T05 citacao_nao_sustenta": false,
+  "agentic V01 citacao_nao_sustenta": true,
+  "agentic V05 citacao_nao_sustenta": false
+ }
+}

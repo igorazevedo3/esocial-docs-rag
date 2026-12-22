@@ -11,8 +11,8 @@ from assistente import llm, rastro
 from assistente.busca import Resultado
 from assistente.citacao import CitacaoInvalida, achar, conferir
 from assistente.itens import Item, Linha, montar_itens
-from assistente.responder import Assistente, Escrita
-from assistente.trechos import por_item, por_tamanho
+from assistente.responder import CONFIGS, Assistente, Decisao, Escrita
+from assistente.trechos import Trecho, por_item, por_tamanho
 from assistente.versao import citadas, escolher
 
 LINHAS = [
@@ -31,14 +31,31 @@ def itens(versao: str = "13.2026") -> list[Item]:
 
 
 class BuscadorFalso:
+    """Acha só o primeiro item. O segundo existe no índice, mas só chega por quem o pede."""
+
+    def __init__(self, versao: str = "13.2026") -> None:
+        self.versao = versao
+
+    def trechos(self) -> dict[str, Trecho]:
+        return {t.id: t for t in por_item(itens(self.versao))}
+
     def buscar(self, pergunta: str, modo: str) -> list[Resultado]:
-        return [Resultado(t, i, i, None, i) for i, t in enumerate(por_item(itens()), 1)]
+        feitas.append((self.versao, pergunta))
+        return [Resultado(next(iter(self.trechos().values())), 1, 1, None, 1)]
+
+
+feitas: list[tuple[str, str]] = []
+
+
+@pytest.fixture(autouse=True)
+def _limpar() -> None:
+    feitas.clear()
 
 
 class ModeloFalso:
     """Devolve as respostas combinadas, uma por chamada, e guarda o que recebeu."""
 
-    def __init__(self, *respostas: Escrita | None | Exception) -> None:
+    def __init__(self, *respostas: BaseModel | None | Exception) -> None:
         self.respostas, self.mensagens = list(respostas), []  # type: ignore[var-annotated]
 
     def __call__(self, instrucao: str, mensagem: str, formato: type[BaseModel]) -> tuple[Any, llm.Uso]:
@@ -55,7 +72,7 @@ def escrita(*frases: str, situacao: str = "respondida", trecho: int = 1) -> Escr
 
 
 def assistente(modelo: ModeloFalso) -> Assistente:
-    return Assistente(lambda versao, corte: BuscadorFalso(), itens, modelo)  # type: ignore[arg-type,return-value]
+    return Assistente(lambda versao, corte: BuscadorFalso(versao), itens, modelo)  # type: ignore[arg-type,return-value]
 
 
 # --- citação
@@ -96,7 +113,7 @@ def test_citacao_invalida(frase: str, motivo: str) -> None:
 
 def test_citacao_inventada_e_barrada_depois_de_uma_correcao() -> None:
     modelo = ModeloFalso(escrita(RUIM), escrita(RUIM))
-    execucao = assistente(modelo).perguntar("Qual é o prazo?")
+    execucao = assistente(modelo).perguntar("Qual é o prazo?", "melhor-busca")
     assert execucao.resposta is not None
     assert execucao.resposta.situacao == "nao_encontrada"
     assert execucao.resposta.afirmacoes == [] and execucao.resposta.citacoes == []
@@ -105,7 +122,7 @@ def test_citacao_inventada_e_barrada_depois_de_uma_correcao() -> None:
 
 def test_correcao_mostra_o_problema_e_vale_a_segunda_resposta() -> None:
     modelo = ModeloFalso(escrita(BOA, RUIM), escrita(BOA))
-    execucao = assistente(modelo).perguntar("Qual é o prazo?")
+    execucao = assistente(modelo).perguntar("Qual é o prazo?", "melhor-busca")
     assert "Problemas" not in modelo.mensagens[0]
     assert f'A frase "{RUIM}" não existe' in modelo.mensagens[1]
     assert execucao.resposta is not None
@@ -117,19 +134,23 @@ def test_trecho_que_nao_existe_e_resposta_sem_citacao_sao_problemas() -> None:
     sem_citacao = Escrita.model_validate(
         {"situacao": "respondida", "afirmacoes": [{"texto": "x", "citacoes": []}]}
     )
-    execucao = assistente(ModeloFalso(escrita(BOA, trecho=9), sem_citacao)).perguntar("Qual é o prazo?")
+    execucao = assistente(ModeloFalso(escrita(BOA, trecho=9), sem_citacao)).perguntar(
+        "Qual é o prazo?", "melhor-busca"
+    )
     assert execucao.problemas == [["O trecho 9 não existe."], ['A afirmação "x" não tem citação.']]
     assert execucao.resposta is not None and execucao.resposta.situacao == "nao_encontrada"
 
 
 def test_recusa_mostra_so_o_mais_proximo_que_foi_comprovado() -> None:
-    execucao = assistente(ModeloFalso(escrita(BOA, RUIM, situacao="nao_encontrada"))).perguntar("E a multa?")
+    execucao = assistente(ModeloFalso(escrita(BOA, RUIM, situacao="nao_encontrada"))).perguntar(
+        "E a multa?", "melhor-busca"
+    )
     assert execucao.resposta is not None
     assert [a.texto for a in execucao.resposta.afirmacoes] == [f"Afirmação {BOA}"]
 
 
 def test_mesma_frase_em_duas_afirmacoes_vira_uma_citacao() -> None:
-    execucao = assistente(ModeloFalso(escrita(BOA, BOA))).perguntar("Qual é o prazo?")
+    execucao = assistente(ModeloFalso(escrita(BOA, BOA))).perguntar("Qual é o prazo?", "melhor-busca")
     assert execucao.resposta is not None
     assert len(execucao.resposta.citacoes) == 1
     assert [a.citacoes for a in execucao.resposta.afirmacoes] == [[1], [1]]
@@ -137,16 +158,18 @@ def test_mesma_frase_em_duas_afirmacoes_vira_uma_citacao() -> None:
 
 def test_versao_fora_da_base_nao_busca_nem_paga() -> None:
     modelo = ModeloFalso()
-    execucao = assistente(modelo).perguntar("O que diz a versão 02.2024 sobre férias?")
+    execucao = assistente(modelo).perguntar("O que diz a versão 02.2024 sobre férias?", "melhor-busca")
     assert execucao.resposta is not None
     assert execucao.resposta.situacao == "versao_nao_coberta"
     assert "05.2025 e 13.2026" in execucao.resposta.aviso
-    assert modelo.mensagens == [] and execucao.resultados is None and execucao.custo_usd == 0
+    assert modelo.mensagens == [] and execucao.buscas == [] and execucao.custo_usd == 0
 
 
 @pytest.mark.parametrize("segunda", [None, llm.FalhaLLM("O modelo não respondeu.")])
 def test_falha_do_modelo_vira_mensagem_sem_resposta_pela_metade(segunda: Exception | None) -> None:
-    execucao = assistente(ModeloFalso(escrita(BOA, RUIM), segunda)).perguntar("Qual é o prazo?")
+    execucao = assistente(ModeloFalso(escrita(BOA, RUIM), segunda)).perguntar(
+        "Qual é o prazo?", "melhor-busca"
+    )
     assert execucao.resposta is None
     assert execucao.erro is not None and execucao.erro.startswith("O modelo")
     assert execucao.custo_usd > 0, "o que já foi gasto continua registrado"
@@ -158,19 +181,21 @@ def test_falha_do_embedding_tambem_vira_mensagem() -> None:
     def buscador(versao: str, corte: str) -> Any:
         raise OpenAIError("chave recusada")
 
-    execucao = Assistente(buscador, itens, ModeloFalso()).perguntar("Qual é o prazo?")
+    execucao = Assistente(buscador, itens, ModeloFalso()).perguntar("Qual é o prazo?", "melhor-busca")
     assert execucao.resposta is None
     assert execucao.erro is not None and "Confira a chave" in execucao.erro
 
 
 def test_custo_e_tokens_somam_as_duas_chamadas(tmp_path: Path) -> None:
-    execucao = assistente(ModeloFalso(escrita(RUIM), escrita(BOA))).perguntar("Qual é o prazo?")
+    execucao = assistente(ModeloFalso(escrita(RUIM), escrita(BOA))).perguntar(
+        "Qual é o prazo?", "melhor-busca"
+    )
     # Cada chamada: 500 mil novos x 0,10 + 500 mil em cache x 0,01 + 100 mil de saída x 0,50 = 0,105
     assert execucao.custo_usd == pytest.approx(0.21)
     rastro.gravar(execucao.para_gravar(), tmp_path / "x.jsonl")
     gravada = json.loads((tmp_path / "x.jsonl").read_text("utf-8"))
     assert [c["entrada"] for c in gravada["chamadas"]] == [1_000_000, 1_000_000]
-    assert gravada["trechos"][0]["vetorial"] == 1
+    assert gravada["buscas"][0]["trechos"][0]["vetorial"] == 1
 
 
 def test_erro_da_openai_vira_falha_clara(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -184,6 +209,66 @@ def test_erro_da_openai_vira_falha_clara(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(llm, "cliente", Cliente)
     with pytest.raises(llm.FalhaLLM, match="não respondeu"):
         llm.perguntar("", "", Escrita)
+
+
+# --- agentic
+
+DOIS = "deve observar o item 10.10 do S-2200"
+
+
+def decisao(basta: bool, *itens_: tuple[str, str], versoes: tuple[str, ...] = ("13.2026",)) -> Decisao:
+    pedidos = [{"secao": s, "item": i} for s, i in itens_]
+    return Decisao.model_validate(
+        {"basta": basta, "falta": "x", "consulta": "outros termos", "itens": pedidos, "versoes": versoes}
+    )
+
+
+def test_quando_basta_nao_ha_busca_extra() -> None:
+    execucao = assistente(ModeloFalso(decisao(True), escrita(BOA))).perguntar("Qual é o prazo?", "agentic")
+    assert len(feitas) == 1 and len(execucao.chamadas) == 2
+
+
+def test_nunca_ha_mais_de_uma_busca_extra() -> None:
+    """Mesmo com a decisão dizendo que falta algo e a escrita errando, a busca extra é uma só."""
+    modelo = ModeloFalso(decisao(False), escrita(RUIM), escrita(RUIM))
+    execucao = assistente(modelo).perguntar("Qual é o prazo?", "agentic")
+    assert feitas == [("13.2026", "Qual é o prazo?"), ("13.2026", "outros termos")]
+    assert len(execucao.chamadas) == 3, "uma decisão e duas escritas"
+
+
+def test_busca_extra_traz_o_item_apontado_e_nao_repete_trecho() -> None:
+    modelo = ModeloFalso(decisao(False, ("S-2206", "2")), escrita(DOIS, trecho=2))
+    execucao = assistente(modelo).perguntar("Qual é o prazo?", "agentic")
+    assert [t.origens[0].item for t in execucao.lidos] == ["1", "2"]
+    assert execucao.resposta is not None and execucao.resposta.citacoes[0].item == "2"
+
+
+def test_comparacao_faz_uma_busca_por_versao_e_cita_as_duas() -> None:
+    respostas = Escrita(
+        situacao="respondida", afirmacoes=[*escrita(BOA).afirmacoes, *escrita(BOA, trecho=2).afirmacoes]
+    )
+    execucao = assistente(ModeloFalso(decisao(True), respostas)).perguntar(
+        "O que mudou entre as versões?", "agentic"
+    )
+    assert [v for v, _ in feitas] == ["05.2025", "13.2026"]
+    assert execucao.resposta is not None
+    assert [c.versao for c in execucao.resposta.citacoes] == ["05.2025", "13.2026"]
+
+
+def test_busca_extra_em_outra_versao_aparece_no_aviso_e_respeita_a_versao_pedida() -> None:
+    modelo = ModeloFalso(decisao(False, versoes=("05.2025",)), escrita(BOA))
+    execucao = assistente(modelo).perguntar("O campo mudou de nome?", "agentic")
+    assert execucao.resposta is not None and "Consultei também a versão 05.2025" in execucao.resposta.aviso
+    feitas.clear()
+    modelo = ModeloFalso(decisao(False, versoes=("05.2025",)), escrita(BOA))
+    assistente(modelo).perguntar("O campo mudou de nome?", "agentic", "13.2026")
+    assert {v for v, _ in feitas} == {"13.2026"}
+
+
+@pytest.mark.parametrize("config", [c for c in CONFIGS if c != "agentic"])
+def test_as_outras_configuracoes_nao_decidem_nem_comparam(config: str) -> None:
+    execucao = assistente(ModeloFalso(escrita(BOA))).perguntar("Compare as duas versões", config)
+    assert [v for v, _ in feitas] == ["13.2026"] and execucao.decisao is None
 
 
 # --- versão
@@ -208,10 +293,10 @@ def test_versoes_citadas(pergunta: str, esperadas: list[str]) -> None:
 
 
 def test_versao_escolhida_e_aviso() -> None:
-    assert escolher("Qual é o prazo?").versao == "13.2026"
+    assert escolher("Qual é o prazo?").versoes == ("13.2026",)
     assert "02/12/2026" in escolher("Qual é o prazo?").aviso
     assert escolher("Compare as versões 05.2025 e 13.2026").aviso.startswith("A pergunta cita mais de uma")
-    assert escolher("Qual é o prazo?", "05.2025").versao == "05.2025"
+    assert escolher("Qual é o prazo?", "05.2025").versoes == ("05.2025",)
 
 
 # --- Langfuse

@@ -28,6 +28,9 @@ dev = [
     "ruff>=0.9",
     "tiktoken>=0.14",
 ]
+juiz = [
+    "ragas>=0.4.4,<0.5",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -44,5 +47,5 @@ strict = true
 files = ["assistente", "evals"]
 
 [[tool.mypy.overrides]]
-module = ["pdfplumber.*", "yaml.*", "bm25s.*", "Stemmer.*", "fastembed.*", "tiktoken.*"]
+module = ["pdfplumber.*", "yaml.*", "bm25s.*", "Stemmer.*", "fastembed.*", "tiktoken.*", "ragas.*"]
 ignore_missing_imports = true

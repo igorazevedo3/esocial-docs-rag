@@ -174,3 +174,87 @@ Os números estão no [relatório](relatorios/onda-4-resposta.md). Rodei duas ve
 - Célula de tabela com menos de 4 palavras não pode ser citada. O modelo precisa citar outra frase.
 - Uma frase que atravessa dois itens é recusada, mesmo que exista no manual.
 - O Langfuse foi testado com um receptor local. Não testei com uma conta de verdade. Se ele estiver fora do ar, a resposta sai, mas o comando demora alguns segundos a mais.
+
+## Onda 5: agentic e medir a resposta
+
+### Regras escritas antes da primeira execução
+
+- **`agentic`:** a mesma busca da `melhor-busca`, com três peças a mais: uma busca por versão nas comparações, uma decisão "o que achei basta?" e no máximo uma busca extra.
+- **Busca extra:** o modelo escreve novos termos e pode apontar itens citados nos trechos, como "S-2200, item 10.10". Até 5 trechos novos por versão entram junto dos primeiros.
+- **Decisão com duas saídas, e não três:** basta ou falta algo. O desenho previa também recusar nesse ponto. Quem recusa é só quem escreve, para haver um lugar só.
+- **Correção, com o juiz `gpt-6.1-terra`:** a resposta está certa quando traz todos os fatos de `deve_conter`, com qualquer redação, e não comete o `erro_critico`. Nas perguntas sem resposta, está certa quando a situação é `nao_encontrada` e nada foi inventado.
+- **Sustentação:** o juiz diz, para cada afirmação, se as frases citadas a sustentam, lidas dentro do trecho de onde saíram.
+- **Fidelidade:** Ragas, com o mesmo juiz, só nas respostas com situação `respondida`.
+- **Suspeitas de trava:** inventar resposta, citação que não sustenta e regra da versão ou da data errada. O juiz aponta, e Igor confirma.
+- **Conferência do juiz:** 15 respostas, com pelo menos 13 concordâncias. Até 7 são notas "errada", e o resto é "certa", sorteadas com semente fixa. Igor julga sem ver a nota do juiz. Se todas fossem "certa", concordar seria fácil demais.
+- **Vencedora:** a de maior correção, entre as que não violam travas. Até 2 perguntas de diferença é empate, e vence a mais barata. A especificação não diz o que fazer se todas violarem. Nesse caso, a regra vale entre todas, e as violações precisam ser corrigidas antes da rodada reservada.
+- **Ajustes:** posso mudar instruções e código olhando só as perguntas de desenvolvimento. Cada mudança depois da primeira rodada fica registrada aqui.
+
+### Mudanças depois da primeira rodada
+
+A primeira rodada deu 15, 15 e 21 respostas certas de 32 (`ingenuo`, `melhor-busca` e `agentic`). Lendo os erros, mudei duas coisas, uma vez só:
+
+- **Instrução de escrita, igual para as três:** pedia afirmações "curtas", e o modelo cortava condições, exceções e próximos passos. Agora pede a resposta completa.
+- **Juiz:** cobrava prova da frase "Respondi pela versão mais recente", que é escrita pelo código. Agora ignora essa linha.
+
+Depois disso, parei. Parte dos erros que sobraram parece rigor do juiz, e quem decide isso é a conferência de Igor.
+
+### Decisões
+
+| Decidi | Em vez de | Por quê |
+| --- | --- | --- |
+| A busca extra pode abrir um item pelo número | Só trocar as palavras da busca | O manual remete a itens o tempo todo. Pedir "S-2200, item 10.10" é exato. |
+| O juiz marca fato por fato, e o código decide a nota | Pedir ao juiz "certa ou errada" | A regra fica visível e testada, e dá para ver qual fato faltou. |
+| O resultado guarda o id dos trechos, e não o texto | Guardar o que o modelo leu | A licença não permite redistribuir o manual processado. |
+| Ragas em um grupo separado, sem estatística de uso | Instalar para todos | Ele traz dezenas de pacotes, e quem só usa o assistente não precisa. |
+| Publicar a primeira rodada depois da mudança | Publicar a melhor | A repetição deu 26 certas no `agentic`, contra 24. Escolher a maior seria enganar o leitor. |
+
+### Primeira conferência: 11 de 15, abaixo do mínimo de 13
+
+As notas não valeram. As quatro discordâncias foram para o mesmo lado: Igor aceitou, e o juiz recusou.
+
+- **O juiz foi literal demais (M04 e F03).** Em F03, "envie o S-2206 para mostrar a mudança" só faz sentido se o código 4 podia ser usado, e ele cobrou a frase escrita.
+- **A tela pedia uma nota geral (V05 e M01).** O juiz marca fato por fato, e Igor julgava o conjunto. M01 trouxe 1 dos 3 fatos.
+
+O que mudei, uma vez só:
+
+- **Juiz:** compara o sentido, aceita resposta mais específica e aceita consequência necessária. Continua recusando fato omitido.
+- **Tela:** Igor responde às mesmas perguntas do juiz, e a mesma regra calcula a nota.
+- **Suspeitas de trava:** passam a ser confirmadas em todas as configurações. Antes, só na líder, e ela podia ser eliminada por ser a única olhada.
+- **Escrita, igual para as três:** cada afirmação só com o que as frases dela sustentam. Igor confirmou 2 violações no `agentic` (M05 e V01).
+
+A segunda conferência usa outras 15 respostas. Repetir as mesmas mediria se o juiz decorou, porque ele foi corrigido com base nelas. **O juiz corrigido ainda discorda de 4 daquelas 15**, então a segunda conferência pode não passar.
+
+### Resultado
+
+Os números estão no [relatório](relatorios/onda-5-resposta.md) e **dependem da segunda conferência**.
+
+- **O `agentic` lidera nas quatro medições:** 21, 24, 26 e 27 certas de 32. As outras ficaram entre 15 e 20.
+- **A subida de 24 para 27 é da régua, e não das respostas.** O juiz corrigido também dá 27 às respostas antigas.
+- **O ganho vem quase todo das comparações entre versões.** É a busca por versão, e não só a busca extra.
+- **As citações que não sustentam continuam.** O juiz suspeita de 6 respostas do `agentic`, contra 3 antes da mudança na escrita. Quase todas são informação a mais, depois da resposta principal. Pedir com jeito ao modelo não resolveu.
+
+### O que deu errado
+
+| Problema | Como apareceu | Correção |
+| --- | --- | --- |
+| O modelo leu os itens 10.10 e 10.11 e não disse o que eles pedem (M01) | Leitura das respostas erradas | A instrução passou a pedir isso, mas não resolveu. Continua aberto. |
+| Os trechos do item apontado podem não caber nos 5 da busca extra | O item 18 do `S-1200` tem mais de 20 filhos | Entram primeiro os que a busca também achou. |
+
+### Segunda conferência: 10 de 15, e a regra para a terceira
+
+A segunda também não passou, com o juiz já corrigido. Nas cinco discordâncias, Igor marcou como presente um fato que o juiz não achou. Em quatro, os termos do fato não aparecem na resposta. A tela mostrava a lista de fatos ao lado da resposta, o que facilita confundir as duas.
+
+Igor escolheu repetir às cegas, em vez de revisar só as cinco. Regras, escritas antes da terceira:
+
+- **O juiz não muda**, nem as respostas. Só a tela: mostra a resposta e pergunta um fato por vez.
+- **15 respostas novas**, sem as 7 perguntas em que Igor já soube a opinião do juiz.
+- **Mínimo de 13**, como antes. O relatório mostra as três conferências. Repetir até passar, sem contar as que falharam, não provaria nada.
+- **É a última.** Se não passar, as notas saem como "não validadas por pessoa", e o README diz isso.
+
+### Terceira conferência: 15 de 15, e as notas valem
+
+- **Com a tela que pergunta um fato por vez, Igor e o juiz concordaram em tudo.** O juiz e as respostas eram os mesmos da segunda. A leitura mais provável é que boa parte do desacordo vinha da tela, e não do juiz. Não dá para provar: as 15 respostas eram outras.
+- **Ressalva:** 4 das 15 eram recusas certas, fáceis de julgar.
+- **Vencedora: `agentic`**, com 27 de 32. As três configurações têm trava confirmada, então a regra vale entre todas. Ela passa a ser o padrão do comando `perguntar`.
+- **Em aberto, e bloqueia o lançamento:** citações que não sustentam a afirmação, confirmadas em M02 e V01. A instrução não resolveu.
