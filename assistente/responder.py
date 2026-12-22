@@ -20,8 +20,8 @@ from assistente.fontes import FONTES
 from assistente.trechos import Trecho
 from assistente.versao import escolher
 
-PADRAO = "agentic"
-"""A vencedora da onda 5, pela regra da especificação."""
+PADRAO = "agentic-conferido"
+"""A vencedora da onda 5, mais a conferência de sustentação adotada na onda 5b."""
 PARA_O_MODELO = 5
 """Trechos de cada busca que o modelo lê."""
 TENTATIVAS = 2
