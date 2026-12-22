@@ -9,6 +9,7 @@ import yaml
 
 PASTA = Path(__file__).parent
 DESENVOLVIMENTO = PASTA / "gabarito" / "desenvolvimento.yaml"
+DIA_A_DIA = PASTA / "gabarito" / "dia-a-dia.yaml"
 MANIFESTO = PASTA / "manifesto.json"
 
 
@@ -17,9 +18,14 @@ def carregar(caminho: Path = DESENVOLVIMENTO) -> list[dict[str, Any]]:
     return casos
 
 
-def hash_esperado() -> str:
-    return str(json.loads(MANIFESTO.read_text("utf-8"))["desenvolvimento_sha256"])
+def carregar_tudo() -> list[dict[str, Any]]:
+    """As 32 perguntas do gabarito original e as 10 com palavras do dia a dia."""
+    return carregar() + carregar(DIA_A_DIA)
 
 
-def hash_atual() -> str:
-    return hashlib.sha256(DESENVOLVIMENTO.read_bytes()).hexdigest()
+def hash_esperado(chave: str = "desenvolvimento_sha256") -> str:
+    return str(json.loads(MANIFESTO.read_text("utf-8"))[chave])
+
+
+def hash_atual(caminho: Path = DESENVOLVIMENTO) -> str:
+    return hashlib.sha256(caminho.read_bytes()).hexdigest()

@@ -2,6 +2,7 @@
   "congelado_em": "2026-12-21",
   "algoritmo": "SHA-256",
   "desenvolvimento_sha256": "78e06ca18a7493168128548276ff46d419711ad47da7ef8bf0fb34f4d32b2619",
+  "dia_a_dia_sha256": "1dff8dd51750e13163c9257567c08e11a7721fc68371f5b31c943ad4f6bba1ef",
   "reservado_sha256": "72f6e2d280c6e0f85b312e578a2938d3150f5908bf97b7b55855a99859fba197",
   "nota": "O arquivo reservado fica com Igor, fora do repositório, até a onda 7. O hash prova que ele não mudou."
 }

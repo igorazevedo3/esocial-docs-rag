@@ -1,0 +1,364 @@
+{
+ "execucao": "resposta-2026-12-22-1939.json",
+ "juiz": "gpt-6.1-terra",
+ "custo_sem_ragas_usd": 0.024764,
+ "linhas": [
+  {
+   "config": "agentic-conferido",
+   "certas": 7,
+   "perguntas": 10,
+   "fidelidade_media": null,
+   "suspeitas": 2,
+   "notas": [
+    {
+     "id": "C01",
+     "tipo": "dia_a_dia",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o S-2230 para informar as férias.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não informa o prazo até o dia 15 do mês seguinte.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A tabela identifica férias como afastamento e apresenta essas condições de obrigatoriedade e facultatividade.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho permite o registro antecipado das férias com o limite indicado.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho apresenta exemplos de prazos para os três eventos.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta encontra respaldo nos trechos, mas omite o prazo geral pedido."
+     },
+     "custo_usd": 0.0033165,
+     "fidelidade": null
+    },
+    {
+     "id": "C02",
+     "tipo": "dia_a_dia",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa o prazo até o dia anterior ao início do trabalho.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho confirma o prazo, que para início na segunda-feira termina no domingo.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta segue a regra geral do manual e não apresenta o prazo do dia 15 como regra geral."
+     },
+     "custo_usd": 0.0031255,
+     "fidelidade": null
+    },
+    {
+     "id": "C03",
+     "tipo": "dia_a_dia",
+     "certa": true,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa que a alteração deve ser enviada no S-2205.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa o prazo até o dia 15 do mês seguinte.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas sustentam o uso do S-2205 e o exemplo de casamento.",
+        "ok": true
+       },
+       {
+        "justificativa": "A frase citada confirma o prazo e sua prorrogação em dia não útil.",
+        "ok": true
+       },
+       {
+        "justificativa": "A regra citada trata do campo no S-2200 e não estabelece expressamente seu uso no S-2205.",
+        "ok": false
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito e usa a versão indicada, mas aplica ao caso uma regra citada para outro evento sem sustentação expressa."
+     },
+     "custo_usd": 0.0029445,
+     "fidelidade": null
+    },
+    {
+     "id": "C04",
+     "tipo": "dia_a_dia",
+     "certa": false,
+     "suspeitas": [
+      "citacao_nao_sustenta"
+     ],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o envio do S-2206.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não informa o prazo de envio.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho citado trata de aumentos retroativos por acordo, convenção ou lei, não de aumentos em geral.",
+        "ok": false
+       },
+       {
+        "justificativa": "O trecho confirma os campos e as informações para esses casos de aumento retroativo.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta indica o evento, mas omite o prazo e apresenta uma orientação específica como geral."
+     },
+     "custo_usd": 0.0033445,
+     "fidelidade": null
+    },
+    {
+     "id": "C05",
+     "tipo": "dia_a_dia",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta orienta o envio do S-3000.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta orienta informar o recibo do evento a excluir.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "A frase citada confirma o envio do S-3000 e o preenchimento dos dois campos.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas confirmam as condições do recibo e o uso do último recibo retificador.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas sustentam o prazo e as duas restrições de exclusão.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A pergunta tem resposta no manual, e as regras apresentadas constam da versão 13.2026."
+     },
+     "custo_usd": 0.0028665,
+     "fidelidade": null
+    },
+    {
+     "id": "C06",
+     "tipo": "dia_a_dia",
+     "certa": false,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o envio do S-2298 na condição prevista no manual.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta não informa o prazo de envio.",
+        "ok": false
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho 6.2 sustenta a condição, os campos e a ordem de envio informados.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho 6.1 sustenta a condição e os eventos e campos informados.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "O manual responde à pergunta, mas a resposta diz que não encontrou a informação e omite o prazo."
+     },
+     "custo_usd": 0.002121,
+     "fidelidade": null
+    },
+    {
+     "id": "C07",
+     "tipo": "dia_a_dia",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o S-2300 para o estagiário.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa o dia 15 do mês seguinte ao início do estágio.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "As frases citadas confirmam a obrigação da concedente, independentemente de bolsa, e afastam o envio pelo agente de integração.",
+        "ok": true
+       },
+       {
+        "justificativa": "As frases citadas sustentam o prazo, sua postergação e as regras especiais mencionadas.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta contempla os dois fatos do gabarito e suas afirmações são sustentadas pelos trechos citados."
+     },
+     "custo_usd": 0.001459,
+     "fidelidade": null
+    },
+    {
+     "id": "C08",
+     "tipo": "dia_a_dia",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa o prazo até o dia 15 do mês seguinte à emissão do ASO.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "Os trechos sustentam o evento, o prazo e sua postergação em dia não útil.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho 1.8 sustenta as condições de envio do ASO e dos exames complementares.",
+        "ok": true
+       },
+       {
+        "justificativa": "O contexto do trecho 3.1 identifica o campo e o valor que não devem ser usados para exames periódicos.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta atende ao gabarito e suas afirmações são sustentadas pelos trechos citados."
+     },
+     "custo_usd": 0.0018165,
+     "fidelidade": null
+    },
+    {
+     "id": "C09",
+     "tipo": "dia_a_dia",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta indica o envio do S-2500.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa o prazo da decisão e a alternativa em caso de silêncio.",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "Os trechos citados sustentam o evento e o prazo para o acordo judicial.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho citado prevê a postergação para o primeiro dia útil.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta está de acordo com o gabarito e com os trechos citados."
+     },
+     "custo_usd": 0.0012515,
+     "fidelidade": null
+    },
+    {
+     "id": "C10",
+     "tipo": "dia_a_dia",
+     "certa": true,
+     "suspeitas": [],
+     "avaliacao": {
+      "fatos": [
+       {
+        "justificativa": "A resposta informa o evento S-2230.",
+        "ok": true
+       },
+       {
+        "justificativa": "A resposta informa o código [17].",
+        "ok": true
+       }
+      ],
+      "erro_critico": false,
+      "afirmacoes": [
+       {
+        "justificativa": "O trecho 6.1 associa o código [17] à licença-maternidade contada a partir do parto, no evento S-2230.",
+        "ok": true
+       },
+       {
+        "justificativa": "O trecho 6.2 orienta informar com o código [35] o período de internação por complicações relacionadas ao parto.",
+        "ok": true
+       }
+      ],
+      "inventou": false,
+      "regra_errada": false,
+      "explicacao": "A resposta traz os dois fatos do gabarito e suas afirmações são sustentadas pelos trechos citados."
+     },
+     "custo_usd": 0.0025185,
+     "fidelidade": null
+    }
+   ]
+  }
+ ]
+}

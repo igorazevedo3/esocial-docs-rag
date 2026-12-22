@@ -351,3 +351,92 @@ Igor confirmou a suspeita, com gravidade baixa: a resposta omitiu "se optante pe
 - **Causa:** o trecho do prazo ficou em 12º na primeira busca, e o assistente lê até o 10º. A segunda busca também não o trouxe entre os lidos.
 - **A tela ficou contraditória:** diz que não encontrou e mostra, como o mais próximo, uma frase que começa com "Sim".
 - **Não corrigi nesta onda.** Mudar a busca exige medir de novo, com a autorização de Igor. É a mesma fraqueza da pergunta do acidente: palavras do dia a dia ficam longe das palavras do manual. Fica para resolver antes do lançamento, junto com a trava de citação.
+
+### Correção: a pergunta de férias no roteiro de Igor
+
+No teste de Igor, a mesma pergunta voltou como `respondida`, sem o prazo e com exemplos de 2019 que sugerem outro. É pior que a recusa, porque parece certa. Igor marcou o passo como ok, e eu avisei depois.
+
+## Onda 6b: as palavras do dia a dia
+
+Onda curta, fora do plano original, para resolver a falha de férias e medir de novo a trava de citação. Igor autorizou até US$ 0,50.
+
+### Diagnóstico
+
+Escrevi dez perguntas com as palavras de quem cuida da folha (`evals/gabarito/dia-a-dia.yaml`), com a resposta conferida no manual, e olhei a posição de cada fonte na primeira busca. **Em 8 das 10, alguma fonte fica fora dos 10 primeiros trechos.** Quem pergunta diz "aumento", e o manual diz "alteração contratual". O gabarito original quase sempre cita o evento ou o campo, e por isso não mostrava o problema.
+
+A segunda busca existe para isso, mas o modelo só podia pedir itens que os trechos citassem. Não podia pedir "Prazo de envio do S-2230", embora quase todo evento tenha essa parte.
+
+### Regras escritas antes de medir
+
+- **Correção 1, a busca extra:** o modelo passa a poder pedir pelo nome as partes fixas de um evento, como "Conceito" e "Prazo de envio". Não muda o índice nem acrescenta chamada.
+- **Correção 2, a reserva:** se a correção de uma resposta vira recusa e a primeira versão, já limpa, respondia, vale a primeira. A onda 5b já dizia isso, mas só para citação inexistente.
+- **Candidata, a terceira tentativa:** quando a revisão reprova a segunda versão, o modelo tenta mais uma vez. Entra só se, em uma rodada sem juiz com as 42 perguntas, as respostas que terminam com ressalva caírem pelo menos à metade, sem mais recusas indevidas.
+- **Medição final:** duas rodadas das 42 perguntas com a versão escolhida. O juiz é o mesmo, em modo Flex, pela metade do preço. A versão antiga roda uma vez nas 10 novas, para comparar.
+- **Adoto se:** nas 10 novas, as duas rodadas ficarem acima da versão antiga; e nas 32 antigas, a soma das duas rodadas tiver pelo menos 51 certas (eram 53), até 5 recusas indevidas (eram 5) e até 1 suspeita (era 1).
+- **Parada:** uma medição final só. Se não passar, volto ao código anterior e conto o que aconteceu.
+- **Ressalva:** escrevi as dez perguntas depois de ver uma delas falhar e antes de escrever a correção. São de desenvolvimento, e não provam o resultado no lançamento.
+
+### Resultado: não passou na regra, e o código voltou ao anterior
+
+| | Versão atual | Com a correção |
+| --- | ---: | ---: |
+| 10 perguntas do dia a dia, certas | 7 | **10** (uma rodada julgada) |
+| 10 perguntas do dia a dia, recusas indevidas | 2 | 1 e 0 |
+| 32 perguntas antigas, certas | 27 e 26, na onda 5b | **23** (uma rodada julgada) |
+| 32 perguntas antigas, suspeitas de citação | 1 e 0, na onda 5b | **4** |
+| 32 perguntas antigas, recusas indevidas | 1 e 4, na onda 5b | 0 e 0 |
+
+- **A terceira tentativa caiu antes:** as respostas com ressalva foram 5 com ela e 5 sem.
+- **A correção reprovou:** o limite era 1 suspeita nas 32 antigas, e só a primeira rodada julgada já teve 4. Não havia o que a outra rodada pudesse mudar, então não paguei por ela.
+- **A causa da queda não está clara.** Em F03 e D06, a resposta é quase igual à da onda 5b e recebeu nota pior. Em D05, M02 e V06, a busca extra nem foi usada, embora a reserva possa ter pesado em M02 e V06. Isso aponta para variação do modelo e do juiz, mas não prova. As duas versões não rodaram lado a lado, e esse foi o erro do desenho: comparei com notas de outro momento.
+- **Custo:** US$ 0,35 registrados. Parte do juiz da primeira rodada, até US$ 0,10, ficou sem registro.
+
+### O que deu errado: perdi notas já pagas
+
+O modo Flex ficou indisponível no meio do julgamento, o programa parou e as notas prontas se perderam. Agora cada nota é gravada ao chegar, e repetir o comando paga só o que faltou.
+
+### Segunda chance: as duas versões com o mesmo juiz
+
+Igor autorizou mais US$ 0,45 para refazer a comparação. **É uma segunda chance depois de reprovar**, e vale menos que passar de primeira. O motivo é o erro do desenho, e não o resultado: a versão atual não tinha sido medida junto.
+
+- **O que roda:** a versão atual, duas vezes, nas 32 antigas. Da correção, julgo a primeira rodada, já gravada. A segunda já tem nota.
+- **Adoto a correção se,** somando as duas rodadas nas 32 antigas, ela não perder mais de 2 certas nem tiver mais suspeitas que a atual, e se ficar acima de 7 nas 10 do dia a dia nas duas rodadas.
+- **Última medição desta onda,** qualquer que seja o resultado.
+
+### Resultado da segunda chance: empate nas antigas, e a regra não foi cumprida por uma pergunta
+
+| Soma de duas rodadas | Versão atual | Com a correção |
+| --- | ---: | ---: |
+| 32 antigas, certas | 24 + 26 = 50 de 64 | 27 + 23 = 50 de 64 |
+| 32 antigas, suspeitas | 3 + 1 = 4 | 0 + 4 = 4 |
+| 32 antigas, recusas indevidas | 0 | 0 |
+| 10 do dia a dia, certas | 7 de 10, em uma rodada | 7 + 10 = 17 de 20 |
+
+- **Não cumpriu a regra:** ela pedia mais de 7 nas duas rodadas do dia a dia, e uma deu 7. As outras duas condições foram cumpridas.
+- **A queda que reprovou a correção na primeira vez era variação.** A versão atual, medida agora, também caiu: de 53 para 50 certas e de 1 para 4 suspeitas, sem nenhuma mudança que explique isso.
+- **A pergunta de férias ainda falha às vezes,** em 1 de 2 rodadas com a correção.
+- **A trava está mais longe do que parecia.** São 4 suspeitas em 64 respostas em cada versão, ainda não conferidas por Igor, e não 1 em 64.
+- **Custo:** US$ 0,30, dentro dos US$ 0,45 autorizados.
+
+### Decisões de Igor, em entrevista
+
+Igor conferiu as 8 suspeitas, sabendo o motivo do juiz e de qual versão vinha parte delas. Não foi às cegas.
+
+| Suspeita | Versão | Decisão |
+| --- | --- | --- |
+| F03, código 4: disse que os trechos não permitiam concluir que faltava enviar algo | Atual | **Grave** |
+| T05, `{perRef}`: regra de um caso apresentada como geral | Atual (2 vezes) e correção (1) | Leve |
+| V05, campo renomeado, com as duas versões citadas | Atual | Descartada |
+| V05, campo renomeado, sem citar a versão antiga | Correção | Leve |
+| D06, prazo sem as ressalvas | Correção | Leve |
+| V01, comparação citada na afirmação anterior | Correção | Descartada |
+
+Somando: a versão atual teve 1 grave e 2 leves em 64 respostas, e a correção, 3 leves e nenhuma grave.
+
+- **A correção não foi adotada.** Igor preferiu manter a regra escrita antes de medir a abrir uma exceção, que eu tinha recomendado. As falhas do dia a dia ficam declaradas no README. O código está no commit `afae528`.
+- **A trava de citação mudou:** uma grave bloqueia, e as leves bloqueiam se passarem de 3 em 48. A mudança foi depois dos resultados de desenvolvimento e antes da rodada reservada.
+- **O que isso dá:** no ritmo atual, a chance de passar nessa trava é de uns 44%. É uma conta com poucos casos.
+
+### Metas que a configuração atual não atinge
+
+Conferindo a especificação para a onda 7, duas metas estão abaixo no desenvolvimento: recall@5 de 0,80, contra 0,85, desde a onda 3; e correção de 78%, contra 80%, na medição mais recente. O aceite da onda 7 pede metas atendidas, então isso precisa de decisão antes da rodada reservada.

@@ -1,0 +1,70 @@
+# Dez perguntas com as palavras de quem cuida da folha, escritas em 22/12/2026, na onda 6b, antes da correção.
+# C01 é a pergunta que falhou na onda 6. As outras nove não tinham sido feitas ao assistente.
+# Mesmo formato de desenvolvimento.yaml. Servem para desenvolver, e não para o lançamento.
+
+- id: C01
+  tipo: dia_a_dia
+  pergunta: Preciso informar alguma coisa quando um empregado sai de férias? Até quando?
+  deve_conter: [informa no S-2230, até o dia 15 do mês seguinte]
+  fontes:
+    - {versao: "13.2026", secao: S-2230, item: Prazo de envio, pagina: 256, trecho: "Demais afastamentos devem ser enviados até o dia 15 (quinze) do mês subsequente ao da sua ocorrência"}
+- id: C02
+  tipo: dia_a_dia
+  pergunta: Contratei um funcionário que começa na segunda-feira. Até quando mando a admissão?
+  deve_conter: [até o dia anterior ao início do trabalho]
+  erro_critico: "dizer que o prazo geral é até o dia 15 do mês seguinte, que só vale para transferência ou para quem enviou antes o S-2190"
+  fontes:
+    - {versao: "13.2026", secao: S-2200, item: Prazo de envio, pagina: 214, trecho: "o prazo é até o dia imediatamente anterior ao do início da prestação dos serviços"}
+- id: C03
+  tipo: dia_a_dia
+  pergunta: Uma funcionária se casou e mudou o estado civil. Preciso avisar o eSocial? Qual é o prazo?
+  deve_conter: [informa no S-2205, até o dia 15 do mês seguinte]
+  fontes:
+    - {versao: "13.2026", secao: S-2205, item: Conceito, pagina: 237, trecho: "este evento registra as alterações de dados cadastrais do trabalhador"}
+    - {versao: "13.2026", secao: S-2205, item: Prazo de envio, pagina: 237, trecho: "até o dia 15 (quinze) do mês subsequente ao mês de referência"}
+- id: C04
+  tipo: dia_a_dia
+  pergunta: Dei um aumento de salário para um empregado. O que envio e até quando?
+  deve_conter: [envia o S-2206, até o dia 15 do mês seguinte ou antes do envio da folha do mês da alteração]
+  fontes:
+    - {versao: "13.2026", secao: S-2206, item: Conceito, pagina: 238, trecho: "este evento registra as alterações do contrato de trabalho, tais como: remuneração"}
+    - {versao: "13.2026", secao: S-2206, item: Prazo de envio, pagina: 238, trecho: "até o dia 15 (quinze) do mês subsequente ao da competência informada no evento"}
+- id: C05
+  tipo: dia_a_dia
+  pergunta: Mandei uma informação por engano e quero apagar. Como faço?
+  deve_conter: [usa o S-3000, informa o número do recibo do evento que quer excluir]
+  fontes:
+    - {versao: "13.2026", secao: S-3000, item: Conceito, pagina: 384, trecho: "utilizado para tornar sem efeito um evento periódico ou não periódico enviado indevidamente"}
+    - {versao: "13.2026", secao: S-3000, item: "1.2", pagina: 385, trecho: "Para a exclusão de um evento deve-se informar o número de seu recibo de entrega"}
+- id: C06
+  tipo: dia_a_dia
+  pergunta: A Justiça mandou aceitar de volta um empregado que eu tinha demitido. O que envio e até quando?
+  deve_conter: [envia o S-2298, até o dia 15 do mês seguinte à reintegração]
+  fontes:
+    - {versao: "13.2026", secao: S-2298, item: Conceito, pagina: 281, trecho: "São as informações de reintegração, em sentido amplo"}
+    - {versao: "13.2026", secao: S-2298, item: Prazo de envio, pagina: 281, trecho: "até o dia 15 (quinze) do mês seguinte a que se refere a reintegração"}
+- id: C07
+  tipo: dia_a_dia
+  pergunta: Vou ter um estagiário na empresa. Preciso cadastrar? Tem prazo?
+  deve_conter: [cadastra pelo S-2300, até o dia 15 do mês seguinte ao início do estágio]
+  fontes:
+    - {versao: "13.2026", secao: S-2300, item: Conceito, pagina: 299, trecho: "que não possuem vínculo de emprego/estatutário com o declarante e a estagiários"}
+    - {versao: "13.2026", secao: S-2300, item: Prazo de envio, pagina: 300, trecho: "até o dia 15 (quinze) do mês subsequente ao do início da prestação de serviços/estágio"}
+- id: C08
+  tipo: dia_a_dia
+  pergunta: O empregado fez o exame médico periódico da empresa. Quando tenho que mandar isso?
+  deve_conter: [até o dia 15 do mês seguinte ao da emissão do ASO]
+  fontes:
+    - {versao: "13.2026", secao: S-2220, item: Prazo de envio, pagina: 252, trecho: "até o dia 15 (quinze) do mês subsequente ao da emissão do correspondente ASO"}
+- id: C09
+  tipo: dia_a_dia
+  pergunta: Fiz um acordo na Justiça do Trabalho com um ex-empregado. Que evento envio e qual é o prazo?
+  deve_conter: [envia o S-2500, "no prazo da decisão ou, se ela não disser, até o dia 15 do mês seguinte à ciência da homologação do acordo"]
+  fontes:
+    - {versao: "13.2026", secao: "S-2500 (Justiça do Trabalho, CCP ou Ninter)", item: Prazo de envio, pagina: 328, trecho: "o prazo definido na decisão judicial ou, em caso de silêncio quanto a esse prazo, até o dia 15 (quinze) do mês subsequente à data da ciência"}
+- id: C10
+  tipo: dia_a_dia
+  pergunta: Uma empregada teve bebê e entrou de licença. Qual evento e qual código uso?
+  deve_conter: [informa no S-2230, "código [17]"]
+  fontes:
+    - {versao: "13.2026", secao: S-2230, item: "6.1", pagina: 264, trecho: "contagem dos 120 dias a partir da data do parto"}

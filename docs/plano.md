@@ -119,6 +119,16 @@ Fora do plano original. Corrige a trava de citação confirmada na onda 5.
 - [x] O diagnóstico mostra a posição em cada etapa.
 - [x] Um clone limpo funciona seguindo só o README.
 
+## Onda 6b: as palavras do dia a dia
+
+Fora do plano original. Mede perguntas com as palavras do RH e refaz a conta da trava de citação.
+
+**Aceite**
+
+- [x] Dez perguntas do dia a dia, com fonte conferida no manual e arquivo congelado.
+- [x] Correção medida ao lado da versão atual. Não cumpriu a regra e não foi adotada.
+- [x] Você conferiu as suspeitas e definiu a nova regra da trava.
+
 ## Onda 7: lançamento
 
 **Entrega:** rodada reservada, README em PT-BR e inglês, licença, página pública com execuções gravadas.
