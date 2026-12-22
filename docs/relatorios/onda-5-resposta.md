@@ -4,7 +4,11 @@ Gerado por `uv run python -m evals.relatorio_resposta`. Não edite à mão.
 
 Execução de 2026-12-22T17:31:09+00:00, commit `62653d2`, 32 perguntas de desenvolvimento. Responde: `gpt-6-luna`. Julga: `gpt-6.1-terra`. Dados: [respostas](../../evals/resultados/resposta-2026-12-22-1731.json) e [notas](../../evals/resultados/juiz-2026-12-22-1731.json).
 
-**As notas ainda não valem.** Falta a conferência de Igor: 15 respostas, às cegas.
+Igor conferiu 15 de 15 notas às cegas e concordou com o juiz em 10. O mínimo é 13. **As notas ainda não valem.**
+
+Discordâncias: ingenuo M01, melhor-busca M05, melhor-busca V04, melhor-busca F03, ingenuo M04.
+
+Suspeitas de trava confirmadas: ingenuo T04 citacao_nao_sustenta, melhor-busca F03 citacao_nao_sustenta, agentic M02 citacao_nao_sustenta, agentic V01 citacao_nao_sustenta.
 
 ## Vencedora provisória: agentic
 

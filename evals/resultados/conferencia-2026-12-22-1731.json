@@ -1,0 +1,151 @@
+{
+ "notas": {
+  "melhor-busca N02": {
+   "certa": true,
+   "inventou": false,
+   "motivo": ""
+  },
+  "ingenuo T05": {
+   "certa": true,
+   "fatos": [
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "melhor-busca T01": {
+   "certa": true,
+   "fatos": [
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "melhor-busca D01": {
+   "certa": true,
+   "fatos": [
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "ingenuo M01": {
+   "certa": true,
+   "fatos": [
+    true,
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "agentic D05": {
+   "certa": true,
+   "fatos": [
+    true,
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "agentic T02": {
+   "certa": true,
+   "fatos": [
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "melhor-busca M05": {
+   "certa": true,
+   "fatos": [
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "melhor-busca V04": {
+   "certa": true,
+   "fatos": [
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "melhor-busca F03": {
+   "certa": true,
+   "fatos": [
+    true,
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "agentic V01": {
+   "certa": true,
+   "fatos": [
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "ingenuo T06": {
+   "certa": false,
+   "fatos": [
+    false,
+    false
+   ],
+   "erro_critico": false,
+   "motivo": "o assistent falou que nao encontrou no manual"
+  },
+  "ingenuo V06": {
+   "certa": true,
+   "fatos": [
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "ingenuo M04": {
+   "certa": true,
+   "fatos": [
+    true,
+    true,
+    true
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  },
+  "ingenuo M03": {
+   "certa": false,
+   "fatos": [
+    true,
+    false,
+    false
+   ],
+   "erro_critico": false,
+   "motivo": ""
+  }
+ },
+ "suspeitas": {
+  "ingenuo D05 citacao_nao_sustenta": false,
+  "ingenuo M05 citacao_nao_sustenta": false,
+  "ingenuo M06 citacao_nao_sustenta": false,
+  "ingenuo T04 citacao_nao_sustenta": true,
+  "melhor-busca F03 citacao_nao_sustenta": true,
+  "agentic M02 citacao_nao_sustenta": true,
+  "agentic M05 citacao_nao_sustenta": false,
+  "agentic N01 citacao_nao_sustenta": false,
+  "agentic T05 citacao_nao_sustenta": false,
+  "agentic V01 citacao_nao_sustenta": true,
+  "agentic V05 citacao_nao_sustenta": false
+ }
+}
