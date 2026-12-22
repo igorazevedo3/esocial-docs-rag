@@ -1,108 +1,153 @@
-# Assistente do Manual do eSocial
+# eSocial Docs RAG
 
-Em construção. Um assistente que responde perguntas sobre o Manual de Orientação do eSocial, cita de onde tirou cada resposta e diz quando não encontrou. O foco é diagnosticar e medir a busca.
+[Leia em português](README.pt.md)
 
-- [Expectativas](docs/01-expectativas.md), [desenho](docs/02-desenho.md) e [tecnologias](docs/03-stack.md)
-- [Especificação e metas](docs/especificacao.md), definidas antes do código
-- [Plano em ondas](docs/plano.md)
+**An assistant that answers questions about a 435-page Brazilian government manual, quotes the exact sentence and page, and says when the manual has no answer. On the development questions, it got 55 of 64 runs right.**
 
-## O que já funciona
+- **Problem.** eSocial is how Brazilian companies report payroll data to the government. Its manual has over 400 pages and changes several times a year. Finding the right rule, in the right version, takes time, and an LLM on its own can make one up.
+- **Solution.** The assistant searches the manual, answers with the quoted sentence and a link to the page, and refuses when it finds no evidence.
+- **What makes it different.** Search and answer are measured separately, so each error has an address. Code checks that every quote exists in the manual.
+- **Results.** With questions worded the way HR people talk, 19 of 20 runs were right. Each question costs about US$0.0014 and takes 7 seconds (median).
+- **Status.** Not released yet. The 16 held-back questions run only at release, and the result may be lower.
 
-O assistente responde em uma página, no terminal ou por API, com citação conferida, ou diz que não encontrou. Precisa de Docker e de uma chave da OpenAI.
+![An answer with the quoted sentence, and technical mode showing where the search ranked each passage](docs/imagens/resposta.png)
 
-```bash
-cp .env.example .env    # preencha a OPENAI_API_KEY
-docker compose up       # baixa o manual, liga o banco e indexa, por cerca de US$ 0,18
+The page, the code, the docs and the pull requests are in Portuguese, like the manual.
+
+## How it works
+
+```mermaid
+flowchart LR
+    question([Question]) --> version[Picks the version<br/>of the manual<br/>code]
+    version --> search[Searches<br/>by meaning]
+    search --> enough{Is it<br/>enough?<br/>LLM}
+    enough -->|No, 1st time| extra[Asks for a specific part<br/>LLM]
+    extra --> search
+    enough -->|Yes| write[Writes, with quotes<br/>LLM]
+    write --> exists{Does the quote<br/>exist?<br/>code}
+    exists --> supports{Does it support<br/>the claim?<br/>LLM}
+    supports -->|Yes| answer([Answer with sources])
+    exists -.->|No, 1st time| write
+    supports -.->|No, 1st time| write
+    supports -.->|No, twice| refuse([Not found in the manual])
 ```
 
-- **Página:** http://localhost:8501. Abre com exemplos gravados, que funcionam sem chave e com o banco desligado. Para perguntar, espere a indexação terminar. O **Modo técnico** mostra a posição de cada trecho em cada etapa da busca, o custo e o tempo.
-- **API:** http://localhost:8010/docs, para testar no navegador. `POST /perguntar` responde, e `GET /exemplos/acidente` devolve um exemplo gravado.
-- **Terminal:**
+- **Every quote is checked by code.** It must appear word for word in the manual, in the right version.
+- **A second reading checks the meaning.** What fails goes back once. If it fails again, extra information is cut, and an answer that loses its main point becomes a refusal.
+- **Versions never mix.** Some rules depend on the date of the event, so each version has its own index.
+- **One extra search at most.** It can follow a reference or ask for a part by name, such as "Deadline of S-2230". A test guarantees the limit.
+
+## Which search works best?
+
+I compared ways of splitting and searching the manual, on 27 questions with 39 known sources:
+
+| Search | Sources in the top 5 | recall@5 | MRR |
+|---|---|---|---|
+| Fixed-size chunks, by meaning | 24 | 0.67 | 0.58 |
+| Fixed-size chunks, hybrid | 29 | 0.78 | 0.66 |
+| Chunks by manual item, hybrid | 32 | 0.80 | 0.71 |
+| The same, plus a local reranker (mLateOn) | 34 | 0.87 | 0.74 |
+| **Chunks by item, by meaning, larger embedding** | **35** | **0.89** | **0.77** |
+
+- **Splitting by the manual's own items beat fixed sizes.**
+- **Keyword search (BM25) hurt everyday questions.** People do not use the manual's words.
+- **The larger embedding replaced the reranker.** Indexing costs US$0.18 instead of US$0.03, and there is no local model to run.
+
+The first four rows are in the [search report](docs/relatorios/onda-3-busca.md), and the last one is in both the report and the [later comparison](docs/decisoes.md).
+
+## Is the answer right?
+
+| Version | 32 questions | Everyday wording | Citations that do not support the claim |
+|---|---|---|---|
+| Fixed-size chunks, one search | 19 of 32 | not measured | – |
+| Best search of the first round, one search | 20 of 32 | not measured | – |
+| With the extra search | 27 of 32 | not measured | – |
+| Before the last search change, two rounds | 50 of 64 | 7 of 10 | 1 serious and 2 minor |
+| **Current, two rounds** | **55 of 64** | **19 of 20** | 1 minor, plus 2 in everyday questions |
+
+A stronger LLM grades the answers, and I check every suspicious citation myself. A serious one could lead someone to do something wrong.
+
+**Read with care:** these questions were also used to choose the version, they are few, and scores move a few points between rounds. The method, all numbers and the raw files are in [evals/README.md](evals/README.md), in Portuguese.
+
+## From zero to production
+
+I defined the product, made the decisions and directed a coding agent. It wrote the code, using Claude Code. Each delivery moved forward only after my own test and my merge.
+
+| Stage | What happened | Where to look |
+|---|---|---|
+| **1. Problem and design** | Goals, targets and release locks written before the code | [Expectations](docs/01-expectativas.md), [design](docs/02-desenho.md), [specification](docs/especificacao.md) |
+| **2. Risk check** | Can a PDF be read well enough to quote item and page? | [PR 1](https://github.com/igorazevedo3/esocial-docs-rag/pull/1) |
+| **3. Search** | Index, hybrid search and a comparison of 10 configurations | [PR 2](https://github.com/igorazevedo3/esocial-docs-rag/pull/2), [PR 3](https://github.com/igorazevedo3/esocial-docs-rag/pull/3) |
+| **4. Answer** | Checked quotes, then the extra search and the LLM judge | [PR 4](https://github.com/igorazevedo3/esocial-docs-rag/pull/4), [PR 5](https://github.com/igorazevedo3/esocial-docs-rag/pull/5) |
+| **5. Citation fix** | I confirmed quotes that did not support the claim, so a second reading was added | [PR 6](https://github.com/igorazevedo3/esocial-docs-rag/pull/6) |
+| **6. Page and API** | Built from a prototype I approved first | [PR 7](https://github.com/igorazevedo3/esocial-docs-rag/pull/7) |
+| **7. Everyday words** | A first fix missed its bar and was not adopted. A new search passed | [PR 8](https://github.com/igorazevedo3/esocial-docs-rag/pull/8), [PR 9](https://github.com/igorazevedo3/esocial-docs-rag/pull/9) |
+
+### The decisions that shaped the product
+
+| I chose | Instead of | Why |
+|---|---|---|
+| A simple page for HR, with a technical mode | The search diagnosis always open | The person with the question comes first. Reviewers are one click away |
+| Keeping the approval rule when a fix missed it by one question | An exception, as the coding agent recommended | A rule that bends after the result proves nothing |
+| Locks besides averages: invented answers and serious citation errors block the release | Only an average score | One confident wrong answer can cost more than a refusal |
+| Improving the search before release | Publishing with targets missed | Two targets were below the bar |
+
+### What went wrong and changed the path
+
+- **The better embedding was rejected at first.** The selection rule added up two ways of splitting the manual, and the one we do not use pulled it down. The data had been there since the third delivery.
+- **The answer key was too easy.** Its questions often named the event or field. My own test, in everyday words, exposed the gap.
+- **The judge and I disagreed because of the screen.** Agreement was 11, 10 and then 15 of 15, once the page asked about one fact at a time.
+- **A fair comparison needs the same moment.** Between two measurements, the same version dropped from 53 to 50 right answers with no change that explains it.
+- **Evals used up API credits without warning.** I complained, and now every paid run needs an estimate and my approval first.
+
+The [decision log](docs/decisoes.md) has the full list, in Portuguese.
+
+## Run it on your machine
+
+You need Docker and an [OpenAI key](https://platform.openai.com/api-keys) with credit. Indexing costs about US$0.18, once.
 
 ```bash
-docker compose run --rm app exemplo acidente
-docker compose run --rm app perguntar "Até quando comunico um acidente de trabalho?"
-docker compose run --rm app buscar "Alterei a jornada de um empregado. O que envio?"
+git clone https://github.com/igorazevedo3/esocial-docs-rag.git
+cd esocial-docs-rag
+cp .env.example .env    # fill in OPENAI_API_KEY
+docker compose up       # downloads the manual, starts the database and indexes
 ```
 
-Os três usam o mesmo código e mostram o mesmo registro. As portas só atendem a sua máquina, e cada pergunta nova usa a sua chave, cerca de US$ 0,001.
+- **Page:** http://localhost:8501. The recorded examples open without a key.
+- **API:** http://localhost:8010/docs
+- **Terminal:** `docker compose run --rm app perguntar "Até quando comunico um acidente de trabalho?"`
 
-O `perguntar` busca 5 trechos, decide se bastam, escreve com o `gpt-6-luna` e confere cada citação no texto do manual. Depois, uma segunda leitura confere se as frases citadas sustentam cada afirmação. O que falha volta para correção uma vez. Se falhar de novo, a informação extra é cortada, e a resposta que perde a parte principal vira recusa. Com `--diagnostico`, aparecem a busca e a conferência. Por padrão, ele compara versões quando a pergunta pede e pode buscar mais uma vez. Com `--config`, dá para usar as configurações mais simples. Cada pergunta fica registrada em `dados/execucoes.jsonl`, com tokens, custo e tempo. Se o `.env` tiver as chaves do [Langfuse](https://langfuse.com), vai também para lá.
+**Privacy:** questions are sent to OpenAI. Do not include personal data.
 
-O `buscar` mostra a posição de cada trecho na busca por sentido (vetorial), na busca por palavra (BM25) e na lista final. Com `--modo`, `--chunking` e `--versao`, dá para comparar configurações.
+## Stack
 
-Para desenvolver, use o [uv](https://docs.astral.sh/uv/):
+| Part | Built with |
+|---|---|
+| Answer | LangGraph, OpenAI `gpt-6-luna` |
+| Search | Postgres with pgvector, `text-embedding-3-large`. BM25 and local rerankers for comparison |
+| Reading the PDF | pdfplumber |
+| Page and API | Streamlit, FastAPI |
+| Evals | LLM judge `gpt-6.1-terra`, Ragas, human review |
+| Observability | Langfuse, optional |
 
-```bash
-uv sync
-docker compose up -d banco
-uv run --env-file .env python -m assistente indexar
-uv run --env-file .env streamlit run pagina.py
-./scripts/verify.sh
+```text
+assistente/  reading, search, answer, API and recorded examples
+pagina.py    the page
+evals/       questions, scores and results
+docs/        design, specification, plan and decisions
+scripts/     verify.sh: lint, types and tests, without calling the LLM
 ```
 
-## Resultados da busca
+## Limitations
 
-Com as 27 perguntas de desenvolvimento que têm fonte, a busca atual põe 35 de 39 fontes entre os 5 primeiros trechos (recall@5 de 0,89, MRR de 0,77). Usa só a busca por sentido, com o `text-embedding-3-large`. A escolhida na onda 3, híbrida com o `3-small`, ficava em 32 (0,80 e 0,71). Nas perguntas do dia a dia, a primeira busca ainda acha só 5 de 15 fontes, e a busca extra resolve a maior parte do resto. Veja o [relatório completo](docs/relatorios/onda-3-busca.md), com as 10 configurações. As 16 perguntas reservadas só rodam no lançamento.
+- **It can be wrong.** Check the manual before acting. This is an independent project, not an official channel.
+- **It covers two versions of the manual,** 05.2025 and 13.2026, and does not cover laws or fines.
+- **Each question stands alone.** It does not remember the previous one.
+- **It sometimes leaves out one of the facts asked for.** Three questions failed in both rounds for this reason.
+- **Tested only in Chrome.** It has not been tested with users yet.
 
-Para repetir a medição, com os rerankers locais (modo completo):
+## License
 
-```bash
-uv sync --extra completo
-uv run --env-file .env python -m evals.busca embeddings
-uv run --env-file .env python -m evals.busca matriz     # cerca de 20 minutos na primeira vez
-uv run python -m evals.relatorio_busca
-```
+Code under [MIT](LICENSE). Made by [Igor Vaz](https://www.linkedin.com/in/igor-vaz/).
 
-## Resultados da resposta
-
-Nas 32 perguntas de desenvolvimento, com um modelo mais forte dando as notas:
-
-| Configuração | Certas | Fidelidade | Recusa indevida | Custo médio |
-| --- | ---: | ---: | ---: | ---: |
-| Ingênua: corte por tamanho, só vetorial | 19 (59%) | 0,82 | 5 de 27 | US$ 0,00048 |
-| Melhor busca: corte por item, híbrida | 20 (62%) | 0,93 | 4 de 27 | US$ 0,00033 |
-| **Agentic**: compara versões e pode buscar mais uma vez | **27 (84%)** | 0,91 | 1 de 27 | US$ 0,00057 |
-
-As três recusaram as 5 perguntas que o manual não responde. O que estes números não dizem:
-
-- **As instruções foram ajustadas olhando estas perguntas.** As 16 reservadas só rodam no lançamento, e o resultado pode ser menor.
-- **O juiz passou na terceira conferência humana, às cegas:** 11, 10 e 15 de 15, com mínimo de 13. O juiz foi corrigido depois da primeira, e a tela, depois das duas primeiras.
-- **Nas três, uma pessoa confirmou ao menos uma citação que não sustenta a afirmação.** Isso bloqueia o lançamento.
-
-Por isso, o `agentic` ganhou a conferência de sustentação, que é o padrão atual. Medidos lado a lado, em duas rodadas:
-
-| Configuração | Certas | Suspeitas de citação | Recusa indevida, de 27 | Custo médio |
-| --- | ---: | ---: | ---: | ---: |
-| Agentic | 27 e 27 | 3 e 4 | 1 e 0 | US$ 0,00035 e 0,00034 |
-| **Agentic com conferência** | 27 e 26 | **1 e 0** | 1 e 4 | US$ 0,00089 e 0,00102 |
-
-O preço é mais tempo e, na segunda rodada, mais recusas indevidas do que a meta de 10%. A suspeita que sobrou foi confirmada por uma pessoa, com gravidade baixa.
-
-**Medida de novo na onda 6b, essa versão caiu para 24 e 26 certas,** com uma citação grave: a resposta deixava de avisar de um envio obrigatório. Nas 10 perguntas escritas como o RH fala, sem citar o evento, acertou 7.
-
-**O padrão atual é a versão da onda 6c.** Ela troca a busca, e a busca extra pode pedir uma parte do evento pelo nome, como "Prazo de envio". Soma de duas rodadas, com a regra de aprovação escrita antes:
-
-| Versão | 32 antigas, certas | 10 do dia a dia, certas | Recusa indevida | Citações que não sustentam, nas antigas | Custo médio |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Onda 6b | 50 de 64 (78%) | 7 de 10, uma rodada | 0 de 54 | 1 grave e 2 leves | US$ 0,0012 |
-| **Atual** | **55 de 64 (86%)** | **19 de 20** | 0 de 54 | **1 leve** | US$ 0,0014 |
-
-Nas do dia a dia, a atual teve mais 2 leves. Leve é a que não levaria a pessoa a fazer algo errado. As duas versões foram medidas em horas diferentes, e os números variam alguns pontos entre rodadas. A fidelidade desta versão ainda não foi medida.
-
-O lançamento segue bloqueado até a rodada reservada, com a [regra da trava](docs/especificacao.md#travas).
-
-Veja os relatórios da [onda 5](docs/relatorios/onda-5-resposta.md) e da [onda 5b](docs/relatorios/onda-5b-citacoes.md), e os dados das ondas [6b](evals/resultados/onda-6b) e [6c](evals/resultados/onda-6c). Para repetir:
-
-```bash
-uv run --env-file .env python -m evals.resposta --configs agentic-conferido
-uv run --env-file .env --group juiz python -m evals.juiz    # cerca de US$ 0,09 com --sem-ragas. O Ragas gasta à parte
-uv run python -m evals.conferir                             # a conferência às cegas
-uv run python -m evals.relatorio_resposta
-```
-
-Veja o [relatório da leitura](docs/relatorios/onda-1-leitura.md) e as [decisões](docs/decisoes.md).
-
-## Fonte
-
-O manual é publicado pelo [governo federal](https://www.gov.br/esocial/pt-br/documentacao-tecnica) sob licença CC BY-ND 3.0. Este repositório não redistribui o arquivo.
+The manual is published by the [Brazilian government](https://www.gov.br/esocial/pt-br/documentacao-tecnica) under CC BY-ND 3.0. This repository does not redistribute it. It only quotes short passages, with the source.

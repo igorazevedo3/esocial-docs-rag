@@ -21,7 +21,7 @@ flowchart LR
     o4 --> o5[5. Agentic e<br/>medir a resposta]
     o5 --> o6[6. API e<br/>página]
     o6 --> o7[7. Lançamento]
-    o7 -.-> o8[8. Ao vivo<br/>primeiro corte]
+    o7 -.-> o8[8. Ao vivo]
 ```
 
 | Onda | Branch | Sua parte |
@@ -148,15 +148,15 @@ Fora do plano original. Atinge a meta da busca e melhora as perguntas do dia a d
 - [ ] Configuração congelada em commit antes da rodada reservada.
 - [ ] Metas e travas atendidas.
 - [ ] Todo número do README aponta para um resultado salvo.
-- [ ] Fonte, licença do manual e autoria com IA declaradas.
+- [x] Fonte, licença do manual e autoria com IA declaradas.
 
 ## Onda 8: pergunta ao vivo
 
-Primeira da lista de cortes. Entra só depois do lançamento.
+Confirmada por Igor em 22/12/2026: quem não é técnico precisa fazer a própria pergunta. Deixou de ser a primeira da lista de cortes. Entra só depois do lançamento.
 
 **Aceite**
 
-- [ ] Limite por visitante e teto diário funcionando, com teste.
+- [ ] Limite de 5 perguntas por visitante e 50 no total, por dia, com teste.
 - [ ] Limite rígido de gasto ligado na OpenAI.
 - [ ] Com o banco fora do ar, as execuções gravadas continuam abrindo.
 

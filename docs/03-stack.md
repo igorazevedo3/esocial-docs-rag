@@ -19,7 +19,7 @@
 | Tracing | Langfuse Cloud, opcional no clone | Alta |
 | Evals | Código próprio para a busca, Ragas 0.4 para a resposta | Alta |
 | Demo | FastAPI, CLI e Streamlit | Alta |
-| Deploy | Streamlit Community Cloud e Supabase: exemplos gravados e uma pergunta ao vivo por dia (escolha de Igor) | Moderada |
+| Deploy | Streamlit Community Cloud e Supabase: exemplos gravados e pergunta ao vivo com limite diário (escolha de Igor) | Moderada |
 | Azure AI Search | Depois da publicação | Alta |
 
 Quem clona precisa de **uma chave**, a da OpenAI. Python 3.12 com `uv`, como nos outros cases.
@@ -148,10 +148,10 @@ O [plano gratuito](https://langfuse.com/pricing) inclui 50 mil unidades por mês
 | **Streamlit** | Rápido de construir e bom para tabelas de diagnóstico | Menos liberdade visual |
 | Next.js | Melhor acabamento, como no Metric Investigator | Uma segunda aplicação, inviável no prazo |
 
-### Demo pública: gravada e uma pergunta ao vivo
+### Demo pública: gravada e pergunta ao vivo
 
 - **Execuções gravadas:** exemplos reais, identificados como gravados. Ficam em arquivo e funcionam mesmo com o banco fora do ar.
-- **Ao vivo:** uma pergunta por visitante por dia, no fluxo agentic **sem rerankers locais**. O [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app) oferece até 2,7 GB de memória, apertado para eles. A página avisa quando a configuração ao vivo for diferente da vencedora.
+- **Ao vivo:** 5 perguntas por visitante e 50 no total, por dia (era 1 por visitante até 22/12/2026), no fluxo agentic **sem rerankers locais**. O [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app) oferece até 2,7 GB de memória, apertado para eles. A página avisa quando a configuração ao vivo for diferente da vencedora.
 
 O Hugging Face Spaces, alternativa natural, agora [pede plano pago](https://huggingface.co/docs/hub/spaces-overview) para rodar Docker.
 

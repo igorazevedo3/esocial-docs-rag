@@ -36,7 +36,7 @@ services:
   # Não esperam o banco: os exemplos gravados abrem sem ele.
   pagina:
     <<: *app
-    entrypoint: ["streamlit", "run", "pagina.py", "--server.address=0.0.0.0", "--server.headless=true"]
+    entrypoint: ["streamlit", "run", "pagina.py", "--server.address=0.0.0.0", "--server.headless=true", "--browser.serverAddress=localhost"]
     ports: ["127.0.0.1:8501:8501"]
 
   api:
