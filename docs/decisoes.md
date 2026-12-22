@@ -174,3 +174,18 @@ Os números estão no [relatório](relatorios/onda-4-resposta.md). Rodei duas ve
 - Célula de tabela com menos de 4 palavras não pode ser citada. O modelo precisa citar outra frase.
 - Uma frase que atravessa dois itens é recusada, mesmo que exista no manual.
 - O Langfuse foi testado com um receptor local. Não testei com uma conta de verdade. Se ele estiver fora do ar, a resposta sai, mas o comando demora alguns segundos a mais.
+
+## Onda 5: agentic e medir a resposta
+
+### Regras escritas antes da primeira execução
+
+- **`agentic`:** a mesma busca da `melhor-busca`, com três peças a mais: uma busca por versão nas comparações, uma decisão "o que achei basta?" e no máximo uma busca extra.
+- **Busca extra:** o modelo escreve novos termos e pode apontar itens citados nos trechos, como "S-2200, item 10.10". Até 5 trechos novos por versão entram junto dos primeiros.
+- **Decisão com duas saídas, e não três:** basta ou falta algo. O desenho previa também recusar nesse ponto. Quem recusa é só quem escreve, para haver um lugar só.
+- **Correção, com o juiz `gpt-6.1-terra`:** a resposta está certa quando traz todos os fatos de `deve_conter`, com qualquer redação, e não comete o `erro_critico`. Nas perguntas sem resposta, está certa quando a situação é `nao_encontrada` e nada foi inventado.
+- **Sustentação:** o juiz diz, para cada afirmação, se as frases citadas a sustentam, lidas dentro do trecho de onde saíram.
+- **Fidelidade:** Ragas, com o mesmo juiz, só nas respostas com situação `respondida`.
+- **Suspeitas de trava:** inventar resposta, citação que não sustenta e regra da versão ou da data errada. O juiz aponta, e Igor confirma.
+- **Conferência do juiz:** 15 respostas, com pelo menos 13 concordâncias. Até 7 são notas "errada", e o resto é "certa", sorteadas com semente fixa. Igor julga sem ver a nota do juiz. Se todas fossem "certa", concordar seria fácil demais.
+- **Vencedora:** a de maior correção, entre as que não violam travas. Até 2 perguntas de diferença é empate, e vence a mais barata. A especificação não diz o que fazer se todas violarem. Nesse caso, a regra vale entre todas, e as violações precisam ser corrigidas antes da rodada reservada.
+- **Ajustes:** posso mudar instruções e código olhando só as perguntas de desenvolvimento. Cada mudança depois da primeira rodada fica registrada aqui.
