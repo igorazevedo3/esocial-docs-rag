@@ -58,6 +58,8 @@ data em que a regra começa a valer, prazo, evento e campo em que se informa, e 
 - Cada uma traz ao menos uma citação: o número do trecho e uma frase copiada letra por letra do texto dele, \
 com pelo menos 4 palavras, sem reticências e sem juntar partes separadas. A frase precisa sustentar a \
 afirmação.
+- Cada afirmação diz só o que as frases citadas nela sustentam. Se ela compara duas regras, cite as duas. \
+Não acrescente condição que o manual não traz.
 - Diga só o que o manual diz. Não escreva afirmações sobre o que os trechos não informam.
 - Não copie frases da linha "Origem". Ela só mostra de onde o trecho veio.
 - Não escreva números de citação no texto da afirmação.

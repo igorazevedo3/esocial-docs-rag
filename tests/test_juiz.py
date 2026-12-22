@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from evals.conferir import concordancias, sortear
+from evals.conferir import concordancias, julgar_por_fato, sortear
 from evals.juiz import Avaliacao, nota_final
 from evals.relatorio_resposta import vencedora
 from evals.resposta import uma_por_linha
@@ -68,6 +68,24 @@ def test_sorteio_tem_as_duas_notas_e_nao_repete_pergunta() -> None:
     assert escolhidas == sortear(notas)
     assert len({id_ for _, id_ in escolhidas}) == 15
     assert sum(int(id_[1:]) % 2 for _, id_ in escolhidas) == 7
+
+
+def test_conferencia_repetida_traz_outras_respostas() -> None:
+    notas = {
+        "linhas": [
+            {"config": c, "notas": [{"id": f"P{i}", "certa": i % 2 == 0} for i in range(32)]} for c in "ab"
+        ]
+    }
+    antes = {f"{c} {i}" for c, i in sortear(notas)}
+    depois = {f"{c} {i}" for c, i in sortear(notas, frozenset(antes))}
+    assert len(depois) == 15 and not antes & depois
+
+
+@pytest.mark.parametrize(("respostas", "certa"), [([True, True], True), ([True, False], False)])
+def test_igor_e_o_juiz_seguem_a_mesma_regra(respostas: list[bool], certa: bool) -> None:
+    teclas = iter(respostas)
+    assert julgar_por_fato(COM_FONTE, "respondida", lambda _: next(teclas))["certa"] is certa
+    assert julgar_por_fato(SEM_FONTE, "nao_encontrada", lambda _: False)["certa"] is True
 
 
 def test_concordancias() -> None:

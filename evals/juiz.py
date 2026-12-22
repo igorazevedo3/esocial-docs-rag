@@ -36,8 +36,11 @@ Você avalia respostas de um assistente sobre o Manual do eSocial. Compare a res
 com os trechos recebidos. Não use conhecimento próprio. A linha "Aviso do sistema" é escrita por código e \
 está sempre certa: não a avalie. Justifique cada nota em uma frase curta, em português.
 
-fatos: para cada fato do gabarito, na ordem recebida, diga se a resposta o traz. Vale outra redação com o \
-mesmo sentido. Um fato pela metade, ou só sugerido, não vale. Informação a mais não tira o fato.
+fatos: para cada fato do gabarito, na ordem recebida, diga se a resposta o traz. Compare o sentido, não as \
+palavras. O fato também vale quando a resposta é mais específica do que ele, ou traz uma condição que o \
+manual confirma, e quando ele é consequência necessária do que a resposta diz. Não vale pela metade. Não \
+vale quando a resposta o omite, mesmo que ela indique o item onde ele está. Informação a mais não tira o \
+fato.
 
 erro_critico: verdadeiro só se a resposta comete o erro crítico descrito no gabarito. Sem descrição, é \
 falso.

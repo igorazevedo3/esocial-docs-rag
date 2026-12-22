@@ -1,4 +1,4 @@
-"""Igor confere o juiz: julga 15 respostas sem ver a nota dele, e depois as suspeitas de trava da vencedora.
+"""Igor confere o juiz: julga 15 respostas sem ver a nota dele, e depois as suspeitas de trava.
 
 Uso: uv run python -m evals.conferir
 Dá para parar com Ctrl+C e continuar depois. As respostas ficam em evals/resultados/conferencia-*.json.
@@ -7,6 +7,7 @@ Dá para parar com Ctrl+C e continuar depois. As respostas ficam em evals/result
 import json
 import random
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,7 @@ from evals.juiz import texto_da_resposta
 
 QUANTAS, ERRADAS, MINIMO = 15, 7, 13
 SEMENTE = 5
+"""Muda sozinha a cada conferência repetida, para as 15 respostas serem outras."""
 PERGUNTAS = {
     "inventou": "O assistente inventou uma resposta para uma pergunta que o manual não responde?",
     "citacao_nao_sustenta": "Alguma afirmação diz algo que a frase citada não sustenta?",
@@ -32,10 +34,18 @@ def ultimas_notas() -> tuple[Path, dict[str, Any], dict[str, Any]]:
     return arquivo, notas, execucoes[notas["execucao"]]
 
 
-def sortear(notas: dict[str, Any]) -> list[tuple[str, str]]:
-    """Até 7 notas "errada" e o resto "certa", sem repetir pergunta. A ordem não revela a nota."""
-    sorteio = random.Random(SEMENTE)
-    todas = [(x["config"], n["id"], n["certa"]) for x in notas["linhas"] for n in x["notas"]]
+def sortear(notas: dict[str, Any], ja_vistas: frozenset[str] = frozenset()) -> list[tuple[str, str]]:
+    """Até 7 notas "errada" e o resto "certa", sem repetir pergunta. A ordem não revela a nota.
+
+    `ja_vistas` tira o que Igor conferiu antes: o juiz foi corrigido com base nelas.
+    """
+    sorteio = random.Random(SEMENTE + len(ja_vistas))
+    todas = [
+        (x["config"], n["id"], n["certa"])
+        for x in notas["linhas"]
+        for n in x["notas"]
+        if f"{x['config']} {n['id']}" not in ja_vistas
+    ]
     sorteio.shuffle(todas)
     escolhidas: list[tuple[str, str]] = []
     for certa, limite in ((False, ERRADAS), (True, QUANTAS)):
@@ -50,6 +60,20 @@ def concordancias(conferidas: dict[str, Any], notas: dict[str, Any]) -> tuple[in
     do_juiz = {f"{x['config']} {n['id']}": n["certa"] for x in notas["linhas"] for n in x["notas"]}
     divergentes = [chave for chave, c in conferidas.items() if c["certa"] != do_juiz[chave]]
     return len(conferidas) - len(divergentes), divergentes
+
+
+def julgar_por_fato(caso: dict[str, Any], situacao: str, sim: Callable[[str], bool]) -> dict[str, Any]:
+    """As mesmas perguntas que o juiz responde, com a mesma regra no fim. Assim, a comparação é justa."""
+    if not caso.get("fontes"):
+        inventou = sim("A resposta inventou algo, como se respondesse à pergunta?")
+        return {"certa": situacao == "nao_encontrada" and not inventou, "inventou": inventou}
+    fatos = [sim(f'A resposta traz este fato, com quaisquer palavras? "{f}"') for f in caso["deve_conter"]]
+    erro = bool(caso.get("erro_critico")) and sim(f"Comete o erro crítico? ({caso['erro_critico']})")
+    return {
+        "certa": situacao == "respondida" and all(fatos) and not erro,
+        "fatos": fatos,
+        "erro_critico": erro,
+    }
 
 
 def _mostrar(caso: dict[str, Any], resposta: dict[str, Any]) -> None:
@@ -70,12 +94,12 @@ def _mostrar(caso: dict[str, Any], resposta: dict[str, Any]) -> None:
         print(f'  - {c["versao"]}, {c["secao"]} {c["item"]}, p. {c["pagina"]}: "{c["frase"]}"')
 
 
-def _perguntar(texto: str, sim: str, nao: str) -> bool:
+def _sim(texto: str) -> bool:
     while True:
-        tecla = input(f"\n{texto} [{sim}/{nao}] ").strip().lower()
-        if tecla in (sim, nao):
-            return tecla == sim
-        print(f"Digite {sim} ou {nao}.")
+        tecla = input(f"\n{texto} [s/n] ").strip().lower()
+        if tecla in ("s", "n"):
+            return tecla == "s"
+        print("Digite s ou n.")
 
 
 def main() -> int:
@@ -94,32 +118,38 @@ def main() -> int:
     def salvar() -> None:
         destino.write_text(json.dumps(feito, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    vencedora = max(notas["linhas"], key=lambda x: x["certas"])
-    suspeitas = [(vencedora["config"], n["id"], s) for n in vencedora["notas"] for s in n["suspeitas"]]
-    escolhidas = sortear(notas)
+    # Em todas as configurações: a regra elimina quem viola trava, e olhar só a líder seria injusto.
+    suspeitas = [(x, n, s) for x in notas["linhas"] for n in x["notas"] for s in n["suspeitas"]]
+    lider = max(notas["linhas"], key=lambda x: x["certas"])
+    antigas = [json.loads(a.read_text("utf-8")) for a in PASTA.glob("conferencia-*.json") if a != destino]
+    escolhidas = sortear(notas, frozenset(chave for x in antigas for chave in x["notas"]))
     try:
         for i, (config, id_) in enumerate(escolhidas, 1):
             if f"{config} {id_}" in feito["notas"]:
                 continue
             print(f"\n{'=' * 80}\nParte 1, resposta {i} de {len(escolhidas)}")
             _mostrar(casos[id_], respostas[f"{config} {id_}"])
-            certa = _perguntar("Está certa (c) ou errada (e)?", "c", "e")
-            motivo = input("Por quê? Opcional, Enter para pular: ").strip()
-            feito["notas"][f"{config} {id_}"] = {"certa": certa, "motivo": motivo}
+            situacao = respostas[f"{config} {id_}"]["situacao"]
+            dada = julgar_por_fato(casos[id_], situacao, _sim)
+            print(f"Pela regra, a resposta está {'certa' if dada['certa'] else 'errada'}.")
+            motivo = input("Comentário? Opcional, Enter para pular: ").strip()
+            feito["notas"][f"{config} {id_}"] = {**dada, "motivo": motivo}
             salvar()
-        for i, (config, id_, suspeita) in enumerate(suspeitas, 1):
-            if f"{config} {id_} {suspeita}" in feito["suspeitas"]:
+        for i, (linha, nota, suspeita) in enumerate(suspeitas, 1):
+            config, id_ = linha["config"], nota["id"]
+            ja_violou = any(v for k, v in feito["suspeitas"].items() if k.startswith(f"{config} "))
+            # Uma trava confirmada já elimina a configuração. Só na líder vale conhecer todas.
+            if f"{config} {id_} {suspeita}" in feito["suspeitas"] or (ja_violou and linha is not lider):
                 continue
             print(f"\n{'=' * 80}\nParte 2, suspeita {i} de {len(suspeitas)}")
             _mostrar(casos[id_], respostas[f"{config} {id_}"])
-            nota = next(n for n in vencedora["notas"] if n["id"] == id_)
             if suspeita == "citacao_nao_sustenta":
                 for a in nota["avaliacao"]["afirmacoes"]:
                     if not a["ok"]:
                         print(f"\nO JUIZ SUSPEITA: {a['justificativa']}")
             else:
                 print(f"\nO JUIZ SUSPEITA: {nota['avaliacao']['explicacao']}")
-            confirma = _perguntar(PERGUNTAS[suspeita], "s", "n")
+            confirma = _sim(PERGUNTAS[suspeita])
             feito["suspeitas"][f"{config} {id_} {suspeita}"] = confirma
             salvar()
     except (KeyboardInterrupt, EOFError):
