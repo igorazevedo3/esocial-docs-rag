@@ -6,7 +6,7 @@ from functools import cache
 
 from openai import OpenAI
 
-MODELO = "text-embedding-3-small"
+MODELO = "text-embedding-3-large"
 
 Gerador = Callable[[list[str], str], list[list[float]]]
 """Recebe os textos e o nome do modelo. Nos testes, é trocado por um que não usa a internet."""
