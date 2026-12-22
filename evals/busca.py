@@ -176,14 +176,11 @@ def rodar(configs: list[Config], etapa: str, pasta: Path = PASTA) -> Path:
                 )
             del reordenador
             gc.collect()
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    pendente = subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
     agora = datetime.now(UTC)
     saida = {
         "etapa": etapa,
         "data": agora.isoformat(timespec="seconds"),
-        "commit": commit,
-        "codigo_sem_commit": bool(pendente),
+        **estado_do_codigo(),
         "maquina": {"cpus": os.cpu_count(), "sistema": platform.platform(), "threads_reranker": THREADS},
         "perguntas": len(casos),
         "linhas": linhas,
@@ -192,6 +189,14 @@ def rodar(configs: list[Config], etapa: str, pasta: Path = PASTA) -> Path:
     arquivo = pasta / f"busca-{etapa}-{agora:%Y-%m-%d-%H%M}.json"
     arquivo.write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
     return arquivo
+
+
+def estado_do_codigo() -> dict[str, Any]:
+    """O commit que gerou o resultado, e se havia mudança em arquivo versionado fora dele."""
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    comando = ["git", "status", "--porcelain", "--untracked-files=no"]
+    pendente = subprocess.run(comando, capture_output=True, text=True).stdout.strip()
+    return {"commit": commit, "codigo_sem_commit": bool(pendente)}
 
 
 def ultimo(etapa: str) -> Path:
