@@ -402,3 +402,18 @@ Igor autorizou mais US$ 0,45 para refazer a comparação. **É uma segunda chanc
 - **O que roda:** a versão atual, duas vezes, nas 32 antigas. Da correção, julgo a primeira rodada, já gravada. A segunda já tem nota.
 - **Adoto a correção se,** somando as duas rodadas nas 32 antigas, ela não perder mais de 2 certas nem tiver mais suspeitas que a atual, e se ficar acima de 7 nas 10 do dia a dia nas duas rodadas.
 - **Última medição desta onda,** qualquer que seja o resultado.
+
+### Resultado da segunda chance: empate nas antigas, e a regra não foi cumprida por uma pergunta
+
+| Soma de duas rodadas | Versão atual | Com a correção |
+| --- | ---: | ---: |
+| 32 antigas, certas | 24 + 26 = 50 de 64 | 27 + 23 = 50 de 64 |
+| 32 antigas, suspeitas | 3 + 1 = 4 | 0 + 4 = 4 |
+| 32 antigas, recusas indevidas | 0 | 0 |
+| 10 do dia a dia, certas | 7 de 10, em uma rodada | 7 + 10 = 17 de 20 |
+
+- **Não cumpriu a regra:** ela pedia mais de 7 nas duas rodadas do dia a dia, e uma deu 7. As outras duas condições foram cumpridas.
+- **A queda que reprovou a correção na primeira vez era variação.** A versão atual, medida agora, também caiu: de 53 para 50 certas e de 1 para 4 suspeitas, sem nenhuma mudança que explique isso.
+- **A pergunta de férias ainda falha às vezes,** em 1 de 2 rodadas com a correção.
+- **A trava está mais longe do que parecia.** São 4 suspeitas em 64 respostas em cada versão, ainda não conferidas por Igor, e não 1 em 64.
+- **Custo:** US$ 0,30, dentro dos US$ 0,45 autorizados.
