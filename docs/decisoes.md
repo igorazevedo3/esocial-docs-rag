@@ -471,3 +471,10 @@ Igor tinha escolhido publicar como estudo de caso e mudou de ideia: melhorar ant
 - **A BM25 atrapalha as perguntas do dia a dia:** quem não usa a palavra do manual recebe trechos de outro assunto.
 - **O dia a dia continua fraco na primeira busca,** com 5 de 15 fontes. Quem precisa resolver o resto é a segunda busca.
 - **Custo:** cerca de US$ 0,01.
+
+### Regra escrita antes da medição das respostas
+
+- **O que mede:** uma versão só, com a busca nova (`3-large` vetorial) e a busca extra que pede uma parte pelo nome. A busca extra é a correção não adotada na onda 6b. Volta com regra nova, autorizada por Igor.
+- **Rodadas:** duas, com as 32 perguntas antigas e as 10 do dia a dia, sem o Ragas.
+- **Entra só se,** somando as duas rodadas: as antigas tiverem ao menos 52 certas em 64; as do dia a dia, ao menos 16 em 20; nenhuma citação grave em nenhuma das 84 respostas; e no máximo 4 leves nas 64 antigas. Igor confirma as suspeitas.
+- **É a última medição da onda.** Teto de US$ 0,45.
