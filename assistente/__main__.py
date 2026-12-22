@@ -60,7 +60,8 @@ def _mostrar_execucao(execucao: Execucao, diagnostico: bool) -> None:
             print(f"\n- {afirmacao.texto} " + "".join(f"[{n}]" for n in afirmacao.citacoes))
         print(f"\n{resposta.aviso}")
         for n, c in enumerate(resposta.citacoes, 1):
-            onde = " · ".join(p for p in (c.secao, c.bloco, f"item {c.item}", f"p. {c.pagina}") if p)
+            item = "" if c.item == c.bloco else f"item {c.item}"
+            onde = " · ".join(p for p in (c.secao, c.bloco, item, f"p. {c.pagina}") if p)
             print(
                 f'\n[{n}] MOS S-1.3, consolidado até a NO {c.versao} · {onde}\n    {c.link}\n    "{c.frase}"'
             )

@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from typing import Any, Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
+from openai import OpenAIError
 from pydantic import BaseModel, Field
 
 from assistente import llm, rastro
@@ -218,6 +219,11 @@ class Assistente:
                 self._grafo.invoke({"execucao": execucao, "pedida": versao})
             except llm.FalhaLLM as erro:
                 execucao.erro = str(erro)
+            except OpenAIError as erro:
+                # O modelo que escreve já trata os próprios erros. Este vem do embedding da pergunta.
+                execucao.erro = (
+                    f"A OpenAI recusou a busca ({type(erro).__name__}). Confira a chave e o saldo."
+                )
             aberta.update(output=execucao.resposta.model_dump() if execucao.resposta else execucao.erro)
         execucao.segundos = time.perf_counter() - inicio
         return execucao

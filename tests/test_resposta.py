@@ -152,6 +152,17 @@ def test_falha_do_modelo_vira_mensagem_sem_resposta_pela_metade(segunda: Excepti
     assert execucao.custo_usd > 0, "o que já foi gasto continua registrado"
 
 
+def test_falha_do_embedding_tambem_vira_mensagem() -> None:
+    from openai import OpenAIError
+
+    def buscador(versao: str, corte: str) -> Any:
+        raise OpenAIError("chave recusada")
+
+    execucao = Assistente(buscador, itens, ModeloFalso()).perguntar("Qual é o prazo?")
+    assert execucao.resposta is None
+    assert execucao.erro is not None and "Confira a chave" in execucao.erro
+
+
 def test_custo_e_tokens_somam_as_duas_chamadas(tmp_path: Path) -> None:
     execucao = assistente(ModeloFalso(escrita(RUIM), escrita(BOA))).perguntar("Qual é o prazo?")
     # Cada chamada: 500 mil novos x 0,10 + 500 mil em cache x 0,01 + 100 mil de saída x 0,50 = 0,105
