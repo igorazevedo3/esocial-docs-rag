@@ -1,0 +1,6894 @@
+{
+ "etapa": "matriz",
+ "data": "2026-12-22T09:22:50+00:00",
+ "commit": "543b5aefa9f159bce262eb51f9c9ce7a3d895285",
+ "codigo_sem_commit": true,
+ "maquina": {
+  "cpus": 4,
+  "sistema": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "threads_reranker": 3
+ },
+ "perguntas": 27,
+ "linhas": [
+  {
+   "config": {
+    "chunking": "tamanho",
+    "modo": "vetorial",
+    "modelo": "text-embedding-3-small",
+    "reranker": null
+   },
+   "nome": "tamanho · vetorial · 3-small",
+   "recall@5": 0.6666666666666666,
+   "recall@20": 0.8148148148148148,
+   "mrr": 0.5792929292929293,
+   "recall@2000_tokens": 0.5740740740740741,
+   "fontes_entre_5": 24,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 6,
+    "ordenação": 9
+   },
+   "latencia_p50_s": 0.22002722136676311,
+   "latencia_p95_s": 0.5580387134104967,
+   "custo_medio_usd": 6.718518518518518e-07,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.4538560127839446,
+     "preparo_s": 0.0,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.20713592413812876,
+     "preparo_s": 0.0,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 4,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.245055609382689,
+     "preparo_s": 0.0,
+     "custo_usd": 3.8e-07
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.1969749117270112,
+     "preparo_s": 0.0,
+     "custo_usd": 6.4e-07
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2081714253872633,
+     "preparo_s": 0.0,
+     "custo_usd": 3.6e-07
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2391493134200573,
+     "preparo_s": 0.0,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.1956729730591178,
+     "preparo_s": 0.0,
+     "custo_usd": 2.2e-07
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 10,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.1,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.2165112216025591,
+     "preparo_s": 0.0,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.22002722136676311,
+     "preparo_s": 0.0,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 5,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.2,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.274752639234066,
+     "preparo_s": 0.0,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.2129001673310995,
+     "preparo_s": 0.0,
+     "custo_usd": 4.2e-07
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.2012578221037984,
+     "preparo_s": 0.0,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 6,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.23869860358536243,
+     "preparo_s": 0.0,
+     "custo_usd": 6e-07
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 6,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.2488471232354641,
+     "preparo_s": 0.0,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 20,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.21659002639353275,
+     "preparo_s": 0.0,
+     "custo_usd": 7.8e-07
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 5,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.21517023630440235,
+     "preparo_s": 0.0,
+     "custo_usd": 7.000000000000001e-07
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 47,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.20315137319266796,
+     "preparo_s": 0.0,
+     "custo_usd": 7.2e-07
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2848530886694789,
+     "preparo_s": 0.0,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5580387134104967,
+     "preparo_s": 0.0,
+     "custo_usd": 1.44e-06
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 11,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 12,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.09090909090909091,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.9406605679541826,
+     "preparo_s": 0.0,
+     "custo_usd": 1.12e-06
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.4354964578524232,
+     "preparo_s": 0.0,
+     "custo_usd": 1.96e-06
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 6,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.518176531419158,
+     "preparo_s": 0.0,
+     "custo_usd": 1.08e-06
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 27,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.3948893565684557,
+     "preparo_s": 0.0,
+     "custo_usd": 1.2e-06
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2040701052173972,
+     "preparo_s": 0.0,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.18844705168157816,
+     "preparo_s": 0.0,
+     "custo_usd": 4.0000000000000003e-07
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.26023488212376833,
+     "preparo_s": 0.0,
+     "custo_usd": 8.6e-07
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.21781253907829523,
+     "preparo_s": 0.0,
+     "custo_usd": 9.000000000000001e-07
+    }
+   ]
+  },
+  {
+   "config": {
+    "chunking": "tamanho",
+    "modo": "bm25",
+    "modelo": "text-embedding-3-small",
+    "reranker": null
+   },
+   "nome": "tamanho · bm25 · 3-small",
+   "recall@5": 0.7037037037037037,
+   "recall@20": 0.9259259259259259,
+   "mrr": 0.6057185612741169,
+   "recall@2000_tokens": 0.6481481481481481,
+   "fontes_entre_5": 28,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 1,
+    "ordenação": 10
+   },
+   "latencia_p50_s": 0.0006904797628521919,
+   "latencia_p95_s": 0.0013736095279455185,
+   "custo_medio_usd": 0.0,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.000711468979716301,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0006056297570466995,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.000583350658416748,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 5,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 5,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.2,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.000661950558423996,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0005477704107761383,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 6,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.16666666666666666,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.0008298708125948906,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0007758382707834244,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.000675588846206665,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0006054099649190903,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 7,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.14285714285714285,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.0006904797628521919,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.0005919001996517181,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": 7,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.14285714285714285,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.0006240708753466606,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 22,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.0006895111873745918,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 5,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.0006653396412730217,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 13,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.0007524993270635605,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.000826369971036911,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 26,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.0006578490138053894,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 8,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.0005561290308833122,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.001321909949183464,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 11,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 12,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.09090909090909091,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.0013736095279455185,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0014058295637369156,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0011842995882034302,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0010913573205471039,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0006755189970135689,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0006949296221137047,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0007688291370868683,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 9,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.1111111111111111,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.0008796593174338341,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    }
+   ]
+  },
+  {
+   "config": {
+    "chunking": "tamanho",
+    "modo": "hibrida",
+    "modelo": "text-embedding-3-small",
+    "reranker": null
+   },
+   "nome": "tamanho · hibrida · 3-small",
+   "recall@5": 0.7777777777777778,
+   "recall@20": 0.9074074074074074,
+   "mrr": 0.6578924162257496,
+   "recall@2000_tokens": 0.6851851851851852,
+   "fontes_entre_5": 29,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 1,
+    "ordenação": 9
+   },
+   "latencia_p50_s": 0.22001951467245817,
+   "latencia_p95_s": 0.5584207316860557,
+   "custo_medio_usd": 6.718518518518518e-07,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.45219939295202494,
+     "preparo_s": 0.0,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2054974753409624,
+     "preparo_s": 0.0,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.24573992937803268,
+     "preparo_s": 0.0,
+     "custo_usd": 3.8e-07
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.1958342520520091,
+     "preparo_s": 0.0,
+     "custo_usd": 6.4e-07
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.20810714829713106,
+     "preparo_s": 0.0,
+     "custo_usd": 3.6e-07
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.23668846394866705,
+     "preparo_s": 0.0,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.19510165136307478,
+     "preparo_s": 0.0,
+     "custo_usd": 2.2e-07
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.21710497327148914,
+     "preparo_s": 0.0,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.21830960270017385,
+     "preparo_s": 0.0,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.27706960774958134,
+     "preparo_s": 0.0,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.21338296867907047,
+     "preparo_s": 0.0,
+     "custo_usd": 4.2e-07
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": 28,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.20423803199082613,
+     "preparo_s": 0.0,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 7,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.23801236506551504,
+     "preparo_s": 0.0,
+     "custo_usd": 6e-07
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 4,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.24749209266155958,
+     "preparo_s": 0.0,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 4,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 5,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.21963718347251415,
+     "preparo_s": 0.0,
+     "custo_usd": 7.8e-07
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.22001951467245817,
+     "preparo_s": 0.0,
+     "custo_usd": 7.000000000000001e-07
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": 19,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 14,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.07142857142857142,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.2028682315722108,
+     "preparo_s": 0.0,
+     "custo_usd": 7.2e-07
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.28389710932970047,
+     "preparo_s": 0.0,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5584207316860557,
+     "preparo_s": 0.0,
+     "custo_usd": 1.44e-06
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 8,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 9,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.125,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.9379785712808371,
+     "preparo_s": 0.0,
+     "custo_usd": 1.12e-06
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 15,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 22,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.5,
+     "rr": 0.06666666666666667,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.4385990370064974,
+     "preparo_s": 0.0,
+     "custo_usd": 1.96e-06
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5212166318669915,
+     "preparo_s": 0.0,
+     "custo_usd": 1.08e-06
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 12,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.3988050939515233,
+     "preparo_s": 0.0,
+     "custo_usd": 1.2e-06
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2050075065344572,
+     "preparo_s": 0.0,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.1903993021696806,
+     "preparo_s": 0.0,
+     "custo_usd": 4.0000000000000003e-07
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2613635938614607,
+     "preparo_s": 0.0,
+     "custo_usd": 8.6e-07
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 4,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.21905761864036322,
+     "preparo_s": 0.0,
+     "custo_usd": 9.000000000000001e-07
+    }
+   ]
+  },
+  {
+   "config": {
+    "chunking": "item",
+    "modo": "vetorial",
+    "modelo": "text-embedding-3-small",
+    "reranker": null
+   },
+   "nome": "item · vetorial · 3-small",
+   "recall@5": 0.8333333333333334,
+   "recall@20": 0.9444444444444444,
+   "mrr": 0.6509971509971509,
+   "recall@2000_tokens": 0.8888888888888888,
+   "fontes_entre_5": 32,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 1,
+    "ordenação": 6
+   },
+   "latencia_p50_s": 0.22661074716597795,
+   "latencia_p95_s": 0.5757860941812396,
+   "custo_medio_usd": 6.718518518518518e-07,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 5,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.2,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.457192862406373,
+     "preparo_s": 0.0,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.20904623437672853,
+     "preparo_s": 0.0,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.247385760769248,
+     "preparo_s": 0.0,
+     "custo_usd": 3.8e-07
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 6,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.19991431012749672,
+     "preparo_s": 0.0,
+     "custo_usd": 6.4e-07
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.21164028719067574,
+     "preparo_s": 0.0,
+     "custo_usd": 3.6e-07
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.24129433277994394,
+     "preparo_s": 0.0,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.20042671915143728,
+     "preparo_s": 0.0,
+     "custo_usd": 2.2e-07
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2213941216468811,
+     "preparo_s": 0.0,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2231454411521554,
+     "preparo_s": 0.0,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.27902596816420555,
+     "preparo_s": 0.0,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 20,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.05,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.2185299266129732,
+     "preparo_s": 0.0,
+     "custo_usd": 4.2e-07
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.20656774938106537,
+     "preparo_s": 0.0,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 8,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.24390876200050116,
+     "preparo_s": 0.0,
+     "custo_usd": 6e-07
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2507346607744694,
+     "preparo_s": 0.0,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.22508797980844975,
+     "preparo_s": 0.0,
+     "custo_usd": 7.8e-07
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.22194818686693907,
+     "preparo_s": 0.0,
+     "custo_usd": 7.000000000000001e-07
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 27,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.2095722509548068,
+     "preparo_s": 0.0,
+     "custo_usd": 7.2e-07
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.29181697499006987,
+     "preparo_s": 0.0,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5757860941812396,
+     "preparo_s": 0.0,
+     "custo_usd": 1.44e-06
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.9554275339469314,
+     "preparo_s": 0.0,
+     "custo_usd": 1.12e-06
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 13,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 13,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.07692307692307693,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.45310486387461424,
+     "preparo_s": 0.0,
+     "custo_usd": 1.96e-06
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5318193975836039,
+     "preparo_s": 0.0,
+     "custo_usd": 1.08e-06
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 5,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.40946651343256235,
+     "preparo_s": 0.0,
+     "custo_usd": 1.2e-06
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.21017552260309458,
+     "preparo_s": 0.0,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.1956819174811244,
+     "preparo_s": 0.0,
+     "custo_usd": 4.0000000000000003e-07
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.26805190090090036,
+     "preparo_s": 0.0,
+     "custo_usd": 8.6e-07
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.22661074716597795,
+     "preparo_s": 0.0,
+     "custo_usd": 9.000000000000001e-07
+    }
+   ]
+  },
+  {
+   "config": {
+    "chunking": "item",
+    "modo": "bm25",
+    "modelo": "text-embedding-3-small",
+    "reranker": null
+   },
+   "nome": "item · bm25 · 3-small",
+   "recall@5": 0.7962962962962963,
+   "recall@20": 0.9074074074074074,
+   "mrr": 0.6831275720164608,
+   "recall@2000_tokens": 0.8888888888888888,
+   "fontes_entre_5": 31,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 1,
+    "ordenação": 7
+   },
+   "latencia_p50_s": 0.0015710089355707169,
+   "latencia_p95_s": 0.002996218390762806,
+   "custo_medio_usd": 0.0,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0016294792294502258,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 9,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.1111111111111111,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0018703397363424301,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0013118404895067215,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 44,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.00215230043977499,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 6,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.16666666666666666,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0014153392985463142,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0019623292610049248,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0014760596677660942,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.001786770299077034,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0016259392723441124,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0012153089046478271,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.001111290417611599,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0010085003450512886,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 27,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.0015710089355707169,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0017333095893263817,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0015484197065234184,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.001276480033993721,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.001703757792711258,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0015126485377550125,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.002996218390762806,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 6,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 6,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.16666666666666666,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.0025865593925118446,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.002889629453420639,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.002278047613799572,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0031900079920887947,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0012819888070225716,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0011387104168534279,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.0012716474011540413,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 21,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.0012837601825594902,
+     "preparo_s": 0.0,
+     "custo_usd": 0.0
+    }
+   ]
+  },
+  {
+   "config": {
+    "chunking": "item",
+    "modo": "hibrida",
+    "modelo": "text-embedding-3-small",
+    "reranker": null
+   },
+   "nome": "item · hibrida · 3-small",
+   "recall@5": 0.7962962962962963,
+   "recall@20": 0.9444444444444444,
+   "mrr": 0.7132716049382716,
+   "recall@2000_tokens": 0.8703703703703703,
+   "fontes_entre_5": 32,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 0,
+    "ordenação": 7
+   },
+   "latencia_p50_s": 0.22628836147487164,
+   "latencia_p95_s": 0.5721433954313397,
+   "custo_medio_usd": 6.718518518518518e-07,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.46509007178246975,
+     "preparo_s": 0.0,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 6,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.16666666666666666,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.21158851590007544,
+     "preparo_s": 0.0,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2530594179406762,
+     "preparo_s": 0.0,
+     "custo_usd": 3.8e-07
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 11,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.2062584599480033,
+     "preparo_s": 0.0,
+     "custo_usd": 6.4e-07
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 5,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.2,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.21435808390378952,
+     "preparo_s": 0.0,
+     "custo_usd": 3.6e-07
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.24796144850552082,
+     "preparo_s": 0.0,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.20561207924038172,
+     "preparo_s": 0.0,
+     "custo_usd": 2.2e-07
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2219740329310298,
+     "preparo_s": 0.0,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.22628836147487164,
+     "preparo_s": 0.0,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.28259354643523693,
+     "preparo_s": 0.0,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 10,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.1,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.218182185664773,
+     "preparo_s": 0.0,
+     "custo_usd": 4.2e-07
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": 25,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.20793928019702435,
+     "preparo_s": 0.0,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 10,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.24369369260966778,
+     "preparo_s": 0.0,
+     "custo_usd": 6e-07
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2550162496045232,
+     "preparo_s": 0.0,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.22478884179145098,
+     "preparo_s": 0.0,
+     "custo_usd": 7.8e-07
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.22402361407876015,
+     "preparo_s": 0.0,
+     "custo_usd": 7.000000000000001e-07
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 52,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.21373614016920328,
+     "preparo_s": 0.0,
+     "custo_usd": 7.2e-07
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.28749124705791473,
+     "preparo_s": 0.0,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5721433954313397,
+     "preparo_s": 0.0,
+     "custo_usd": 1.44e-06
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.9571162853389978,
+     "preparo_s": 0.0,
+     "custo_usd": 1.12e-06
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.452167090959847,
+     "preparo_s": 0.0,
+     "custo_usd": 1.96e-06
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5284250993281603,
+     "preparo_s": 0.0,
+     "custo_usd": 1.08e-06
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.40667685121297836,
+     "preparo_s": 0.0,
+     "custo_usd": 1.2e-06
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2093669343739748,
+     "preparo_s": 0.0,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.19454535096883774,
+     "preparo_s": 0.0,
+     "custo_usd": 4.0000000000000003e-07
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2688862383365631,
+     "preparo_s": 0.0,
+     "custo_usd": 8.6e-07
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 8,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.125,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.2227328885346651,
+     "preparo_s": 0.0,
+     "custo_usd": 9.000000000000001e-07
+    }
+   ]
+  },
+  {
+   "config": {
+    "chunking": "tamanho",
+    "modo": "hibrida",
+    "modelo": "text-embedding-3-small",
+    "reranker": "mlateon"
+   },
+   "nome": "tamanho · hibrida · mlateon · 3-small",
+   "recall@5": 0.8518518518518519,
+   "recall@20": 0.9074074074074074,
+   "mrr": 0.8518518518518519,
+   "recall@2000_tokens": 0.8148148148148148,
+   "fontes_entre_5": 33,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 1,
+    "ordenação": 5
+   },
+   "latencia_p50_s": 0.349503836594522,
+   "latencia_p95_s": 0.8859418835490942,
+   "custo_medio_usd": 6.718518518518518e-07,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5715517178177834,
+     "preparo_s": 13.505902208387852,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2559717698022723,
+     "preparo_s": 9.955727949738503,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.38826575316488743,
+     "preparo_s": 14.471581060439348,
+     "custo_usd": 3.8e-07
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.3269932735711336,
+     "preparo_s": 13.013126038946211,
+     "custo_usd": 6.4e-07
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.29794361628592014,
+     "preparo_s": 8.413691167719662,
+     "custo_usd": 3.6e-07
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.32615337800234556,
+     "preparo_s": 7.722242130897939,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.28083896823227406,
+     "preparo_s": 9.878980102948844,
+     "custo_usd": 2.2e-07
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2817164435982704,
+     "preparo_s": 14.724856826476753,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.31073365453630686,
+     "preparo_s": 10.832522198557854,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.4047586116939783,
+     "preparo_s": 8.73715784959495,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.299977108836174,
+     "preparo_s": 11.784948863089085,
+     "custo_usd": 4.2e-07
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": 28,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.2960135890170932,
+     "preparo_s": 10.77873121201992,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 10,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.35353052988648415,
+     "preparo_s": 7.309377397410572,
+     "custo_usd": 6e-07
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.349503836594522,
+     "preparo_s": 9.059925734996796,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 4,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.348286846652627,
+     "preparo_s": 7.425635933876038,
+     "custo_usd": 7.8e-07
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 4,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.3001800673082471,
+     "preparo_s": 7.463058197870851,
+     "custo_usd": 7.000000000000001e-07
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 6,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.32494601886719465,
+     "preparo_s": 7.900258427485824,
+     "custo_usd": 7.2e-07
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.3842580346390605,
+     "preparo_s": 7.310474107973278,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.8684287667274475,
+     "preparo_s": 19.556002515368164,
+     "custo_usd": 1.44e-06
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 6,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 1.1649634186178446,
+     "preparo_s": 12.517250278964639,
+     "custo_usd": 1.12e-06
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 22,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.8060650089755654,
+     "preparo_s": 17.275049620307982,
+     "custo_usd": 1.96e-06
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.8859418835490942,
+     "preparo_s": 10.66177852358669,
+     "custo_usd": 1.08e-06
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.6437243279069662,
+     "preparo_s": 12.160362161695957,
+     "custo_usd": 1.2e-06
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.836567310616374,
+     "preparo_s": 9.920714152045548,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.30274284072220325,
+     "preparo_s": 5.433660031296313,
+     "custo_usd": 4.0000000000000003e-07
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.39633110258728266,
+     "preparo_s": 13.454646789468825,
+     "custo_usd": 8.6e-07
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.37932539358735085,
+     "preparo_s": 7.844147204421461,
+     "custo_usd": 9.000000000000001e-07
+    }
+   ]
+  },
+  {
+   "config": {
+    "chunking": "item",
+    "modo": "hibrida",
+    "modelo": "text-embedding-3-small",
+    "reranker": "mlateon"
+   },
+   "nome": "item · hibrida · mlateon · 3-small",
+   "recall@5": 0.8703703703703703,
+   "recall@20": 0.9444444444444444,
+   "mrr": 0.742283950617284,
+   "recall@2000_tokens": 0.9444444444444444,
+   "fontes_entre_5": 34,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 0,
+    "ordenação": 5
+   },
+   "latencia_p50_s": 0.33289932180196047,
+   "latencia_p95_s": 0.8036160105839372,
+   "custo_medio_usd": 6.718518518518518e-07,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 8,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.125,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.4879927160218358,
+     "preparo_s": 3.435602377168834,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2394103081896901,
+     "preparo_s": 1.887029541656375,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.29972244799137115,
+     "preparo_s": 4.228451111353934,
+     "custo_usd": 3.8e-07
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2613084325566888,
+     "preparo_s": 7.484652074985206,
+     "custo_usd": 6.4e-07
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.26492034923285246,
+     "preparo_s": 4.048464798368514,
+     "custo_usd": 3.6e-07
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.33289932180196047,
+     "preparo_s": 5.912729403935373,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2784590972587466,
+     "preparo_s": 4.5537786828354,
+     "custo_usd": 2.2e-07
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2929098829627037,
+     "preparo_s": 4.16502966824919,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.33162829000502825,
+     "preparo_s": 4.1032296465709805,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.39884974155575037,
+     "preparo_s": 7.456403648480773,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.27999417670071125,
+     "preparo_s": 5.452225796878338,
+     "custo_usd": 4.2e-07
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": 25,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.28999355249106884,
+     "preparo_s": 7.2840143935754895,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 6,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.38729830738157034,
+     "preparo_s": 0.0015620822086930275,
+     "custo_usd": 6e-07
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.37598776165395975,
+     "preparo_s": 7.528361540287733,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 6,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.46147031243890524,
+     "preparo_s": 5.866457113996148,
+     "custo_usd": 7.8e-07
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.3913109144195914,
+     "preparo_s": 5.083141267299652,
+     "custo_usd": 7.000000000000001e-07
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 52,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.2783347340300679,
+     "preparo_s": 6.896985701285303,
+     "custo_usd": 7.2e-07
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.42495976481586695,
+     "preparo_s": 6.74290609639138,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.7970755882561207,
+     "preparo_s": 9.422426356002688,
+     "custo_usd": 1.44e-06
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 1.1343018366023898,
+     "preparo_s": 7.217705666087568,
+     "custo_usd": 1.12e-06
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.8036160105839372,
+     "preparo_s": 10.09898879379034,
+     "custo_usd": 1.96e-06
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.7026047436520457,
+     "preparo_s": 7.537751246243715,
+     "custo_usd": 1.08e-06
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.646951075643301,
+     "preparo_s": 9.97915097977966,
+     "custo_usd": 1.2e-06
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.3017130820080638,
+     "preparo_s": 4.7372658085078,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.23465641029179096,
+     "preparo_s": 2.10500749014318,
+     "custo_usd": 4.0000000000000003e-07
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.3871512310579419,
+     "preparo_s": 9.462438452988863,
+     "custo_usd": 8.6e-07
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.33286300115287304,
+     "preparo_s": 6.322510404512286,
+     "custo_usd": 9.000000000000001e-07
+    }
+   ]
+  },
+  {
+   "config": {
+    "chunking": "tamanho",
+    "modo": "hibrida",
+    "modelo": "text-embedding-3-small",
+    "reranker": "bge"
+   },
+   "nome": "tamanho · hibrida · bge · 3-small",
+   "recall@5": 0.8518518518518519,
+   "recall@20": 0.9074074074074074,
+   "mrr": 0.8796296296296297,
+   "recall@2000_tokens": 0.7962962962962963,
+   "fontes_entre_5": 33,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 1,
+    "ordenação": 5
+   },
+   "latencia_p50_s": 12.195731654763222,
+   "latencia_p95_s": 24.38193393405527,
+   "custo_medio_usd": 6.718518518518518e-07,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.222814965993166,
+     "preparo_s": 2.520158886909485e-06,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.335928573273122,
+     "preparo_s": 1.3811513781547546e-06,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.09192284103483,
+     "preparo_s": 1.0514631867408752e-06,
+     "custo_usd": 3.8e-07
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 4,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 4,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 11.971688005141914,
+     "preparo_s": 1.1902302503585815e-06,
+     "custo_usd": 6.4e-07
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.21856586355716,
+     "preparo_s": 1.259148120880127e-06,
+     "custo_usd": 3.6e-07
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.087808983400464,
+     "preparo_s": 9.899958968162537e-07,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.514185975305736,
+     "preparo_s": 1.2498348951339722e-06,
+     "custo_usd": 2.2e-07
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 12.185092248022556,
+     "preparo_s": 1.169741153717041e-06,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.473276823759079,
+     "preparo_s": 9.592622518539429e-07,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 13.770673707127571,
+     "preparo_s": 9.797513484954834e-07,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 13.676362088881433,
+     "preparo_s": 1.1799857020378113e-06,
+     "custo_usd": 4.2e-07
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": 28,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 11.082615440711379,
+     "preparo_s": 8.800998330116272e-07,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 19,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 11.230825237929821,
+     "preparo_s": 1.5497207641601562e-06,
+     "custo_usd": 6e-07
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.6357666766271,
+     "preparo_s": 1.2004747986793518e-06,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 12.679825625382364,
+     "preparo_s": 1.4798715710639954e-06,
+     "custo_usd": 7.8e-07
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.638571232557297,
+     "preparo_s": 1.0309740900993347e-06,
+     "custo_usd": 7.000000000000001e-07
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 11,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 12.437383398413658,
+     "preparo_s": 1.2097880244255066e-06,
+     "custo_usd": 7.2e-07
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 12.897046650759876,
+     "preparo_s": 1.3597309589385986e-06,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 24.892146420665085,
+     "preparo_s": 2.7408823370933533e-06,
+     "custo_usd": 1.44e-06
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 6,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 22.416175730526447,
+     "preparo_s": 2.580694854259491e-06,
+     "custo_usd": 1.12e-06
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 22,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 24.38193393405527,
+     "preparo_s": 2.5695189833641052e-06,
+     "custo_usd": 1.96e-06
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 24.048441395163536,
+     "preparo_s": 3.5511329770088196e-06,
+     "custo_usd": 1.08e-06
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 4,
+       "no_limite_de_tokens": false,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 24.1633208245039,
+     "preparo_s": 2.5406479835510254e-06,
+     "custo_usd": 1.2e-06
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 12.195731654763222,
+     "preparo_s": 1.6298145055770874e-06,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 12.386951889842749,
+     "preparo_s": 1.0291114449501038e-06,
+     "custo_usd": 4.0000000000000003e-07
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 12.656418442726135,
+     "preparo_s": 8.903443813323975e-07,
+     "custo_usd": 8.6e-07
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 13.91737156175077,
+     "preparo_s": 1.0896474123001099e-06,
+     "custo_usd": 9.000000000000001e-07
+    }
+   ]
+  },
+  {
+   "config": {
+    "chunking": "item",
+    "modo": "hibrida",
+    "modelo": "text-embedding-3-small",
+    "reranker": "bge"
+   },
+   "nome": "item · hibrida · bge · 3-small",
+   "recall@5": 0.8703703703703703,
+   "recall@20": 0.9444444444444444,
+   "mrr": 0.7923280423280423,
+   "recall@2000_tokens": 0.8888888888888888,
+   "fontes_entre_5": 34,
+   "fontes": 39,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 0,
+    "ordenação": 5
+   },
+   "latencia_p50_s": 6.771252619102597,
+   "latencia_p95_s": 12.862343177199364,
+   "custo_medio_usd": 6.718518518518518e-07,
+   "perguntas": [
+    {
+     "id": "D01",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "Prazo de envio",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 4.389570314437151,
+     "preparo_s": 1.7294660210609436e-06,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D02",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2221",
+       "item": "Quem está obrigado",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.25,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 2.7201053127646446,
+     "preparo_s": 1.189298927783966e-06,
+     "custo_usd": 3.2e-07
+    },
+    {
+     "id": "D03",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "Prazo de envio",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 4.636810471303761,
+     "preparo_s": 1.4500692486763e-06,
+     "custo_usd": 3.8e-07
+    },
+    {
+     "id": "D04",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "Conceito",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1298",
+       "item": "1.1",
+       "posicao": 6,
+       "no_limite_de_tokens": true,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 6.938800139352679,
+     "preparo_s": 1.169741153717041e-06,
+     "custo_usd": 6.4e-07
+    },
+    {
+     "id": "D05",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "Conceito",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 4.910657353699207,
+     "preparo_s": 1.3997778296470642e-06,
+     "custo_usd": 3.6e-07
+    },
+    {
+     "id": "D06",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 8.130224018357694,
+     "preparo_s": 1.280568540096283e-06,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T01",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2210",
+       "item": "16.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 5.121310643851757,
+     "preparo_s": 1.7099082469940186e-06,
+     "custo_usd": 2.2e-07
+    },
+    {
+     "id": "T02",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "6.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 5.1823775274679065,
+     "preparo_s": 1.5906989574432373e-06,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "T03",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 5.32154677901417,
+     "preparo_s": 1.8700957298278809e-06,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "T04",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "30.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 8.47949561290443,
+     "preparo_s": 2.0498409867286682e-06,
+     "custo_usd": 5.2e-07
+    },
+    {
+     "id": "T05",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 7,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 1.0,
+     "rr": 0.14285714285714285,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 4.537512145936489,
+     "preparo_s": 1.3597309589385986e-06,
+     "custo_usd": 4.2e-07
+    },
+    {
+     "id": "T06",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "21.3",
+       "posicao": 25,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 6.097965646535158,
+     "preparo_s": 2.000480890274048e-06,
+     "custo_usd": 2.8e-07
+    },
+    {
+     "id": "M01",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "1.6",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.10",
+       "posicao": 7,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 6.3127459632232785,
+     "preparo_s": 1.0905787348747253e-06,
+     "custo_usd": 6e-07
+    },
+    {
+     "id": "M02",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "1.4",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "36.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 7.460731563158333,
+     "preparo_s": 1.150183379650116e-06,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "M03",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "24.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "15.2.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 6.735635508783162,
+     "preparo_s": 1.0300427675247192e-06,
+     "custo_usd": 7.8e-07
+    },
+    {
+     "id": "M04",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.2",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "12",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 7.262279324233532,
+     "preparo_s": 1.6093254089355469e-06,
+     "custo_usd": 7.000000000000001e-07
+    },
+    {
+     "id": "M05",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "23.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "18.1",
+       "posicao": 52,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 1.0,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 7.5770323080942035,
+     "preparo_s": 1.650303602218628e-06,
+     "custo_usd": 7.2e-07
+    },
+    {
+     "id": "M06",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2205",
+       "item": "1.5",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo II",
+       "item": "1.3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 6.771252619102597,
+     "preparo_s": 1.341104507446289e-06,
+     "custo_usd": 4.4e-07
+    },
+    {
+     "id": "V01",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2190",
+       "item": "1.3",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 13.126999211497605,
+     "preparo_s": 3.948807716369629e-06,
+     "custo_usd": 1.44e-06
+    },
+    {
+     "id": "V02",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "3.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 12.862343177199364,
+     "preparo_s": 2.119690179824829e-06,
+     "custo_usd": 1.12e-06
+    },
+    {
+     "id": "V03",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1202",
+       "item": "7.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.205051151104271,
+     "preparo_s": 2.119690179824829e-06,
+     "custo_usd": 1.96e-06
+    },
+    {
+     "id": "V04",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "8.5",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 12.064161524176598,
+     "preparo_s": 2.000480890274048e-06,
+     "custo_usd": 1.08e-06
+    },
+    {
+     "id": "V05",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.9",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 11.97781291976571,
+     "preparo_s": 1.6596168279647827e-06,
+     "custo_usd": 1.2e-06
+    },
+    {
+     "id": "V06",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2205",
+       "item": "2.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 6.3447105595842,
+     "preparo_s": 1.0496005415916443e-06,
+     "custo_usd": 6.2e-07
+    },
+    {
+     "id": "F01",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "23.4",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 4.635262124240398,
+     "preparo_s": 8.502975106239319e-07,
+     "custo_usd": 4.0000000000000003e-07
+    },
+    {
+     "id": "F02",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1020",
+       "item": "1.4.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 8.488721001893282,
+     "preparo_s": 1.0505318641662598e-06,
+     "custo_usd": 8.6e-07
+    },
+    {
+     "id": "F03",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2200",
+       "item": "10.12",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 10.06053232587874,
+     "preparo_s": 7.105991244316101e-07,
+     "custo_usd": 9.000000000000001e-07
+    }
+   ]
+  }
+ ]
+}

@@ -75,3 +75,46 @@ Não ajustei nada por causa destes casos. A onda 3 mede com o gabarito inteiro. 
 
 - Quando uma tabela longa é dividida, só a primeira parte leva o cabeçalho das colunas.
 - No BM25, `demissão` não encontra `demissões`. A busca vetorial precisa cobrir isso.
+
+## Onda 3: medir a busca
+
+### Regras escritas antes da primeira medição
+
+- **Perguntas:** as 27 do gabarito de desenvolvimento que têm fonte. As reservadas ficam para a onda 7.
+- **Versão:** cada pergunta busca nas versões das suas fontes. Escolher a versão é papel do fluxo da onda 4, e aqui ela é dada. Assim, a medição isola a busca.
+- **Fonte encontrada:** a frase do gabarito está inteira no trecho, sem contar espaços e quebras de linha.
+- **Escolha do embedding:** conta as fontes que a busca vetorial pôs entre as 5 primeiras, somando os dois cortes (78 fontes). Se o `3-large` não vencer por mais de 2 fontes, fica o `3-small`, que custa 6,5 vezes menos.
+- **Latência:** tempo de espera de quem pergunta. Entram o embedding da pergunta, a busca e o reranker. Não entram carregar o modelo nem preparar os vetores do mLateOn, que se faz antes. Pergunta com duas versões soma as duas buscas.
+- **Rerankers:** medidos um de cada vez, no mesmo processo, depois de uma chamada de aquecimento.
+- **Melhor busca da matriz:** a que põe mais fontes entre as 5 primeiras. Se outra ficar a até 2 fontes dela, conta como empate e vence a de menor latência mediana. Ela vira o finalista "reranker" da onda 4, mesmo que não use reranker.
+- **Embedding da pergunta:** calculado uma vez por pergunta e modelo. Todas as linhas usam o mesmo vetor e o mesmo tempo medido, para a rede não favorecer uma linha.
+
+### Decisões
+
+| Decidi | Em vez de | Por quê |
+| --- | --- | --- |
+| Calcular os vetores do mLateOn só para os trechos que aparecem entre os candidatos, e guardar em disco | Calcular os 4.647 trechos na indexação | Levou 7,5 minutos, e não os até 46 estimados no plano. Para quem pergunta, não muda nada: a latência não inclui esse preparo nos dois casos. |
+| Rerankers como dependência opcional (`uv sync --extra completo`) | Instalar sempre | O modo leve continua sem baixar 1,8 GB de modelos. |
+| Guardar os resultados das medições no repositório | Só o relatório | Todo número do README precisa apontar para uma execução real. Os arquivos não têm texto do manual. |
+
+### Resultado
+
+Os números estão no [relatório](relatorios/onda-3-busca.md).
+
+- **Embedding:** ficou o `3-small`, pela regra. Na busca vetorial, somando os dois cortes, o `3-large` pôs 58 fontes entre as 5 primeiras e o `3-small` pôs 56. Ressalva: só no corte por item, o `3-large` foi claramente melhor, com 35 contra 32. Uma segunda rodada deu números idênticos.
+- **Melhor busca, pela regra:** corte por item, híbrida, sem reranker. Ela pôs 32 de 39 fontes entre as 5 primeiras, com recall@5 de 0,80, abaixo da meta de 0,85, e MRR de 0,71.
+- **A regra não separou bem as primeiras colocadas.** A busca só vetorial teve as mesmas 32 fontes e perdeu o desempate por 0,3 ms, o que é ruído. A híbrida com mLateOn acertou 2 fontes a mais e passou da meta, com recall@5 de 0,87, mas ficou dentro da margem de empate. Ela custa 0,1 s a mais por pergunta e precisa de 1,2 GB de modelo na máquina.
+- **Na onda 4:** pela especificação, o finalista "reranker" segue com a melhor busca, que agora não tem reranker. A troca pelo mLateOn fica para o Igor decidir na revisão desta PR, e não foi feita.
+- **O corte por item vence o por tamanho em todas as buscas sem reranker.** Com o mesmo limite de 2.000 tokens, a diferença aumenta: 0,87 contra 0,69 na híbrida.
+- **Quase toda fonte perdida é culpa da ordenação.** Na melhor busca, as 7 perdidas foram encontradas, mas ficaram abaixo do 5º lugar. Nenhuma se perdeu na leitura.
+- **Os dois rerankers acertaram o mesmo número de fontes.** O bge foi de 20 a 35 vezes mais lento: mediana de 6,8 s no corte por item e 12,2 s no por tamanho.
+
+### O que deu errado
+
+| Problema | Como apareceu | Correção |
+| --- | --- | --- |
+| O bge não carregava | `AttributeError` na primeira busca real | O módulo do cross-encoder precisa ser importado direto. |
+| A primeira rodada de embeddings registrou um commit sem o código da avaliação | Conferência do arquivo de resultado | O código foi para o commit, e a rodada foi repetida uma vez, com números idênticos. A avaliação passou a registrar quando há arquivos sem commit. |
+| A matriz registrou arquivos sem commit | O campo `codigo_sem_commit` | Eram o gerador do relatório e um teste, escritos enquanto a matriz rodava. O código que mede estava no commit `543b5ae`. |
+| O `tiktoken` baixava um arquivo ao ser importado | Revisão antes do CI | O download passou a acontecer só quando a contagem é usada. |
+| A cópia dos modelos copiou atalhos, e não os arquivos | O tamanho copiado era de 44 KB | Copiei os arquivos de verdade e apaguei as cópias duplicadas. |

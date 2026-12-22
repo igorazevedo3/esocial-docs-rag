@@ -70,10 +70,10 @@ flowchart LR
 
 **Aceite**
 
-- [ ] As métricas têm testes com resultados calculados à mão.
-- [ ] Cada linha traz qualidade, latência e custo, com data e configuração.
-- [ ] Cada fonte perdida aponta a etapa culpada: leitura, busca ou ordenação.
-- [ ] Os tempos dos rerankers são medidos um por vez.
+- [x] As métricas têm testes com resultados calculados à mão.
+- [x] Cada linha traz qualidade, latência e custo, com data e configuração.
+- [x] Cada fonte perdida aponta a etapa culpada: leitura, busca ou ordenação.
+- [x] Os tempos dos rerankers são medidos um por vez.
 
 **Espera prevista:** o mLateOn pode levar até 46 minutos para indexar tudo nesta máquina. Acontece uma vez, e o resultado fica guardado.
 

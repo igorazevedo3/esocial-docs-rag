@@ -12,8 +12,19 @@ dependencies = [
     "pystemmer>=3.2",
 ]
 
+[project.optional-dependencies]
+completo = [
+    "fastembed>=0.10,<0.11",
+]
+
 [dependency-groups]
-dev = ["mypy>=1", "pytest>=8", "pyyaml>=6", "ruff>=0.9"]
+dev = [
+    "mypy>=1",
+    "pytest>=8",
+    "pyyaml>=6",
+    "ruff>=0.9",
+    "tiktoken>=0.14",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -30,5 +41,5 @@ strict = true
 files = ["assistente", "evals"]
 
 [[tool.mypy.overrides]]
-module = ["pdfplumber.*", "yaml.*", "bm25s.*", "Stemmer.*"]
+module = ["pdfplumber.*", "yaml.*", "bm25s.*", "Stemmer.*", "fastembed.*", "tiktoken.*"]
 ignore_missing_imports = true
