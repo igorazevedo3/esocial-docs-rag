@@ -258,3 +258,16 @@ Igor escolheu repetir às cegas, em vez de revisar só as cinco. Regras, escrita
 - **Ressalva:** 4 das 15 eram recusas certas, fáceis de julgar.
 - **Vencedora: `agentic`**, com 27 de 32. As três configurações têm trava confirmada, então a regra vale entre todas. Ela passa a ser o padrão do comando `perguntar`.
 - **Em aberto, e bloqueia o lançamento:** citações que não sustentam a afirmação, confirmadas em M02 e V01. A instrução não resolveu.
+
+## Onda 5b: citação que sustenta a afirmação
+
+Onda curta, fora do plano original. Igor confirmou travas de citação na onda 5 e escolheu corrigi-las antes da página.
+
+### Regras escritas antes da primeira execução
+
+- **`agentic-conferido`:** o `agentic` com uma etapa a mais, depois de escrever. Outra chamada ao `gpt-6-luna` lê cada afirmação com suas citações e diz se elas a sustentam.
+- **Se não sustentam:** a resposta volta uma vez para correção, na mesma tentativa extra que já existia. O que falhar de novo é cortado. Se a primeira afirmação for cortada, vira `nao_encontrada`, porque é ela que responde à pergunta.
+- **Se a correção sair pior,** com citação que não existe, vale a primeira versão, já sem o que não se sustentava.
+- **Em uma recusa,** o que não se sustenta é cortado direto, sem outra chamada.
+- **Comparação:** `agentic` e `agentic-conferido` na mesma rodada, com o mesmo juiz, sem mexer nele. Rodo duas vezes e publico a primeira.
+- **Adoto se:** as suspeitas caírem nas duas rodadas, sem perder mais de 2 respostas certas em nenhuma. As suspeitas que sobrarem na rodada publicada, Igor confirma. A trava só fecha com zero confirmadas.
