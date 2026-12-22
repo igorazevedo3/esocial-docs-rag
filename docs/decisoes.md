@@ -271,3 +271,9 @@ Onda curta, fora do plano original. Igor confirmou travas de citação na onda 5
 - **Em uma recusa,** o que não se sustenta é cortado direto, sem outra chamada.
 - **Comparação:** `agentic` e `agentic-conferido` na mesma rodada, com o mesmo juiz, sem mexer nele. Rodo duas vezes e publico a primeira.
 - **Adoto se:** as suspeitas caírem nas duas rodadas, sem perder mais de 2 respostas certas em nenhuma. As suspeitas que sobrarem na rodada publicada, Igor confirma. A trava só fecha com zero confirmadas.
+
+### Mudança depois da primeira medição
+
+As duas primeiras rodadas passaram na regra de adoção: as suspeitas foram de 3 para 0 e de 4 para 1, e as certas, de 25 para 25 e de 27 para 25. Mesmo assim, não parei ali. O revisor derrubava respostas certas, as recusas indevidas subiram para 3 de 27 e as duas metas, de correção e de recusa, deixaram de ser atingidas.
+
+Mudei a instrução do revisor uma vez: só reprovar por diferença que muda o que a pessoa faria, e não pedir citação para o que ela mesma contou na pergunta. A regra de adoção continua a mesma e vale para as duas rodadas novas.
