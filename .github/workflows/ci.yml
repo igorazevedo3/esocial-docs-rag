@@ -41,3 +41,10 @@ jobs:
       - run: |
           docker compose run --rm app indexar 2>&1 | tee saida.txt || true
           grep "Falta a OPENAI_API_KEY" saida.txt
+      # Página e API sobem sem chave e sem banco, e os exemplos abrem.
+      - run: |
+          docker compose stop banco
+          docker compose up -d --no-deps pagina api
+          curl --retry 30 --retry-delay 1 --retry-all-errors -fsS localhost:8501/_stcore/health
+          curl --retry 30 --retry-delay 1 --retry-all-errors -fsS localhost:8010/exemplos/acidente | grep "primeiro dia útil"
+          docker compose logs pagina api

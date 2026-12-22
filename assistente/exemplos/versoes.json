@@ -1,0 +1,545 @@
+{
+ "data": "2026-12-22T19:14:36+00:00",
+ "pergunta": "O que mudou entre as versões 05.2025 e 13.2026 quando o S-2190 é enviado sem o grupo [infoRegCTPS]?",
+ "config": "agentic-conferido",
+ "resposta": {
+  "situacao": "respondida",
+  "versoes": [
+   "05.2025",
+   "13.2026"
+  ],
+  "aviso": "Comparei as versões 05.2025 e 13.2026.",
+  "afirmacoes": [
+   {
+    "texto": "Na versão consolidada até a NO 05.2025, a falta do grupo [infoRegCTPS] não impedia a recepção do S-2190, mas configurava descumprimento das obrigações de registro de empregados, se a empresa fosse optante pelo registro eletrônico, e de anotação em CTPS. Se o evento fosse retificado em cinco dias úteis para incluir o grupo, a obrigação de registro de empregado continuava inadimplida, embora a obrigação de anotar a CTPS fosse considerada cumprida no prazo legal; as informações complementares ainda deveriam ser enviadas no S-2200 até o dia 15 do mês seguinte à admissão.",
+    "citacoes": [
+     1,
+     2
+    ],
+    "ressalva": ""
+   },
+   {
+    "texto": "Na versão consolidada até a NO 13.2026, a falta de [infoRegCTPS] impede a recepção do S-2190 quando a data de admissão é igual ou posterior a 02/01/2026. Portanto, para essas admissões, a regra mudou de não impedir a recepção para impedir o recebimento do evento.",
+    "citacoes": [
+     3
+    ],
+    "ressalva": ""
+   }
+  ],
+  "citacoes": [
+   {
+    "versao": "05.2025",
+    "secao": "S-2190",
+    "bloco": "Informações adicionais",
+    "item": "1.3",
+    "pagina": 201,
+    "link": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-05-2025.pdf#page=201",
+    "frase": "A ausência das informações do grupo [infoRegCTPS] não impede a recepção do evento, mas configura descumprimento das obrigações relacionadas ao registro de empregados (se optante pelo registro eletrônico) e à anotação em CTPS"
+   },
+   {
+    "versao": "05.2025",
+    "secao": "S-2190",
+    "bloco": "Informações adicionais",
+    "item": "1.3",
+    "pagina": 201,
+    "link": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-05-2025.pdf#page=201",
+    "frase": "Caso o evento seja retificado no prazo de cinco dias úteis para incluir esse grupo, a empresa continua inadimplente quanto à obrigação de registro de empregado, embora a obrigação de anotar a CTPS tenha sido cumprida no prazo legal, restando a obrigatoriedade do envio das informações complementares por meio do evento S-2200 até o dia 15 do mês seguinte ao da admissão do empregado"
+   },
+   {
+    "versao": "13.2026",
+    "secao": "S-2190",
+    "bloco": "Informações adicionais",
+    "item": "1.3",
+    "pagina": 213,
+    "link": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf#page=213",
+    "frase": "A ausência das informações do grupo [infoRegCTPS] impede a recepção do evento com data de admissão igual ou posterior a 02/01/2026"
+   }
+  ]
+ },
+ "erro": null,
+ "buscas": [
+  {
+   "versao": "05.2025",
+   "consulta": "O que mudou entre as versões 05.2025 e 13.2026 quando o S-2190 é enviado sem o grupo [infoRegCTPS]?",
+   "lidos": [
+    "302a859180400701ee2b",
+    "a65b9b7cb4fac54c893b",
+    "35836d2928bec8005cdb",
+    "68c48d762b12d85d7352",
+    "3fcda8e017302c3792e0"
+   ],
+   "trechos": [
+    {
+     "id": "302a859180400701ee2b",
+     "origens": [
+      "S-2190 1.3 (p. 201)"
+     ],
+     "vetorial": 1,
+     "bm25": 1,
+     "fusao": 1,
+     "final": 1
+    },
+    {
+     "id": "a65b9b7cb4fac54c893b",
+     "origens": [
+      "Capítulo I 21.1.3 (p. 63)"
+     ],
+     "vetorial": 2,
+     "bm25": 6,
+     "fusao": 2,
+     "final": 2
+    },
+    {
+     "id": "35836d2928bec8005cdb",
+     "origens": [
+      "S-2190 1.8 (p. 202)"
+     ],
+     "vetorial": 7,
+     "bm25": 2,
+     "fusao": 3,
+     "final": 3
+    },
+    {
+     "id": "68c48d762b12d85d7352",
+     "origens": [
+      "S-2300 2.2 (p. 283)"
+     ],
+     "vetorial": 8,
+     "bm25": 5,
+     "fusao": 4,
+     "final": 4
+    },
+    {
+     "id": "3fcda8e017302c3792e0",
+     "origens": [
+      "S-2190 1.2 (p. 201)"
+     ],
+     "vetorial": 11,
+     "bm25": 15,
+     "fusao": 5,
+     "final": 5
+    },
+    {
+     "id": "46985067029ce15574d4",
+     "origens": [
+      "S-2190 1.4 (p. 201)"
+     ],
+     "vetorial": 27,
+     "bm25": 4,
+     "fusao": 6,
+     "final": 6
+    },
+    {
+     "id": "a998d4bce70aa193daf1",
+     "origens": [
+      "S-2206 5.2 (p. 229)"
+     ],
+     "vetorial": 13,
+     "bm25": 16,
+     "fusao": 7,
+     "final": 7
+    },
+    {
+     "id": "ce11a4e64fb3eb2395b1",
+     "origens": [
+      "S-2240 Pré-requisitos (p. 256)"
+     ],
+     "vetorial": 22,
+     "bm25": 13,
+     "fusao": 8,
+     "final": 8
+    },
+    {
+     "id": "b2551ef565d3a6adb241",
+     "origens": [
+      "S-2190 Pré-requisitos (p. 201)"
+     ],
+     "vetorial": 28,
+     "bm25": 9,
+     "fusao": 9,
+     "final": 9
+    },
+    {
+     "id": "140a1c5d79719291aeec",
+     "origens": [
+      "S-2298 6.1 (p. 267)"
+     ],
+     "vetorial": 3,
+     "bm25": 45,
+     "fusao": 10,
+     "final": 10
+    },
+    {
+     "id": "ffb32a640b544b777ba0",
+     "origens": [
+      "Capítulo II 1.3.5 (p. 85)"
+     ],
+     "vetorial": 4,
+     "bm25": 49,
+     "fusao": 11,
+     "final": 11
+    },
+    {
+     "id": "91be2fba0fe541e4b28f",
+     "origens": [
+      "S-2190 2.3 (p. 202)"
+     ],
+     "vetorial": 49,
+     "bm25": 17,
+     "fusao": 12,
+     "final": 12
+    },
+    {
+     "id": "3bd7732efa4a0a415490",
+     "origens": [
+      "Capítulo II 1.3.5 (p. 84)"
+     ],
+     "vetorial": 30,
+     "bm25": 44,
+     "fusao": 13,
+     "final": 13
+    },
+    {
+     "id": "216e79d93852f822a4ee",
+     "origens": [
+      "S-2190 Conceito (p. 200)"
+     ],
+     "vetorial": 43,
+     "bm25": 33,
+     "fusao": 14,
+     "final": 14
+    },
+    {
+     "id": "06be36ab92f6aefa3088",
+     "origens": [
+      "S-1210 9.2 (p. 185)"
+     ],
+     "vetorial": 31,
+     "bm25": 46,
+     "fusao": 15,
+     "final": 15
+    },
+    {
+     "id": "89dc047e31a52dfb17d3",
+     "origens": [
+      "S-2190 1.6 (p. 202)"
+     ],
+     "vetorial": 48,
+     "bm25": 32,
+     "fusao": 16,
+     "final": 16
+    },
+    {
+     "id": "cdecec956ec0171e760a",
+     "origens": [
+      "S-2418 Pré-requisitos (p. 306)"
+     ],
+     "vetorial": 37,
+     "bm25": 47,
+     "fusao": 17,
+     "final": 17
+    },
+    {
+     "id": "22d0d26528398ad98a4d",
+     "origens": [
+      "Capítulo I 21.1 (p. 61)"
+     ],
+     "vetorial": null,
+     "bm25": 3,
+     "fusao": 18,
+     "final": 18
+    },
+    {
+     "id": "b0bb4ae9314769ae08e2",
+     "origens": [
+      "S-2298 1.3 (p. 266)"
+     ],
+     "vetorial": 5,
+     "bm25": null,
+     "fusao": 19,
+     "final": 19
+    },
+    {
+     "id": "63004937442311f25064",
+     "origens": [
+      "S-2299 1.3 (p. 268)"
+     ],
+     "vetorial": 6,
+     "bm25": null,
+     "fusao": 20,
+     "final": 20
+    }
+   ]
+  },
+  {
+   "versao": "13.2026",
+   "consulta": "O que mudou entre as versões 05.2025 e 13.2026 quando o S-2190 é enviado sem o grupo [infoRegCTPS]?",
+   "lidos": [
+    "d02d4463721ec0fdbce8",
+    "7eca4141612696b69ab6",
+    "03bd71b2524f864a1a14",
+    "f7f06520d4358c2f4f25",
+    "706f9b754d4fe9890bf1"
+   ],
+   "trechos": [
+    {
+     "id": "d02d4463721ec0fdbce8",
+     "origens": [
+      "S-2190 1.3 (p. 213)"
+     ],
+     "vetorial": 1,
+     "bm25": 1,
+     "fusao": 1,
+     "final": 1
+    },
+    {
+     "id": "7eca4141612696b69ab6",
+     "origens": [
+      "Capítulo I 21.1.3 (p. 65)"
+     ],
+     "vetorial": 2,
+     "bm25": 6,
+     "fusao": 2,
+     "final": 2
+    },
+    {
+     "id": "03bd71b2524f864a1a14",
+     "origens": [
+      "S-2190 1.8 (p. 213)"
+     ],
+     "vetorial": 7,
+     "bm25": 2,
+     "fusao": 3,
+     "final": 3
+    },
+    {
+     "id": "f7f06520d4358c2f4f25",
+     "origens": [
+      "S-2300 2.2 (p. 300)"
+     ],
+     "vetorial": 10,
+     "bm25": 5,
+     "fusao": 4,
+     "final": 4
+    },
+    {
+     "id": "706f9b754d4fe9890bf1",
+     "origens": [
+      "S-2190 1.2 (p. 213)"
+     ],
+     "vetorial": 12,
+     "bm25": 15,
+     "fusao": 5,
+     "final": 5
+    },
+    {
+     "id": "58225dab0bc5c2faeb26",
+     "origens": [
+      "S-2190 1.4 (p. 213)"
+     ],
+     "vetorial": 30,
+     "bm25": 4,
+     "fusao": 6,
+     "final": 6
+    },
+    {
+     "id": "91d376a5bfa756e3f928",
+     "origens": [
+      "S-2206 5.2 (p. 243)"
+     ],
+     "vetorial": 14,
+     "bm25": 16,
+     "fusao": 7,
+     "final": 7
+    },
+    {
+     "id": "bca240b11ebf081e9d83",
+     "origens": [
+      "S-2190 Pré-requisitos (p. 212)"
+     ],
+     "vetorial": 31,
+     "bm25": 9,
+     "fusao": 8,
+     "final": 8
+    },
+    {
+     "id": "bc1f0a04e2f956846bb6",
+     "origens": [
+      "S-2240 Pré-requisitos (p. 272)"
+     ],
+     "vetorial": 25,
+     "bm25": 14,
+     "fusao": 9,
+     "final": 9
+    },
+    {
+     "id": "91f0f8d06083ac259e19",
+     "origens": [
+      "S-2298 6.1 (p. 283)"
+     ],
+     "vetorial": 3,
+     "bm25": 47,
+     "fusao": 10,
+     "final": 10
+    },
+    {
+     "id": "dd6cd81553ffb0ccb050",
+     "origens": [
+      "S-2299 Pré-requisitos (p. 284)"
+     ],
+     "vetorial": 8,
+     "bm25": 41,
+     "fusao": 11,
+     "final": 11
+    },
+    {
+     "id": "28915f5865a3c9e9bd8e",
+     "origens": [
+      "S-2190 Conceito (p. 212)"
+     ],
+     "vetorial": 42,
+     "bm25": 34,
+     "fusao": 12,
+     "final": 12
+    },
+    {
+     "id": "b7f55f28d1ee11f38aa4",
+     "origens": [
+      "S-1210 9.2 (p. 196)"
+     ],
+     "vetorial": 34,
+     "bm25": 48,
+     "fusao": 13,
+     "final": 13
+    },
+    {
+     "id": "03ab71d3ee69dc90ed55",
+     "origens": [
+      "Capítulo II 1.3.5 (p. 88)"
+     ],
+     "vetorial": 33,
+     "bm25": 50,
+     "fusao": 14,
+     "final": 14
+    },
+    {
+     "id": "88c3859fdf35e6abbc43",
+     "origens": [
+      "Capítulo I 21.1 (p. 64)"
+     ],
+     "vetorial": null,
+     "bm25": 3,
+     "fusao": 15,
+     "final": 15
+    },
+    {
+     "id": "ae49d689e693ffbac9c7",
+     "origens": [
+      "Capítulo II 1.3.5 (p. 89)"
+     ],
+     "vetorial": 4,
+     "bm25": null,
+     "fusao": 16,
+     "final": 16
+    },
+    {
+     "id": "0b78011a1f0a09d0b73d",
+     "origens": [
+      "S-2298 1.3 (p. 281)"
+     ],
+     "vetorial": 5,
+     "bm25": null,
+     "fusao": 17,
+     "final": 17
+    },
+    {
+     "id": "98d24fb19b2209291a25",
+     "origens": [
+      "S-2299 1.3 (p. 284)"
+     ],
+     "vetorial": 6,
+     "bm25": null,
+     "fusao": 18,
+     "final": 18
+    },
+    {
+     "id": "2a9dc22cf25ea525f575",
+     "origens": [
+      "Capítulo I 21.1 (p. 65)"
+     ],
+     "vetorial": null,
+     "bm25": 7,
+     "fusao": 19,
+     "final": 19
+    },
+    {
+     "id": "4a63db426b7ff58ebccd",
+     "origens": [
+      "Capítulo I 21.1.1 (p. 65)"
+     ],
+     "vetorial": null,
+     "bm25": 8,
+     "fusao": 20,
+     "final": 20
+    }
+   ]
+  }
+ ],
+ "decisao": {
+  "basta": true,
+  "falta": "",
+  "consulta": "",
+  "itens": [],
+  "versoes": []
+ },
+ "chamadas": [
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 2923,
+   "em_cache": 0,
+   "saida": 28,
+   "segundos": 0.7722154716029763,
+   "custo_usd": 0.0003063
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 3232,
+   "em_cache": 0,
+   "saida": 407,
+   "segundos": 2.5688242875039577,
+   "custo_usd": 0.0005267000000000001
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 3352,
+   "em_cache": 0,
+   "saida": 470,
+   "segundos": 4.487287309020758,
+   "custo_usd": 0.0005702000000000001
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 3838,
+   "em_cache": 0,
+   "saida": 543,
+   "segundos": 3.807578899897635,
+   "custo_usd": 0.0006552999999999999
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 3388,
+   "em_cache": 0,
+   "saida": 290,
+   "segundos": 2.4813519809395075,
+   "custo_usd": 0.0004838
+  }
+ ],
+ "problemas": [
+  [
+   "As frases citadas não sustentam a afirmação \"Na versão consolidada até a NO 05.2025, a falta do grupo [infoRegCTPS] não impedia a recepção do S-2190, mas configurava descumprimento das obrigações de registro de empregados e anotação em CTPS. Se o evento fosse retificado em cinco dias úteis para incluir o grupo, a obrigação de registro continuava inadimplida, embora a anotação da CTPS fosse considerada cumprida no prazo legal; ainda era necessário enviar as informações complementares no S-2200 até o dia 15 do mês seguinte à admissão.\". As citações sustentam a regra geral, mas não incluem o prazo do dia 15 nem preservam a condição «se optante pelo registro eletrônico». Diga só o que elas dizem, cite a frase que falta ou retire a afirmação."
+  ],
+  []
+ ],
+ "custo_usd": 0.0025423,
+ "segundos": 15.563212787732482
+}

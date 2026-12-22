@@ -26,6 +26,11 @@ PARA_O_MODELO = 5
 """Trechos de cada busca que o modelo lê."""
 TENTATIVAS = 2
 INCOMPLETA = "O modelo recusou a pergunta ou não terminou a resposta. Tente de novo."
+CANCELADA = "Busca cancelada."
+
+
+class Cancelada(Exception):
+    """Quem perguntou desistiu. Sai de `avisar`, entre uma etapa e outra."""
 
 
 @dataclass(frozen=True)
@@ -181,6 +186,8 @@ class Afirmacao(BaseModel):
     texto: str
     citacoes: list[int]
     """Posições na lista de citações da resposta, a partir de 1."""
+    ressalva: str = ""
+    """O detalhe que o revisor achou que falta. Só na parte essencial, porque a informação extra sai."""
 
 
 class Resposta(BaseModel):
@@ -334,7 +341,9 @@ def _manter(resposta: Resposta, revisoes: dict[int, Revisao]) -> Resposta:
         citadas = [resposta.citacoes[n - 1] for n in afirmacao.citacoes]
         nova.citacoes += [c for c in citadas if c not in nova.citacoes]
         numeros = [nova.citacoes.index(c) + 1 for c in citadas]
-        nova.afirmacoes.append(Afirmacao(texto=afirmacao.texto, citacoes=numeros))
+        revisao = revisoes[numero]
+        ressalva = "" if revisao.veredito == "sustentada" else revisao.motivo
+        nova.afirmacoes.append(Afirmacao(texto=afirmacao.texto, citacoes=numeros, ressalva=ressalva))
     if any(revisoes[n].essencial if n in revisoes else n == 1 for n in saem):
         nova.situacao = "nao_encontrada"
     return nova
@@ -383,13 +392,27 @@ class Assistente:
         )
         self._grafo = grafo.compile()
 
-    def perguntar(self, pergunta: str, config: str = PADRAO, versao: str | None = None) -> Execucao:
-        """Uma falha do modelo não vira exceção: fica em `erro`, com o que já foi gasto e buscado."""
+    def perguntar(
+        self,
+        pergunta: str,
+        config: str = PADRAO,
+        versao: str | None = None,
+        avisar: Callable[[str], None] = lambda etapa: None,
+    ) -> Execucao:
+        """Uma falha do modelo não vira exceção: fica em `erro`, com o que já foi gasto e buscado.
+
+        `avisar` recebe o nome de cada etapa antes de ela começar.
+        """
         execucao = Execucao(pergunta, config, datetime.now(UTC).isoformat(timespec="seconds"))
         inicio = time.perf_counter()
         with rastro.etapa("pergunta", input=pergunta, metadata={"config": config}) as aberta:
             try:
-                self._grafo.invoke({"execucao": execucao, "pedida": versao})
+                entrada: Estado = {"execucao": execucao, "pedida": versao}
+                for tarefa in self._grafo.stream(entrada, stream_mode="tasks"):
+                    if "input" in tarefa:  # o fim de cada etapa também chega aqui, sem "input"
+                        avisar(tarefa["name"])
+            except Cancelada:
+                execucao.erro = CANCELADA
             except llm.FalhaLLM as erro:
                 execucao.erro = str(erro)
             except OpenAIError as erro:
@@ -397,6 +420,10 @@ class Assistente:
                 execucao.erro = (
                     f"A OpenAI recusou a busca ({type(erro).__name__}). Confira a chave e o saldo."
                 )
+            if execucao.resposta and execucao.resposta.situacao == "nao_encontrada":
+                # "Respondi" soa errado em uma recusa.
+                aviso = execucao.resposta.aviso.replace("Respondi pela", "Consultei a", 1)
+                execucao.resposta = execucao.resposta.model_copy(update={"aviso": aviso})
             aberta.update(output=execucao.resposta.model_dump() if execucao.resposta else execucao.erro)
         execucao.segundos = time.perf_counter() - inicio
         return execucao

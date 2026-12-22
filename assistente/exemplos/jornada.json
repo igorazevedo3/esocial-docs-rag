@@ -1,0 +1,544 @@
+{
+ "data": "2026-12-22T19:14:52+00:00",
+ "pergunta": "Admiti um empregado em 10/12/2026 com um único descanso semanal e usei o código 4 em {tpJornada}. Preciso enviar mais alguma coisa?",
+ "config": "agentic-conferido",
+ "resposta": {
+  "situacao": "respondida",
+  "versoes": [
+   "13.2026"
+  ],
+  "aviso": "Respondi pela versão mais recente, 13.2026, publicada em 02/12/2026.",
+  "afirmacoes": [
+   {
+    "texto": "Sim. Para a admissão em 10/12/2026, era permitido usar o código 4; como esse código está entre os que indicam o gozo de apenas um DSR, deve enviar o evento S-2206 para retratar a mudança para dois DSR ocorrida em 16/12/2026, até 15/01/2027.",
+    "citacoes": [
+     1,
+     2
+    ],
+    "ressalva": ""
+   }
+  ],
+  "citacoes": [
+   {
+    "versao": "13.2026",
+    "secao": "S-2200",
+    "bloco": "Informações adicionais",
+    "item": "10.12",
+    "pagina": 225,
+    "link": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf#page=225",
+    "frase": "Para admissões de 01/12/2026 a 15/12/2026, podem ser usados os conjuntos de códigos [2, 3, 4, 5, 6, 7, ou 9] ou os listados no item 10.10 [2, 7, 9, 13, 14, 15, 16, 17, 18 ou 19]"
+   },
+   {
+    "versao": "13.2026",
+    "secao": "S-2200",
+    "bloco": "Informações adicionais",
+    "item": "10.12",
+    "pagina": 225,
+    "link": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf#page=225",
+    "frase": "Caso nesse evento sejam usados os códigos que indicam o gozo de apenas um DSR (3, 4, 5 ou 6), o empregador deve enviar um evento S-2206 para retratar a mudança para dois DSR, ocorrida em 16/12/2026, cujo prazo de envio é até o dia 15/01/2027"
+   }
+  ]
+ },
+ "erro": null,
+ "buscas": [
+  {
+   "versao": "13.2026",
+   "consulta": "Admiti um empregado em 10/12/2026 com um único descanso semanal e usei o código 4 em {tpJornada}. Preciso enviar mais alguma coisa?",
+   "lidos": [
+    "160d9f3deaf687caa453",
+    "470e485575c02aa7a8fb",
+    "567da706f6b38fed1d9a",
+    "08b4c5cf569d537d9b02",
+    "db5ab3e3c80e8b54f14c",
+    "b77623d901e37c095c7d",
+    "dcb4af6bd1687aca32b9",
+    "2b93132b04128d0171cf",
+    "24ea56997d357933ee14",
+    "3d27c5452209e2c8c260"
+   ],
+   "trechos": [
+    {
+     "id": "160d9f3deaf687caa453",
+     "origens": [
+      "S-2200 10.4 (p. 219)"
+     ],
+     "vetorial": 1,
+     "bm25": 1,
+     "fusao": 1,
+     "final": 1
+    },
+    {
+     "id": "470e485575c02aa7a8fb",
+     "origens": [
+      "S-2200 10.10 (p. 222)"
+     ],
+     "vetorial": 2,
+     "bm25": 2,
+     "fusao": 2,
+     "final": 2
+    },
+    {
+     "id": "567da706f6b38fed1d9a",
+     "origens": [
+      "S-2200 10.11 (p. 224)"
+     ],
+     "vetorial": 5,
+     "bm25": 8,
+     "fusao": 3,
+     "final": 3
+    },
+    {
+     "id": "08b4c5cf569d537d9b02",
+     "origens": [
+      "S-2200 10.11 (p. 224)"
+     ],
+     "vetorial": 11,
+     "bm25": 3,
+     "fusao": 4,
+     "final": 4
+    },
+    {
+     "id": "db5ab3e3c80e8b54f14c",
+     "origens": [
+      "S-2200 10.6 (p. 221)"
+     ],
+     "vetorial": 7,
+     "bm25": 7,
+     "fusao": 5,
+     "final": 5
+    },
+    {
+     "id": "b77623d901e37c095c7d",
+     "origens": [
+      "S-2200 10.6 (p. 220)"
+     ],
+     "vetorial": 6,
+     "bm25": 9,
+     "fusao": 6,
+     "final": 6
+    },
+    {
+     "id": "dcb4af6bd1687aca32b9",
+     "origens": [
+      "S-2200 10.6 (p. 221)"
+     ],
+     "vetorial": 17,
+     "bm25": 5,
+     "fusao": 7,
+     "final": 7
+    },
+    {
+     "id": "2b93132b04128d0171cf",
+     "origens": [
+      "S-2200 10.12 (p. 225)"
+     ],
+     "vetorial": 4,
+     "bm25": 21,
+     "fusao": 8,
+     "final": 8
+    },
+    {
+     "id": "24ea56997d357933ee14",
+     "origens": [
+      "S-2200 10.10 (p. 223)"
+     ],
+     "vetorial": 3,
+     "bm25": 34,
+     "fusao": 9,
+     "final": 9
+    },
+    {
+     "id": "3d27c5452209e2c8c260",
+     "origens": [
+      "S-2190 Prazo de envio (p. 212)"
+     ],
+     "vetorial": 41,
+     "bm25": 14,
+     "fusao": 10,
+     "final": 10
+    },
+    {
+     "id": "758e2d591814b8e75322",
+     "origens": [
+      "S-2500 (Justiça do Trabalho, CCP ou Ninter) 2.1 (p. 332)"
+     ],
+     "vetorial": 26,
+     "bm25": 33,
+     "fusao": 11,
+     "final": 11
+    },
+    {
+     "id": "891a786db940aeb98ca4",
+     "origens": [
+      "S-2500 (Justiça do Trabalho, CCP ou Ninter) 13.1 (p. 361)"
+     ],
+     "vetorial": null,
+     "bm25": 4,
+     "fusao": 12,
+     "final": 12
+    },
+    {
+     "id": "a61433543bafadc8aa77",
+     "origens": [
+      "S-1020 4.1 (p. 118)"
+     ],
+     "vetorial": null,
+     "bm25": 6,
+     "fusao": 13,
+     "final": 13
+    },
+    {
+     "id": "05a4a0cb066468cc031f",
+     "origens": [
+      "S-2200 10.4 (p. 220)"
+     ],
+     "vetorial": 8,
+     "bm25": null,
+     "fusao": 14,
+     "final": 14
+    },
+    {
+     "id": "8e732001a82eaab467b7",
+     "origens": [
+      "S-2299 13.2 (p. 292)"
+     ],
+     "vetorial": 9,
+     "bm25": null,
+     "fusao": 15,
+     "final": 15
+    },
+    {
+     "id": "7ed1d9de3313ccbbc68b",
+     "origens": [
+      "S-2299 13.1 (p. 292)"
+     ],
+     "vetorial": 10,
+     "bm25": null,
+     "fusao": 16,
+     "final": 16
+    },
+    {
+     "id": "544e5996c6ccaf3583f5",
+     "origens": [
+      "S-2206 4.1 (p. 242)"
+     ],
+     "vetorial": null,
+     "bm25": 10,
+     "fusao": 17,
+     "final": 17
+    },
+    {
+     "id": "c38c565bd5bc79bf4454",
+     "origens": [
+      "S-1000 7.4 (p. 93)"
+     ],
+     "vetorial": null,
+     "bm25": 11,
+     "fusao": 18,
+     "final": 18
+    },
+    {
+     "id": "467fff334707121a96fa",
+     "origens": [
+      "S-2200 10.10 (p. 224)"
+     ],
+     "vetorial": 12,
+     "bm25": null,
+     "fusao": 19,
+     "final": 19
+    },
+    {
+     "id": "b169acb8cbe608b73a5b",
+     "origens": [
+      "S-2399 4.1 (p. 312)"
+     ],
+     "vetorial": null,
+     "bm25": 12,
+     "fusao": 20,
+     "final": 20
+    }
+   ]
+  },
+  {
+   "versao": "13.2026",
+   "consulta": "S-2200, horário contratual: preenchimento de {tpJornada}, {qtdHrsSem}, {tmpParc}, {horNoturno}, {dscJorn} e {tpRegJor} para admissão de 10/12/2026; código 4 e folga semanal fixa no domingo.",
+   "lidos": [
+    "467fff334707121a96fa",
+    "2fab41bfbe3a5f2b4222",
+    "4eb3c84e4af1ca1a8ad0",
+    "05a4a0cb066468cc031f",
+    "68560a998f8f766baf4b"
+   ],
+   "trechos": [
+    {
+     "id": "567da706f6b38fed1d9a",
+     "origens": [
+      "S-2200 10.11 (p. 224)"
+     ],
+     "vetorial": 2,
+     "bm25": 2,
+     "fusao": 1,
+     "final": 1
+    },
+    {
+     "id": "dcb4af6bd1687aca32b9",
+     "origens": [
+      "S-2200 10.6 (p. 221)"
+     ],
+     "vetorial": 4,
+     "bm25": 1,
+     "fusao": 2,
+     "final": 2
+    },
+    {
+     "id": "470e485575c02aa7a8fb",
+     "origens": [
+      "S-2200 10.10 (p. 222)"
+     ],
+     "vetorial": 1,
+     "bm25": 7,
+     "fusao": 3,
+     "final": 3
+    },
+    {
+     "id": "b77623d901e37c095c7d",
+     "origens": [
+      "S-2200 10.6 (p. 220)"
+     ],
+     "vetorial": 3,
+     "bm25": 5,
+     "fusao": 4,
+     "final": 4
+    },
+    {
+     "id": "db5ab3e3c80e8b54f14c",
+     "origens": [
+      "S-2200 10.6 (p. 221)"
+     ],
+     "vetorial": 7,
+     "bm25": 3,
+     "fusao": 5,
+     "final": 5
+    },
+    {
+     "id": "08b4c5cf569d537d9b02",
+     "origens": [
+      "S-2200 10.11 (p. 224)"
+     ],
+     "vetorial": 6,
+     "bm25": 4,
+     "fusao": 6,
+     "final": 6
+    },
+    {
+     "id": "160d9f3deaf687caa453",
+     "origens": [
+      "S-2200 10.4 (p. 219)"
+     ],
+     "vetorial": 5,
+     "bm25": 6,
+     "fusao": 7,
+     "final": 7
+    },
+    {
+     "id": "24ea56997d357933ee14",
+     "origens": [
+      "S-2200 10.10 (p. 223)"
+     ],
+     "vetorial": 12,
+     "bm25": 8,
+     "fusao": 8,
+     "final": 8
+    },
+    {
+     "id": "467fff334707121a96fa",
+     "origens": [
+      "S-2200 10.10 (p. 224)"
+     ],
+     "vetorial": 9,
+     "bm25": 12,
+     "fusao": 9,
+     "final": 9
+    },
+    {
+     "id": "2fab41bfbe3a5f2b4222",
+     "origens": [
+      "S-2200 10.1 (p. 219)"
+     ],
+     "vetorial": 11,
+     "bm25": 11,
+     "fusao": 10,
+     "final": 10
+    },
+    {
+     "id": "4eb3c84e4af1ca1a8ad0",
+     "origens": [
+      "S-2200 10.5 (p. 220)"
+     ],
+     "vetorial": 13,
+     "bm25": 10,
+     "fusao": 11,
+     "final": 11
+    },
+    {
+     "id": "2b93132b04128d0171cf",
+     "origens": [
+      "S-2200 10.12 (p. 225)"
+     ],
+     "vetorial": 8,
+     "bm25": 16,
+     "fusao": 12,
+     "final": 12
+    },
+    {
+     "id": "05a4a0cb066468cc031f",
+     "origens": [
+      "S-2200 10.4 (p. 220)"
+     ],
+     "vetorial": 10,
+     "bm25": 14,
+     "fusao": 13,
+     "final": 13
+    },
+    {
+     "id": "68560a998f8f766baf4b",
+     "origens": [
+      "S-2200 17.1 (p. 228)"
+     ],
+     "vetorial": 19,
+     "bm25": 9,
+     "fusao": 14,
+     "final": 14
+    },
+    {
+     "id": "75944070e73bb46884e6",
+     "origens": [
+      "S-2200 10.3 (p. 219)"
+     ],
+     "vetorial": 15,
+     "bm25": 13,
+     "fusao": 15,
+     "final": 15
+    },
+    {
+     "id": "8e31719fd06d64dfdb37",
+     "origens": [
+      "S-2200 10.9 (p. 222)"
+     ],
+     "vetorial": 16,
+     "bm25": 15,
+     "fusao": 16,
+     "final": 16
+    },
+    {
+     "id": "539af67e0bcb01f001d4",
+     "origens": [
+      "S-2200 10.8 (p. 222)"
+     ],
+     "vetorial": 14,
+     "bm25": 20,
+     "fusao": 17,
+     "final": 17
+    },
+    {
+     "id": "83ba3467c5fd7160f0c7",
+     "origens": [
+      "S-2200 10.2 (p. 219)"
+     ],
+     "vetorial": 17,
+     "bm25": 17,
+     "fusao": 18,
+     "final": 18
+    },
+    {
+     "id": "8269a45cf3e5fe0db043",
+     "origens": [
+      "S-2200 10.7 (p. 222)"
+     ],
+     "vetorial": 20,
+     "bm25": 18,
+     "fusao": 19,
+     "final": 19
+    },
+    {
+     "id": "ee103867955f0f5a6a4e",
+     "origens": [
+      "S-2200 22.5 (p. 232)"
+     ],
+     "vetorial": 24,
+     "bm25": 22,
+     "fusao": 20,
+     "final": 20
+    }
+   ]
+  }
+ ],
+ "decisao": {
+  "basta": false,
+  "falta": "É preciso confirmar se a folga semanal é fixa no domingo e qual orientação será adotada para 10/12/2026; o trecho não permite definir se o código 4 se aplica nem todos os campos a informar.",
+  "consulta": "S-2200, horário contratual: preenchimento de {tpJornada}, {qtdHrsSem}, {tmpParc}, {horNoturno}, {dscJorn} e {tpRegJor} para admissão de 10/12/2026; código 4 e folga semanal fixa no domingo.",
+  "itens": [
+   {
+    "secao": "S-2200",
+    "item": "10.10"
+   },
+   {
+    "secao": "S-2200",
+    "item": "10.6"
+   }
+  ],
+  "versoes": [
+   "13.2026"
+  ]
+ },
+ "chamadas": [
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 3409,
+   "em_cache": 0,
+   "saida": 650,
+   "segundos": 5.109032034873962,
+   "custo_usd": 0.0006659000000000001
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 6860,
+   "em_cache": 0,
+   "saida": 293,
+   "segundos": 2.0455567967146635,
+   "custo_usd": 0.0008325
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 6858,
+   "em_cache": 0,
+   "saida": 93,
+   "segundos": 1.1347906403243542,
+   "custo_usd": 0.0007323000000000001
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 7334,
+   "em_cache": 0,
+   "saida": 292,
+   "segundos": 1.947959003970027,
+   "custo_usd": 0.0008794000000000001
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 6857,
+   "em_cache": 0,
+   "saida": 145,
+   "segundos": 1.4903707886114717,
+   "custo_usd": 0.0007582
+  }
+ ],
+ "problemas": [
+  [
+   "As frases citadas não sustentam a afirmação \"Sim. Como a admissão foi em 10/12/2026, está no período em que se podia usar o código 4, que indica gozo de apenas um DSR. Nesse caso, deve enviar o evento S-2206 para retratar a mudança para dois DSR ocorrida em 16/12/2026, até 15/01/2027.\". A regra e o prazo são sustentados para admissão em 10/12/2026 com código 4; porém, o trecho não diz que o código 4 significa gozo de apenas um DSR — apenas inclui esse código entre os que têm essa característica. Diga só o que elas dizem, cite a frase que falta ou retire a afirmação."
+  ],
+  []
+ ],
+ "custo_usd": 0.0038683000000000003,
+ "segundos": 12.901658714748919
+}

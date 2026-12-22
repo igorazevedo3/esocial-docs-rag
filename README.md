@@ -8,16 +8,24 @@ Em construção. Um assistente que responde perguntas sobre o Manual de Orienta�
 
 ## O que já funciona
 
-O assistente responde no terminal, com citação conferida, ou diz que não encontrou. Precisa de Docker e de uma chave da OpenAI.
+O assistente responde em uma página, no terminal ou por API, com citação conferida, ou diz que não encontrou. Precisa de Docker e de uma chave da OpenAI.
 
 ```bash
 cp .env.example .env    # preencha a OPENAI_API_KEY
 docker compose up       # baixa o manual, liga o banco e indexa em cerca de 1 minuto
+```
 
-# em outro terminal, quando a indexação terminar
+- **Página:** http://localhost:8501. Abre com exemplos gravados, que funcionam sem chave e com o banco desligado. Para perguntar, espere a indexação terminar. O **Modo técnico** mostra a posição de cada trecho em cada etapa da busca, o custo e o tempo.
+- **API:** http://localhost:8010/docs, para testar no navegador. `POST /perguntar` responde, e `GET /exemplos/acidente` devolve um exemplo gravado.
+- **Terminal:**
+
+```bash
+docker compose run --rm app exemplo acidente
 docker compose run --rm app perguntar "Até quando comunico um acidente de trabalho?"
 docker compose run --rm app buscar "Alterei a jornada de um empregado. O que envio?"
 ```
+
+Os três usam o mesmo código e mostram o mesmo registro. As portas só atendem a sua máquina, e cada pergunta nova usa a sua chave, cerca de US$ 0,001.
 
 O `perguntar` busca 5 trechos, decide se bastam, escreve com o `gpt-6-luna` e confere cada citação no texto do manual. Depois, uma segunda leitura confere se as frases citadas sustentam cada afirmação. O que falha volta para correção uma vez. Se falhar de novo, a informação extra é cortada, e a resposta que perde a parte principal vira recusa. Com `--diagnostico`, aparecem a busca e a conferência. Por padrão, ele compara versões quando a pergunta pede e pode buscar mais uma vez. Com `--config`, dá para usar as configurações mais simples. Cada pergunta fica registrada em `dados/execucoes.jsonl`, com tokens, custo e tempo. Se o `.env` tiver as chaves do [Langfuse](https://langfuse.com), vai também para lá.
 
@@ -29,6 +37,7 @@ Para desenvolver, use o [uv](https://docs.astral.sh/uv/):
 uv sync
 docker compose up -d banco
 uv run --env-file .env python -m assistente indexar
+uv run --env-file .env streamlit run pagina.py
 ./scripts/verify.sh
 ```
 

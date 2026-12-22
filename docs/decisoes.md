@@ -312,3 +312,28 @@ Rodei seis rodadas de avaliação sem dizer o custo antes, e Igor reclamou. As r
 ### V01 confirmada: a trava segue aberta
 
 Igor confirmou a suspeita, com gravidade baixa: a resposta omitiu "se optante pelo registro eletrônico", mas os fatos do gabarito estão certos. A regra foi escrita antes de medir e não distingue gravidade, então não a afrouxo depois do resultado. A trava precisa ser resolvida antes da onda 7.
+
+## Onda 6: API e página
+
+### Regras escritas antes do código
+
+- **Um caminho só.** Terminal, API e página chamam a mesma função e mostram o mesmo registro, o que já ia para `execucoes.jsonl`. Um teste compara as três saídas para cada exemplo gravado.
+- **Exemplos gravados:** quatro perguntas, gravadas com o código desta onda e identificadas como gravadas. Abrem sem chave e com o banco desligado.
+- **O que o exemplo guarda:** a resposta, as frases citadas com a fonte e a posição de cada trecho. O texto dos outros trechos não vai para o repositório.
+- **Diagnóstico:** posição na busca vetorial, na BM25 e na fusão, e se o modelo leu. O reranker não aparece, porque não faz parte da configuração padrão.
+
+### Decisões de Igor sobre a página
+
+| Decidido | Em vez de | Por quê |
+| --- | --- | --- |
+| Abrir no modo simples, com um botão para o modo técnico | Diagnóstico sempre aberto | O público é RH e folha. O tech lead liga o que quer ver |
+| Formato de conversa | Página de pergunta e resposta | É o formato que as pessoas já conhecem |
+| Cada pergunta é independente, e a página avisa | Memória da conversa | A memória mudaria o assistente e exigiria medir de novo |
+| Aviso fixo mais o texto do revisor quando falta um detalhe | Só o texto técnico, ou reescrever com outra chamada | Fica claro sem custo a mais |
+| Abrir com um exemplo já respondido | Tela vazia | Mostra o valor sem gastar nada |
+
+### Decisões técnicas
+
+- **A página chama o código direto, e não a API.** A versão pública roda no Streamlit Community Cloud, que não sobe dois serviços.
+- **A pergunta roda em segundo plano.** Assim a página mostra a etapa, e o Cancelar responde na hora. A chamada que já saiu termina e é cobrada; as seguintes não acontecem.
+- **API na porta 8010,** porque a 8000 é disputada por muitos programas. As duas portas só atendem a própria máquina.

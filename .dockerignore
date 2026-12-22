@@ -2,4 +2,6 @@
 !pyproject.toml
 !uv.lock
 !assistente
+!pagina.py
+!.streamlit/config.toml
 **/__pycache__
