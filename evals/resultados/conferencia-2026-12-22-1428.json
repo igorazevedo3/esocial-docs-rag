@@ -1,0 +1,69 @@
+{
+ "notas": {
+  "agentic V04": {
+   "certa": true,
+   "motivo": ""
+  },
+  "agentic T03": {
+   "certa": true,
+   "motivo": ""
+  },
+  "agentic M04": {
+   "certa": true,
+   "motivo": ""
+  },
+  "agentic T06": {
+   "certa": false,
+   "motivo": "a fonte que precisava trazer era 21.3 e a fonte que trouxe foi 20.1 e 20.2"
+  },
+  "ingenuo V05": {
+   "certa": true,
+   "motivo": ""
+  },
+  "ingenuo V03": {
+   "certa": false,
+   "motivo": "nao trouxe as duas versoes, apenas 13.2026"
+  },
+  "melhor-busca V01": {
+   "certa": false,
+   "motivo": "nao trouxe o antes, apenas da versao 13.2026"
+  },
+  "ingenuo F03": {
+   "certa": true,
+   "motivo": ""
+  },
+  "agentic V06": {
+   "certa": true,
+   "motivo": ""
+  },
+  "melhor-busca D02": {
+   "certa": true,
+   "motivo": ""
+  },
+  "melhor-busca T02": {
+   "certa": true,
+   "motivo": ""
+  },
+  "melhor-busca M01": {
+   "certa": true,
+   "motivo": ""
+  },
+  "agentic F02": {
+   "certa": true,
+   "motivo": ""
+  },
+  "agentic D03": {
+   "certa": true,
+   "motivo": ""
+  },
+  "melhor-busca D05": {
+   "certa": true,
+   "motivo": ""
+  }
+ },
+ "suspeitas": {
+  "agentic M05 citacao_nao_sustenta": true,
+  "agentic N02 citacao_nao_sustenta": false,
+  "agentic V01 citacao_nao_sustenta": true
+ }
+}
