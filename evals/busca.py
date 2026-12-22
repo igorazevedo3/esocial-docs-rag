@@ -15,6 +15,7 @@ import sys
 import time
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +32,16 @@ PASTA = Path("evals/resultados")
 PRECO = {"text-embedding-3-small": 0.02, "text-embedding-3-large": 0.13}
 """US$ por milhão de tokens, conferido em 21/12/2026."""
 LIMITE_TOKENS = 2000
-_TOKENS = tiktoken.get_encoding("cl100k_base")
+
+
+@cache
+def _codificador() -> tiktoken.Encoding:
+    """Baixa a tabela de tokens na primeira vez. Fica fora da importação para os testes não usarem a rede."""
+    return tiktoken.get_encoding("cl100k_base")
+
+
+def tokens(texto: str) -> int:
+    return len(_codificador().encode(texto))
 
 
 @dataclass(frozen=True)
@@ -90,7 +100,7 @@ def avaliar_pergunta(
         frase, lista = _compacto(fonte["trecho"]), resultados[fonte["versao"]]
         posicao = next((r.posicao for r in lista if frase in _compacto(r.trecho.texto)), None)
         no_indice = any(frase in _compacto(t.texto) for t in buscadores[fonte["versao"]].trechos().values())
-        cabe = cabem([len(_TOKENS.encode(r.trecho.texto_da_busca)) for r in lista], LIMITE_TOKENS)
+        cabe = cabem([tokens(r.trecho.texto_da_busca) for r in lista], LIMITE_TOKENS)
         fontes.append(
             {
                 "versao": fonte["versao"],
@@ -102,7 +112,7 @@ def avaliar_pergunta(
             }
         )
     posicoes = [f["posicao"] for f in fontes]
-    tokens = len(_TOKENS.encode(caso["pergunta"])) * len(resultados) if config.modo != "bm25" else 0
+    gastos = tokens(caso["pergunta"]) * len(resultados) if config.modo != "bm25" else 0
     return {
         "id": caso["id"],
         "tipo": caso["tipo"],
@@ -113,7 +123,7 @@ def avaliar_pergunta(
         "recall@2000_tokens": sum(f["no_limite_de_tokens"] for f in fontes) / len(fontes),
         "latencia_s": latencia,
         "preparo_s": preparo,
-        "custo_usd": tokens * PRECO[config.modelo] / 1e6,
+        "custo_usd": gastos * PRECO[config.modelo] / 1e6,
     }
 
 
@@ -137,7 +147,7 @@ def resumir(perguntas: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def rodar(configs: list[Config], etapa: str) -> Path:
+def rodar(configs: list[Config], etapa: str, pasta: Path = PASTA) -> Path:
     casos = [c for c in carregar() if c.get("fontes")]
     embeddings = Embeddings()
     linhas = []
@@ -178,10 +188,15 @@ def rodar(configs: list[Config], etapa: str) -> Path:
         "perguntas": len(casos),
         "linhas": linhas,
     }
-    PASTA.mkdir(parents=True, exist_ok=True)
-    arquivo = PASTA / f"busca-{etapa}-{agora:%Y-%m-%d}.json"
+    pasta.mkdir(parents=True, exist_ok=True)
+    arquivo = pasta / f"busca-{etapa}-{agora:%Y-%m-%d-%H%M}.json"
     arquivo.write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
     return arquivo
+
+
+def ultimo(etapa: str) -> Path:
+    """O resultado mais recente da etapa, pela data gravada dentro do arquivo."""
+    return max(PASTA.glob(f"busca-{etapa}-*.json"), key=lambda a: json.loads(a.read_text("utf-8"))["data"])
 
 
 def escolher_embedding(arquivo: Path) -> str:
@@ -205,22 +220,25 @@ def main() -> int:
     opcoes.add_argument(
         "--modelo", choices=PRECO, help="só na matriz. Padrão: o escolhido na etapa embeddings"
     )
+    opcoes.add_argument(
+        "--pasta", type=Path, default=PASTA, help="onde gravar. Use outra pasta para só conferir os números"
+    )
     args = opcoes.parse_args()
     if args.etapa == "embeddings":
         configs = [
             Config(ch, m, mod) for mod in PRECO for ch in ("tamanho", "item") for m in ("vetorial", "hibrida")
         ]
-        arquivo = rodar(configs, "embeddings")
+        arquivo = rodar(configs, "embeddings", args.pasta)
         print(f"Embedding escolhido: {escolher_embedding(arquivo)}")
     else:
-        modelo = args.modelo or escolher_embedding(max(PASTA.glob("busca-embeddings-*.json")))
+        modelo = args.modelo or escolher_embedding(ultimo("embeddings"))
         configs = [
             Config(ch, modo, modelo, rer)
             for rer in (None, "mlateon", "bge")
             for ch in ("tamanho", "item")
             for modo in (("vetorial", "bm25", "hibrida") if rer is None else ("hibrida",))
         ]
-        arquivo = rodar(configs, "matriz")
+        arquivo = rodar(configs, "matriz", args.pasta)
     print(f"Resultado em {arquivo}")
     return 0
 

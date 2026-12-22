@@ -34,7 +34,9 @@ def _fastembed() -> Any:
     try:
         import fastembed
     except ImportError as erro:
-        raise FaltaModoCompleto("Os rerankers precisam do modo completo: uv sync --extra completo") from erro
+        raise FaltaModoCompleto(
+            "Os rerankers precisam do modo completo, que roda fora do Docker: uv sync --extra completo"
+        ) from erro
     return fastembed
 
 
