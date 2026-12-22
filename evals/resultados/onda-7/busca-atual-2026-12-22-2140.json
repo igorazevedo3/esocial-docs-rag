@@ -1,0 +1,360 @@
+{
+ "etapa": "atual",
+ "data": "2026-12-22T21:40:53+00:00",
+ "commit": "02d77a722ca15156e699b9820fe7d6f38078fd0c",
+ "codigo_sem_commit": false,
+ "maquina": {
+  "cpus": 4,
+  "sistema": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+  "threads_reranker": 3
+ },
+ "perguntas": 13,
+ "linhas": [
+  {
+   "config": {
+    "chunking": "item",
+    "modo": "vetorial",
+    "modelo": "text-embedding-3-large",
+    "reranker": null
+   },
+   "nome": "item · vetorial · 3-large",
+   "recall@5": 0.8461538461538461,
+   "recall@20": 0.8846153846153846,
+   "mrr": 0.6756410256410257,
+   "recall@2000_tokens": 0.8461538461538461,
+   "fontes_entre_5": 16,
+   "fontes": 19,
+   "perdidas": {
+    "leitura": 0,
+    "busca": 1,
+    "ordenação": 2
+   },
+   "latencia_p50_s": 0.2706631636247039,
+   "latencia_p95_s": 1.185191691853106,
+   "custo_medio_usd": 4.88e-06,
+   "perguntas": [
+    {
+     "id": "RD1",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2220",
+       "item": "Prazo de envio",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 1.185191691853106,
+     "preparo_s": 0.0,
+     "custo_usd": 2.47e-06
+    },
+    {
+     "id": "RD2",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1010",
+       "item": "24.1",
+       "posicao": 3,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.3333333333333333,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2706631636247039,
+     "preparo_s": 0.0,
+     "custo_usd": 2.6e-06
+    },
+    {
+     "id": "RD3",
+     "tipo": "direta",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-8200",
+       "item": "Conceito",
+       "posicao": null,
+       "no_limite_de_tokens": false,
+       "culpada": "busca"
+      }
+     ],
+     "recall@5": 0.0,
+     "recall@20": 0.0,
+     "rr": 0.0,
+     "recall@2000_tokens": 0.0,
+     "latencia_s": 0.5600620899349451,
+     "preparo_s": 0.0,
+     "custo_usd": 1.56e-06
+    },
+    {
+     "id": "RT1",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2206",
+       "item": "4.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.257098619826138,
+     "preparo_s": 0.0,
+     "custo_usd": 1.9500000000000004e-06
+    },
+    {
+     "id": "RT2",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1210",
+       "item": "1.10",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.2687522377818823,
+     "preparo_s": 0.0,
+     "custo_usd": 3.6400000000000003e-06
+    },
+    {
+     "id": "RT3",
+     "tipo": "termo_exato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "28.1",
+       "posicao": 5,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 0.2,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.26907435711473227,
+     "preparo_s": 0.0,
+     "custo_usd": 2.08e-06
+    },
+    {
+     "id": "RM1",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1000",
+       "item": "6.1",
+       "posicao": 4,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "Capítulo I",
+       "item": "7.1",
+       "posicao": 29,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 0.5,
+     "rr": 0.25,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.31027677468955517,
+     "preparo_s": 0.0,
+     "custo_usd": 5.2e-06
+    },
+    {
+     "id": "RM2",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "7.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "26.1",
+       "posicao": 11,
+       "no_limite_de_tokens": false,
+       "culpada": "ordenação"
+      }
+     ],
+     "recall@5": 0.5,
+     "recall@20": 1.0,
+     "rr": 0.5,
+     "recall@2000_tokens": 0.5,
+     "latencia_s": 0.2297988785430789,
+     "preparo_s": 0.0,
+     "custo_usd": 4.8100000000000005e-06
+    },
+    {
+     "id": "RM3",
+     "tipo": "duas_secoes",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-1200",
+       "item": "33.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2300",
+       "item": "8.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.230522770434618,
+     "preparo_s": 0.0,
+     "custo_usd": 4.68e-06
+    },
+    {
+     "id": "RV1",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2420",
+       "item": "1.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2420",
+       "item": "1.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.4931221576407552,
+     "preparo_s": 0.0,
+     "custo_usd": 9.88e-06
+    },
+    {
+     "id": "RV2",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-1299",
+       "item": "1.10",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-1299",
+       "item": "1.10",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5648504160344601,
+     "preparo_s": 0.0,
+     "custo_usd": 1.352e-05
+    },
+    {
+     "id": "RV3",
+     "tipo": "versoes",
+     "fontes": [
+      {
+       "versao": "05.2025",
+       "secao": "S-2230",
+       "item": "14.1",
+       "posicao": 2,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      },
+      {
+       "versao": "13.2026",
+       "secao": "S-2230",
+       "item": "14.1",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.5366828162223101,
+     "preparo_s": 0.0,
+     "custo_usd": 7.800000000000002e-06
+    },
+    {
+     "id": "RF1",
+     "tipo": "data_do_fato",
+     "fontes": [
+      {
+       "versao": "13.2026",
+       "secao": "S-2299",
+       "item": "21.2",
+       "posicao": 1,
+       "no_limite_de_tokens": true,
+       "culpada": null
+      }
+     ],
+     "recall@5": 1.0,
+     "recall@20": 1.0,
+     "rr": 1.0,
+     "recall@2000_tokens": 1.0,
+     "latencia_s": 0.21989663783460855,
+     "preparo_s": 0.0,
+     "custo_usd": 3.25e-06
+    }
+   ]
+  }
+ ]
+}

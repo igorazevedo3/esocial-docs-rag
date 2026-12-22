@@ -2,13 +2,13 @@
 
 [Read in English](README.md) · **[Abra a página](https://esocial-docs-rag.streamlit.app)**
 
-**Um assistente que responde perguntas sobre um manual do governo de 435 páginas, mostra a frase exata e a página, e avisa quando o manual não responde. Nas perguntas de desenvolvimento, acertou 55 de 64 execuções.**
+**Um assistente que responde perguntas sobre um manual do governo de 435 páginas, mostra a frase exata e a página, e avisa quando o manual não responde. Em 16 perguntas guardadas até o fim, acertou 38 de 48 execuções e não atingiu a meta de lançamento que eu tinha definido. É um estudo de caso, não um produto lançado.**
 
 - **Problema.** O eSocial é por onde as empresas enviam dados da folha ao governo. O manual passa de 400 páginas e muda várias vezes por ano. Achar a regra certa, na versão certa, leva tempo, e um LLM sozinho pode inventar uma.
 - **Solução.** O assistente busca no manual, responde com a frase citada e o link da página, e recusa quando não acha evidência.
 - **O que tem de diferente.** Busca e resposta são medidas separadamente, então cada erro tem endereço. O código confere se cada citação existe no manual.
-- **Resultados.** Com perguntas nas palavras do RH, 19 de 20 execuções certas. Cada pergunta custa cerca de US$ 0,0014 e leva 7 segundos (mediana).
-- **Situação.** Ainda não foi lançado. As 16 perguntas reservadas só rodam no lançamento, e o resultado pode ser menor.
+- **Resultados.** Na prova final, nunca recusou uma pergunta que o manual responde, nem inventou resposta quando não havia. Cada pergunta custa cerca de US$ 0,001 e leva 7 segundos (mediana).
+- **Por que não foi lançado.** Duas vezes, apresentou como regra geral algo que só vale em uma situação. Um erro desses já bloqueia o lançamento.
 
 ![Uma resposta com a frase citada, e o modo técnico mostrando a posição de cada trecho na busca](docs/imagens/resposta.png)
 
@@ -65,9 +65,25 @@ As quatro primeiras linhas estão no [relatório da busca](docs/relatorios/onda-
 | Antes da última troca de busca, duas rodadas | 50 de 64 | 7 de 10 | 1 grave e 2 leves |
 | **Atual, duas rodadas** | **55 de 64** | **19 de 20** | 1 leve, mais 2 nas do dia a dia |
 
+### A prova final
+
+As 16 perguntas reservadas rodaram três vezes, com a versão congelada e a regra [publicada antes](docs/decisoes.md):
+
+| Medida | Meta | Resultado | |
+|---|---|---|---|
+| Respostas certas | 39 de 48 | 38 | Não atingiu |
+| recall@5 | 0,85 | 0,846 | Não atingiu |
+| MRR | 0,70 | 0,68 | Não atingiu |
+| Fidelidade (Ragas, uma rodada) | 0,90 | 0,97 | Atingiu |
+| Recusa indevida | até 10% | 0 de 39 | Atingiu |
+| Custo por pergunta | US$ 0,01 | US$ 0,0012 | Atingiu |
+| Citações graves | 0 | 2 | **Bloqueia o lançamento** |
+
+Três das dez erradas foram falha no código que dá a nota: o assistente disse, corretamente, que não tem aquela versão do manual. Sem a falha, seriam 41 de 48. Mantive o número oficial, porque a regra veio antes, e as outras metas não atingidas bloqueariam o lançamento de qualquer forma.
+
 Um LLM mais forte dá as notas, e eu confiro cada citação suspeita. Grave é a que poderia levar alguém a fazer algo errado.
 
-**Leia com cuidado:** estas perguntas também serviram para escolher a versão, são poucas, e as notas variam alguns pontos entre rodadas. O método, todos os números e os arquivos estão em [evals/README.md](evals/README.md).
+**Leia com cuidado:** as 32 e as do dia a dia também serviram para escolher a versão, todos os conjuntos são pequenos, e as notas variam alguns pontos entre rodadas. O método, todos os números e os arquivos estão em [evals/README.md](evals/README.md).
 
 ## Do zero à produção
 
@@ -82,6 +98,7 @@ Eu defini o produto, tomei as decisões e dirigi um agente de código. Ele escre
 | **5. Correção das citações** | Confirmei citações que não sustentavam a afirmação, e entrou a segunda leitura | [PR 6](https://github.com/igorazevedo3/esocial-docs-rag/pull/6) |
 | **6. Página e API** | Feitas a partir de um protótipo que aprovei antes | [PR 7](https://github.com/igorazevedo3/esocial-docs-rag/pull/7) |
 | **7. Palavras do dia a dia** | A primeira correção não atingiu a regra e ficou de fora. Uma busca nova passou | [PR 8](https://github.com/igorazevedo3/esocial-docs-rag/pull/8), [PR 9](https://github.com/igorazevedo3/esocial-docs-rag/pull/9) |
+| **8. Prova final** | As reservadas rodaram uma vez. A meta não foi atingida, e o projeto virou estudo de caso | [Decisões](docs/decisoes.md) |
 
 ### As decisões que moldaram o produto
 
@@ -90,7 +107,8 @@ Eu defini o produto, tomei as decisões e dirigi um agente de código. Ele escre
 | Uma página simples para o RH, com modo técnico | O diagnóstico da busca sempre aberto | Quem tem a dúvida vem primeiro. Quem avalia está a um clique |
 | Manter a regra de aprovação quando uma correção ficou a uma pergunta dela | Uma exceção, que o agente de código recomendou | Uma regra que cede depois do resultado não prova nada |
 | Travas além das médias: resposta inventada e citação grave bloqueiam o lançamento | Só uma nota média | Uma resposta errada e confiante pode custar mais que uma recusa |
-| Melhorar a busca antes de lançar | Publicar com metas não atingidas | Duas metas estavam abaixo |
+| Melhorar a busca antes da prova final | Publicar com metas não atingidas | Duas metas estavam abaixo |
+| Publicar como estudo de caso | Baixar a meta depois do resultado | A meta existe para este momento |
 
 ### O que deu errado e mudou o caminho
 
@@ -158,6 +176,7 @@ scripts/     verify.sh: estilo, tipos e testes, sem chamar o LLM
 
 ## Limitações
 
+- **Pode transformar um caso particular em regra geral.** Foi o erro que bloqueou o lançamento.
 - **Ele pode errar.** Confira no manual antes de agir. É um projeto independente, não um canal oficial.
 - **Cobre duas versões do manual,** 05.2025 e 13.2026, e não trata de leis nem de multas.
 - **Cada pergunta é independente.** Ele não lembra da anterior.

@@ -19,6 +19,7 @@ CASOS = carregar()
 def test_gabarito_congelado() -> None:
     assert hash_atual() == hash_esperado()
     assert hash_atual(DIA_A_DIA) == hash_esperado("dia_a_dia_sha256")
+    assert len(carregar_reservadas(DIA_A_DIA.with_name("reservado.yaml"))) == 16
     assert len({c["id"] for c in carregar_tudo()}) == 42
 
 

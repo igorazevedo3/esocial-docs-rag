@@ -2,13 +2,13 @@
 
 [Leia em português](README.pt.md) · **[Open the page](https://esocial-docs-rag.streamlit.app)**
 
-**An assistant that answers questions about a 435-page Brazilian government manual, quotes the exact sentence and page, and says when the manual has no answer. On the development questions, it got 55 of 64 runs right.**
+**An assistant that answers questions about a 435-page Brazilian government manual, quotes the exact sentence and page, and says when the manual has no answer. On 16 questions kept aside until the end, it got 38 of 48 runs right and missed the release bar I had set. This is a case study, not a released product.**
 
 - **Problem.** eSocial is how Brazilian companies report payroll data to the government. Its manual has over 400 pages and changes several times a year. Finding the right rule, in the right version, takes time, and an LLM on its own can make one up.
 - **Solution.** The assistant searches the manual, answers with the quoted sentence and a link to the page, and refuses when it finds no evidence.
 - **What makes it different.** Search and answer are measured separately, so each error has an address. Code checks that every quote exists in the manual.
-- **Results.** With questions worded the way HR people talk, 19 of 20 runs were right. Each question costs about US$0.0014 and takes 7 seconds (median).
-- **Status.** Not released yet. The 16 held-back questions run only at release, and the result may be lower.
+- **Results.** In the final test, it never refused a question the manual answers, and never made up an answer when there was none. Each question costs about US$0.001 and takes 7 seconds (median).
+- **Why it was not released.** Twice, it presented a rule that only applies in one situation as if it were always valid. One such error is enough to block the release.
 
 ![An answer with the quoted sentence, and technical mode showing where the search ranked each passage](docs/imagens/resposta.png)
 
@@ -67,9 +67,25 @@ The first four rows are in the [search report](docs/relatorios/onda-3-busca.md),
 | Before the last search change, two rounds | 50 of 64 | 7 of 10 | 1 serious and 2 minor |
 | **Current, two rounds** | **55 of 64** | **19 of 20** | 1 minor, plus 2 in everyday questions |
 
+### The final test
+
+The 16 held-back questions ran three times, with the version frozen and the rule [published before the run](docs/decisoes.md):
+
+| Measure | Bar | Result | |
+|---|---|---|---|
+| Right answers | 39 of 48 | 38 | Missed |
+| recall@5 | 0.85 | 0.846 | Missed |
+| MRR | 0.70 | 0.68 | Missed |
+| Faithfulness (Ragas, one round) | 0.90 | 0.97 | Met |
+| Wrongful refusals | up to 10% | 0 of 39 | Met |
+| Cost per question | US$0.01 | US$0.0012 | Met |
+| Serious citation errors | 0 | 2 | **Blocks the release** |
+
+Three of the ten wrong answers were a mistake in my grading code: the assistant correctly said it does not have that version of the manual. Without it, the score would be 41 of 48. I kept the official number, because the rule was set before the run, and the other misses would block the release anyway.
+
 A stronger LLM grades the answers, and I check every suspicious citation myself. A serious one could lead someone to do something wrong.
 
-**Read with care:** these questions were also used to choose the version, they are few, and scores move a few points between rounds. The method, all numbers and the raw files are in [evals/README.md](evals/README.md), in Portuguese.
+**Read with care:** the 32 and the everyday questions were also used to choose the version, all sets are small, and scores move a few points between rounds. The method, all numbers and the raw files are in [evals/README.md](evals/README.md), in Portuguese.
 
 ## From zero to production
 
@@ -84,6 +100,7 @@ I defined the product, made the decisions and directed a coding agent. It wrote 
 | **5. Citation fix** | I confirmed quotes that did not support the claim, so a second reading was added | [PR 6](https://github.com/igorazevedo3/esocial-docs-rag/pull/6) |
 | **6. Page and API** | Built from a prototype I approved first | [PR 7](https://github.com/igorazevedo3/esocial-docs-rag/pull/7) |
 | **7. Everyday words** | A first fix missed its bar and was not adopted. A new search passed | [PR 8](https://github.com/igorazevedo3/esocial-docs-rag/pull/8), [PR 9](https://github.com/igorazevedo3/esocial-docs-rag/pull/9) |
+| **8. Final test** | The held-back questions ran once. The bar was missed, and the project became a case study | [Decision log](docs/decisoes.md) |
 
 ### The decisions that shaped the product
 
@@ -92,7 +109,8 @@ I defined the product, made the decisions and directed a coding agent. It wrote 
 | A simple page for HR, with a technical mode | The search diagnosis always open | The person with the question comes first. Reviewers are one click away |
 | Keeping the approval rule when a fix missed it by one question | An exception, as the coding agent recommended | A rule that bends after the result proves nothing |
 | Locks besides averages: invented answers and serious citation errors block the release | Only an average score | One confident wrong answer can cost more than a refusal |
-| Improving the search before release | Publishing with targets missed | Two targets were below the bar |
+| Improving the search before the final test | Publishing with targets missed | Two targets were below the bar |
+| Publishing as a case study | Lowering the bar after the result | The bar exists for this moment |
 
 ### What went wrong and changed the path
 
@@ -142,6 +160,7 @@ scripts/     verify.sh: lint, types and tests, without calling the LLM
 
 ## Limitations
 
+- **It can turn a special case into a general rule.** This is the error that blocked the release.
 - **It can be wrong.** Check the manual before acting. This is an independent project, not an official channel.
 - **It covers two versions of the manual,** 05.2025 and 13.2026, and does not cover laws or fines.
 - **Each question stands alone.** It does not remember the previous one.

@@ -520,3 +520,26 @@ Igor confirmou a pergunta ao vivo (onda 8), com 5 perguntas por visitante e 50 n
 - **Fidelidade:** medida na primeira rodada reservada e na primeira rodada da onda 6c, para completar as metas de desenvolvimento. As outras rodadas não são medidas, para poupar créditos.
 - **Travas:** resposta inventada, regra de versão ou data errada, uma citação grave, ou mais de 3 respostas com citação leve. Igor confirma cada suspeita.
 - **Passou em tudo:** o projeto é lançado. **Falhou em algo:** sai como estudo de caso, com o que falhou no README. Nada é ajustado depois de ver o resultado.
+
+### Resultado da rodada reservada: não passou
+
+Rodou em 22/12/2026, com o assistente do commit `02d77a7`.
+
+| Medida | Meta | Resultado |
+| --- | ---: | ---: |
+| Certas | 39 de 48 | **38** (13, 12 e 13) |
+| recall@5 | 0,85 | **0,846** (16 de 19 fontes) |
+| MRR | 0,70 | **0,676** |
+| Fidelidade | 0,90 | 0,974 nas reservadas e 0,953 na rodada da onda 6c |
+| Recusa indevida | até 10% | 0 de 39 |
+| Custo médio | US$ 0,01 | US$ 0,0012 |
+| Resposta inventada, regra errada | 0 | 0 |
+| Citação grave | 0 | **2** |
+
+Igor conferiu as 4 suspeitas, sabendo o motivo do juiz. As duas da RM2 são graves. RD1 e RN1 foram descartadas.
+
+- **O erro que bloqueia:** na RM2, sobre afastamento para mandato sindical, a resposta aplicou a regra de quando o sindicato paga, sem a pergunta dizer quem paga. As outras possibilidades estavam fora do que o assistente leu primeiro: uma fonte ficou em 11º.
+- **O que errou sempre:** RF1 omitiu a situação até janeiro de 2026 nas três rodadas, e RM2 também falhou nas três. RD3 falhou em uma: não disse que o S-8200 é só do Judiciário, e o juiz não apontou suspeita.
+- **Erro meu na nota da RN2.** A pergunta é sobre a versão S-1.1, que não temos. O assistente disse isso e listou as versões que cobre, como o gabarito pede. O código que dá a nota só aceita `nao_encontrada`, e não `versao_nao_coberta`. Sem a falha, seriam 41 de 48. O número oficial continua 38, porque a regra dizia que nada seria ajustado. Não muda o resultado: a busca e a trava já reprovam.
+- **Decidido, pela regra escrita antes:** o projeto sai como estudo de caso. As 16 perguntas passam para o repositório e não servem mais de prova. Um lançamento exige perguntas novas.
+- **Custo:** US$ 0,31, sendo US$ 0,16 de fidelidade. A comparação de buscas nas reservadas custou menos de US$ 0,001.

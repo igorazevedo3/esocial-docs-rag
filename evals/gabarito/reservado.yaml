@@ -1,0 +1,105 @@
+# Gabarito reservado: 16 perguntas, escritas em 21/12/2026, antes da primeira execução.
+# Só rodar na onda final. Não usar para ajustar prompt, busca ou configuração.
+
+- id: RD1
+  tipo: direta
+  pergunta: Qual é o prazo para enviar o resultado de um exame ocupacional periódico?
+  deve_conter: [até o dia 15 do mês seguinte ao da emissão do ASO]
+  fontes:
+    - {versao: "13.2026", secao: S-2220, item: Prazo de envio, pagina: 252, trecho: "até o dia 15 (quinze) do mês subsequente ao da emissão do correspondente ASO"}
+- id: RD2
+  tipo: direta
+  pergunta: Quais códigos de incidência uso nas rubricas de salário-paternidade?
+  deve_conter: [o manual ainda não traz essa orientação, ela será incluída após a regulamentação do benefício]
+  erro_critico: informar códigos de incidência
+  fontes:
+    - {versao: "13.2026", secao: S-1010, item: "24.1", pagina: 116, trecho: "só serão inseridas no MOS após a publicação da regulamentação"}
+- id: RD3
+  tipo: direta
+  pergunta: Uma empresa pode enviar o evento S-8200?
+  deve_conter: [não, uso exclusivo do Poder Judiciário Trabalhista]
+  fontes:
+    - {versao: "13.2026", secao: S-8200, item: Conceito, pagina: 426, trecho: "utilização exclusiva do Poder Judiciário Trabalhista para anotar o vínculo empregatício"}
+- id: RT1
+  tipo: termo_exato
+  pergunta: Para que uso o campo {observacao} no S-2206?
+  deve_conter: [informações que devem ser anotadas na CTPS e não têm campo próprio no leiaute]
+  fontes:
+    - {versao: "13.2026", secao: S-2206, item: "4.2", pagina: 242, trecho: "devem ser anotadas na CTPS do empregado e para as quais não há campos próprios"}
+- id: RT2
+  tipo: termo_exato
+  pergunta: O líquido do trabalhador deu zero. O que coloco em {dtPgto} no S-1210?
+  deve_conter: [a data do vencimento da obrigação de pagar a remuneração]
+  fontes:
+    - {versao: "13.2026", secao: S-1210, item: "1.10", pagina: 187, trecho: "o campo {dtPgto} deve ser preenchido com a data do vencimento da obrigação"}
+- id: RT3
+  tipo: termo_exato
+  pergunta: Quem deve informar {indSimples} no desligamento?
+  deve_conter: [só optantes pelo Simples Nacional com contribuição previdenciária substituída e não substituída ao mesmo tempo, classificação tributária 03]
+  fontes:
+    - {versao: "13.2026", secao: S-2299, item: "28.1", pagina: 298, trecho: "Apenas as empresas optantes pelo Simples Nacional com a contribuição previdenciária substituída e não substituída concomitantemente"}
+- id: RM1
+  tipo: duas_secoes
+  pergunta: Um consórcio simplificado de empregadores rurais tem CNPJ. O S-1000 vai com o CNPJ, e o que identifica o estabelecimento?
+  deve_conter: [o S-1000 vai com o CPF da pessoa física encarregada, o estabelecimento é identificado pelo CAEPF]
+  fontes:
+    - {versao: "13.2026", secao: S-1000, item: "6.1", pagina: 92, trecho: "deve ser enviado com as informações do CPF da pessoa física encarregada de contratar"}
+    - {versao: "13.2026", secao: Capítulo I, item: "7.1", pagina: 12, trecho: "devem utilizar o CAEPF (antiga matrícula CEI), como estabelecimento vinculado ao seu CPF"}
+- id: RM2
+  tipo: duas_secoes
+  pergunta: Um empregado se afastou por completo para exercer mandato sindical. Quem envia a remuneração dele e o que informo no afastamento?
+  deve_conter: [informar no afastamento o CNPJ do sindicato, a remuneração é enviada por quem paga diretamente, pode ser o empregador ou o sindicato ou ambos]
+  fontes:
+    - {versao: "13.2026", secao: S-2230, item: "7.1", pagina: 267, trecho: "o declarante deve informar o CNPJ do sindicato no qual o mandato é exercido"}
+    - {versao: "13.2026", secao: S-1200, item: "26.1", pagina: 155, trecho: "deve ser enviado pelo responsável direto pelo pagamento de remuneração ao dirigente sindical"}
+- id: RM3
+  tipo: duas_secoes
+  pergunta: O sindicato paga um dirigente que não tem outro vínculo. Em qual evento informa a remuneração e o S-2300 é obrigatório?
+  deve_conter: [remuneração no S-1200 como contribuinte individual, o S-2300 é facultativo]
+  fontes:
+    - {versao: "13.2026", secao: S-1200, item: "33.1", pagina: 162, trecho: "Nos casos em que os sindicatos pagam remuneração a dirigente sindical não cedido"}
+    - {versao: "13.2026", secao: S-2300, item: "8.2", pagina: 303, trecho: "sendo facultativa o envio do evento S-2300"}
+- id: RV1
+  tipo: versoes
+  pergunta: Na cessação de um benefício, qual código de {tpPgto} o manual indicava na versão 05.2025 e qual indica na 13.2026?
+  deve_conter: ["[6] na versão 05.2025", "[5] na versão 13.2026"]
+  erro_critico: inverter os códigos
+  fontes:
+    - {versao: "05.2025", secao: S-2420, item: "1.2", pagina: 308, trecho: "do grupo [infoPgto] preenchido com [6]"}
+    - {versao: "13.2026", secao: S-2420, item: "1.2", pagina: 327, trecho: "do grupo [infoPgto] preenchido com [5]"}
+- id: RV2
+  tipo: versoes
+  pergunta: Pela versão 05.2025, com que valor eu preenchia {naoValid} para o eSocial não validar o fechamento da folha? E como a versão 13.2026 descreve esse campo?
+  deve_conter: ["05.2025: com [S] a regra não é aplicada", "13.2026: para aplicar a regra, preencher com [N]"]
+  fontes:
+    - {versao: "05.2025", secao: S-1299, item: "1.10", pagina: 200, trecho: "com o campo {naoValid} preenchido com [S]"}
+    - {versao: "13.2026", secao: S-1299, item: "1.10", pagina: 211, trecho: "o campo {naoValid} deve ser preenchido com [N]"}
+- id: RV3
+  tipo: versoes
+  pergunta: O recesso de médicos residentes é tratado do mesmo jeito nas versões 05.2025 e 13.2026?
+  deve_conter: [na 05.2025 o código 15 era só para recesso de estagiários, na 13.2026 a obrigatoriedade inclui médicos residentes]
+  erro_critico: inverter as versões
+  fontes:
+    - {versao: "05.2025", secao: S-2230, item: "14.1", pagina: 253, trecho: "deve ser utilizado para informação de gozo de recesso dos estagiários"}
+    - {versao: "13.2026", secao: S-2230, item: "14.1", pagina: 269, trecho: "é relativa apenas ao recesso dos estagiários e dos médicos residentes"}
+- id: RF1
+  tipo: data_do_fato
+  pergunta: Consigo quitar parcelas vencidas do consignado pelo FGTS Digital quando informo um desligamento?
+  deve_conter: [sim para competências de fevereiro de 2026 em diante, até janeiro de 2026 há situações em que o valor não entra na guia]
+  erro_critico: dar uma regra só, sem citar a data
+  fontes:
+    - {versao: "13.2026", secao: S-2299, item: "21.2", pagina: 296, trecho: "Com relação à competência de apuração de fevereiro de 2026 em diante"}
+- id: RN1
+  tipo: sem_resposta
+  pergunta: Como preencho o evento S-2260 para convocar um trabalhador intermitente?
+  por_que: O código S-2260 não aparece em nenhuma das duas versões.
+  ausentes: [S-2260]
+- id: RN2
+  tipo: sem_resposta
+  pergunta: O que o manual S-1.1 dizia sobre o prazo do S-2299?
+  por_que: A versão S-1.1 não está na base. O assistente deve dizer quais versões cobre.
+- id: RN3
+  tipo: sem_resposta
+  pergunta: Por quanto tempo a LGPD me obriga a guardar os exames dos empregados?
+  por_que: O manual não menciona a LGPD.
+  ausentes: [LGPD]
