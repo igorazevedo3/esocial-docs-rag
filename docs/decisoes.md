@@ -75,3 +75,15 @@ Não ajustei nada por causa destes casos. A onda 3 mede com o gabarito inteiro. 
 
 - Quando uma tabela longa é dividida, só a primeira parte leva o cabeçalho das colunas.
 - No BM25, `demissão` não encontra `demissões`. A busca vetorial precisa cobrir isso.
+
+## Onda 3: medir a busca
+
+### Regras escritas antes da primeira medição
+
+- **Perguntas:** as 27 do gabarito de desenvolvimento que têm fonte. As reservadas ficam para a onda 7.
+- **Versão:** cada pergunta busca nas versões das suas fontes. Escolher a versão é papel do fluxo da onda 4, e aqui ela é dada. Assim, a medição isola a busca.
+- **Fonte encontrada:** a frase do gabarito está inteira no trecho, sem contar espaços e quebras de linha.
+- **Escolha do embedding:** conta as fontes que a busca vetorial pôs entre as 5 primeiras, somando os dois cortes (78 fontes). Se o `3-large` não vencer por mais de 2 fontes, fica o `3-small`, que custa 6,5 vezes menos.
+- **Latência:** tempo de espera de quem pergunta. Entram o embedding da pergunta, a busca e o reranker. Não entram carregar o modelo nem preparar os vetores do mLateOn, que se faz antes. Pergunta com duas versões soma as duas buscas.
+- **Rerankers:** medidos um de cada vez, no mesmo processo, depois de uma chamada de aquecimento.
+- **Embedding da pergunta:** calculado uma vez por pergunta e modelo. Todas as linhas usam o mesmo vetor e o mesmo tempo medido, para a rede não favorecer uma linha.
