@@ -58,11 +58,11 @@ flowchart LR
 
 **Aceite**
 
-- [ ] Indexar duas vezes não duplica trechos.
-- [ ] Filtro por versão nunca devolve trecho da outra.
-- [ ] Buscar `{qtdHrsSem}` e `S-2206` pelo BM25 traz trechos com esses termos.
-- [ ] A fusão reproduz o exemplo do [desenho](02-desenho.md).
-- [ ] `docker compose up` sobe o banco e indexa com uma chave.
+- [x] Indexar duas vezes não duplica trechos.
+- [x] Filtro por versão nunca devolve trecho da outra.
+- [x] Buscar `{qtdHrsSem}` e `S-2206` pelo BM25 traz trechos com esses termos.
+- [x] A fusão reproduz o exemplo do [desenho](02-desenho.md).
+- [x] `docker compose up` sobe o banco e indexa com uma chave.
 
 ## Onda 3: medir a busca
 

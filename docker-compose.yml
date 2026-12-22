@@ -1,0 +1,31 @@
+services:
+  banco:
+    image: pgvector/pgvector:1.0.0-pg17
+    environment:
+      POSTGRES_USER: esocial
+      POSTGRES_PASSWORD: esocial
+      POSTGRES_DB: esocial
+    # Só a sua máquina alcança esta porta. Por isso a senha pode ser simples.
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["banco:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U esocial"]
+      interval: 2s
+      retries: 30
+
+  # Baixa o manual e indexa. Também serve para os outros comandos:
+  # docker compose run --rm app buscar "prazo do S-2206"
+  app:
+    build: .
+    command: ["indexar"]
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      DATABASE_URL: postgresql://esocial:esocial@banco:5432/esocial
+    volumes: ["manual:/app/dados"]
+    depends_on:
+      banco:
+        condition: service_healthy
+
+volumes:
+  banco:
+  manual:

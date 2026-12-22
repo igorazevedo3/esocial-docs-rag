@@ -2,9 +2,12 @@
 
 import pytest
 
+from assistente.bm25 import IndiceBM25
 from assistente.fontes import FONTES
 from assistente.itens import montar_itens
 from assistente.leitura import itens_do_manual
+from assistente.trechos import CHUNKINGS, MAXIMO
+from evals.gabarito import carregar
 from evals.leitura import conferir_gabarito, eventos_faltando, quebras_de_numeracao, travessias_de_pagina
 
 pytestmark = pytest.mark.skipif(
@@ -61,3 +64,25 @@ def test_numero_da_pagina_nao_entra_no_texto(versao: str) -> None:
     vezes, sujas = travessias_de_pagina(itens_do_manual(versao))
     assert vezes > 200
     assert sujas == 0
+
+
+@pytest.mark.parametrize("versao", FONTES)
+@pytest.mark.parametrize("chunking", CHUNKINGS)
+def test_nenhuma_frase_do_gabarito_se_perde_no_corte(versao: str, chunking: str) -> None:
+    trechos = CHUNKINGS[chunking](itens_do_manual(versao))
+    textos = ["".join(t.texto.split()) for t in trechos]
+    for caso in carregar():
+        for fonte in caso.get("fontes", []):
+            if fonte["versao"] == versao:
+                assert any("".join(fonte["trecho"].split()) in t for t in textos), caso["id"]
+    assert len({t.id for t in trechos}) == len(trechos)
+    assert all(len(t.texto.split()) <= MAXIMO for t in trechos)
+
+
+@pytest.mark.parametrize("chunking", CHUNKINGS)
+@pytest.mark.parametrize("termo", ["{qtdHrsSem}", "S-2206"])
+def test_bm25_acha_termos_exatos_no_manual(termo: str, chunking: str) -> None:
+    trechos = {t.id: t.texto_da_busca for t in CHUNKINGS[chunking](itens_do_manual("13.2026"))}
+    achados = IndiceBM25(trechos).buscar(termo, 5)
+    assert achados
+    assert all(termo.strip("{}") in trechos[id_] for id_ in achados)

@@ -8,15 +8,28 @@ Em construção. Um assistente que responde perguntas sobre o Manual de Orienta�
 
 ## O que já funciona
 
-A leitura do manual: o PDF vira uma lista de itens com seção, número e página. Precisa do [uv](https://docs.astral.sh/uv/).
+A leitura do manual e a busca. Ainda não há resposta escrita, só os trechos encontrados. Precisa de Docker e de uma chave da OpenAI.
+
+```bash
+cp .env.example .env    # preencha a OPENAI_API_KEY
+docker compose up       # baixa o manual, liga o banco e indexa em cerca de 1 minuto
+
+# em outro terminal, quando a indexação terminar
+docker compose run --rm app buscar "Alterei a jornada de um empregado. O que envio?"
+```
+
+O resultado mostra a posição de cada trecho na busca por sentido (vetorial), na busca por palavra (BM25) e na lista final. Com `--modo`, `--chunking` e `--versao`, dá para comparar configurações.
+
+Para desenvolver, use o [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync
-uv run python -m assistente ler
-uv run python -m assistente mostrar 13.2026 S-2206 1.6
+docker compose up -d banco
+uv run --env-file .env python -m assistente indexar
+./scripts/verify.sh
 ```
 
-O primeiro comando `ler` baixa os dois PDFs do gov.br e leva cerca de um minuto. Veja o [relatório da leitura](docs/relatorios/onda-1-leitura.md) e as [decisões](docs/decisoes.md).
+Veja o [relatório da leitura](docs/relatorios/onda-1-leitura.md) e as [decisões](docs/decisoes.md).
 
 ## Fonte
 
