@@ -285,3 +285,17 @@ O ajuste anterior não melhorou. Somando as duas rodadas de cada versão, o revi
 O problema era usar um rigor só. Cortar uma informação extra não custa nada, e cortar a parte que responde vira recusa. O revisor agora diz se a afirmação é essencial e dá um de três vereditos. No que é extra, sai qualquer dúvida. No que é essencial, sai só o que está errado.
 
 **Critério de parada, escrito antes de medir:** duas rodadas. Fica esta versão se a soma das suspeitas for de até 2 e a das certas, de pelo menos 50. Se não, volta o revisor rigoroso, porque a trava bloqueia o lançamento. Nos dois casos, não mexo mais na instrução. São as mesmas 32 perguntas, e cada ajuste me deixa mais perto de decorá-las.
+
+### Resultado: a conferência foi adotada
+
+- **Passou no critério de parada.** Nas duas rodadas, a versão final somou 1 suspeita e 53 certas. O limite era 2 suspeitas e o mínimo era 50 certas. Contra o `agentic` da mesma rodada, as suspeitas caíram de 3 para 1 e de 4 para 0, e as certas, de 27 para 27 e de 27 para 26.
+- **`agentic-conferido` vira o padrão** do `perguntar`.
+- **Ponto fraco:** as recusas indevidas foram 1 e 4 de 27. A segunda rodada passou da meta de 10%.
+- **Resultado otimista:** é a terceira versão do revisor, medida nas mesmas 32 perguntas.
+- **A trava segue aberta** até Igor conferir a suspeita que sobrou, V01.
+
+### O que deu errado: gastei créditos sem avisar
+
+Rodei seis rodadas de avaliação sem dizer o custo antes, e Igor reclamou. As respostas e o juiz custaram US$ 1,77. O Ragas e o pedaço interrompido do juiz gastaram à parte, sem registro. Interrompi a sexta rodada no meio do juiz e, com a autorização de Igor, julguei as respostas já gravadas, sem o Ragas. Por isso essa rodada não tem fidelidade.
+
+**O que mudou:** o juiz ganhou a opção `--sem-ragas`, e as instruções globais de Igor para agentes agora pedem estimativa e autorização antes de gastar mais de US$ 0,10.

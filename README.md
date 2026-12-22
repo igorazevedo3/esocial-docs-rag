@@ -19,7 +19,7 @@ docker compose run --rm app perguntar "Até quando comunico um acidente de traba
 docker compose run --rm app buscar "Alterei a jornada de um empregado. O que envio?"
 ```
 
-O `perguntar` busca 5 trechos, decide se bastam, escreve com o `gpt-6-luna` e confere cada citação no texto do manual. Uma frase que não existe volta para correção uma vez e depois vira recusa. Com `--diagnostico`, aparecem a busca e a conferência. Por padrão, ele compara versões quando a pergunta pede e pode buscar mais uma vez. Com `--config`, dá para usar as configurações mais simples. Cada pergunta fica registrada em `dados/execucoes.jsonl`, com tokens, custo e tempo. Se o `.env` tiver as chaves do [Langfuse](https://langfuse.com), vai também para lá.
+O `perguntar` busca 5 trechos, decide se bastam, escreve com o `gpt-6-luna` e confere cada citação no texto do manual. Depois, uma segunda leitura confere se as frases citadas sustentam cada afirmação. O que falha volta para correção uma vez. Se falhar de novo, a informação extra é cortada, e a resposta que perde a parte principal vira recusa. Com `--diagnostico`, aparecem a busca e a conferência. Por padrão, ele compara versões quando a pergunta pede e pode buscar mais uma vez. Com `--config`, dá para usar as configurações mais simples. Cada pergunta fica registrada em `dados/execucoes.jsonl`, com tokens, custo e tempo. Se o `.env` tiver as chaves do [Langfuse](https://langfuse.com), vai também para lá.
 
 O `buscar` mostra a posição de cada trecho na busca por sentido (vetorial), na busca por palavra (BM25) e na lista final. Com `--modo`, `--chunking` e `--versao`, dá para comparar configurações.
 
@@ -59,13 +59,22 @@ As três recusaram as 5 perguntas que o manual não responde. O que estes númer
 
 - **As instruções foram ajustadas olhando estas perguntas.** As 16 reservadas só rodam no lançamento, e o resultado pode ser menor.
 - **O juiz passou na terceira conferência humana, às cegas:** 11, 10 e 15 de 15, com mínimo de 13. O juiz foi corrigido depois da primeira, e a tela, depois das duas primeiras.
-- **Ainda há citações que não sustentam a afirmação.** Nas três configurações, uma pessoa confirmou ao menos uma. Isso bloqueia o lançamento até ser corrigido.
+- **Nas três, uma pessoa confirmou ao menos uma citação que não sustenta a afirmação.** Isso bloqueia o lançamento.
 
-Veja o [relatório](docs/relatorios/onda-5-resposta.md). Para repetir:
+Por isso, o `agentic` ganhou a conferência de sustentação, que é o padrão atual. Medidos lado a lado, em duas rodadas:
+
+| Configuração | Certas | Suspeitas de citação | Recusa indevida, de 27 | Custo médio |
+| --- | ---: | ---: | ---: | ---: |
+| Agentic | 27 e 27 | 3 e 4 | 1 e 0 | US$ 0,00035 e 0,00034 |
+| **Agentic com conferência** | 27 e 26 | **1 e 0** | 1 e 4 | US$ 0,00089 e 0,00102 |
+
+O preço é mais tempo e, na segunda rodada, mais recusas indevidas do que a meta de 10%. A suspeita que sobrou ainda precisa de conferência humana.
+
+Veja os relatórios da [onda 5](docs/relatorios/onda-5-resposta.md) e da [onda 5b](docs/relatorios/onda-5b-citacoes.md). Para repetir:
 
 ```bash
 uv run --env-file .env python -m evals.resposta
-uv run --env-file .env --group juiz python -m evals.juiz    # US$ 0,39, mais o que o Ragas gastar
+uv run --env-file .env --group juiz python -m evals.juiz    # US$ 0,39, mais o Ragas. Com --sem-ragas, só o juiz
 uv run python -m evals.conferir                             # a conferência às cegas
 uv run python -m evals.relatorio_resposta
 ```

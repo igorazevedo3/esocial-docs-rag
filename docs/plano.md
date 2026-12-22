@@ -99,6 +99,16 @@ flowchart LR
 - [x] A vencedora sai da regra escrita na especificação.
 - [x] O relatório mostra em quais tipos de pergunta o agentic ganha e perde.
 
+## Onda 5b: citação que sustenta a afirmação
+
+Fora do plano original. Corrige a trava de citação confirmada na onda 5.
+
+**Aceite**
+
+- [x] O que não se sustenta é corrigido uma vez ou cortado, com teste.
+- [x] As suspeitas caem nas duas rodadas, sem perder mais de 2 respostas certas em nenhuma.
+- [ ] Você conferiu a suspeita que sobrou na rodada publicada.
+
 ## Onda 6: API e página
 
 **Entrega:** FastAPI, página em Streamlit com diagnóstico, execuções gravadas e Docker completo. **Você aprova um protótipo antes do código da página**, lição do Metric Investigator.
