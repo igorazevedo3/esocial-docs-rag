@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from evals.busca import PASTA
-from evals.conferir import MINIMO, QUANTAS, concordancias, ultimas_notas
+from evals.conferir import MINIMO, QUANTAS, concordancias, conferencias, ultimas_notas
 
 DESTINO = Path("docs/relatorios/onda-5-resposta.md")
 EMPATE = 2
@@ -27,13 +27,14 @@ def _n(valor: float | None, casas: int = 2) -> str:
 
 
 def _conferencia(arquivo: Path, notas: dict[str, Any]) -> tuple[list[str], set[str], bool]:
-    caminho = PASTA / arquivo.name.replace("juiz-", "conferencia-")
-    if not caminho.exists():
+    feitas = conferencias(arquivo)
+    if not feitas:
         return (
             ["**As notas ainda não valem.** Falta a conferência de Igor: 15 respostas, às cegas."],
             set(),
             False,
         )
+    caminho = feitas[-1]
     feito = json.loads(caminho.read_text("utf-8"))
     iguais, divergentes = concordancias(feito["notas"], notas)
     total = len(feito["notas"])
@@ -42,6 +43,10 @@ def _conferencia(arquivo: Path, notas: dict[str, Any]) -> tuple[list[str], set[s
         f"Igor conferiu {total} de {QUANTAS} notas às cegas e concordou com o juiz em {iguais}. "
         f"O mínimo é {MINIMO}. **{'As notas valem.' if vale else 'As notas ainda não valem.'}**"
     ]
+    anteriores = [a for a in sorted(PASTA.glob("conferencia-*.json")) if a != caminho]
+    if anteriores:
+        lista = ", ".join(f"[{a.stem}](../../evals/resultados/{a.name})" for a in anteriores)
+        texto.append(f"Antes desta, houve {len(anteriores)} conferência(s) sem o mínimo: {lista}.")
     if divergentes:
         texto.append(f"Discordâncias: {', '.join(divergentes)}.")
     confirmadas = [k for k, v in feito["suspeitas"].items() if v]

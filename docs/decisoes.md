@@ -240,3 +240,14 @@ Os números estão no [relatório](relatorios/onda-5-resposta.md) e **dependem d
 | --- | --- | --- |
 | O modelo leu os itens 10.10 e 10.11 e não disse o que eles pedem (M01) | Leitura das respostas erradas | A instrução passou a pedir isso, mas não resolveu. Continua aberto. |
 | Os trechos do item apontado podem não caber nos 5 da busca extra | O item 18 do `S-1200` tem mais de 20 filhos | Entram primeiro os que a busca também achou. |
+
+### Segunda conferência: 10 de 15, e a regra para a terceira
+
+A segunda também não passou, com o juiz já corrigido. Nas cinco discordâncias, Igor marcou como presente um fato que o juiz não achou. Em quatro, os termos do fato não aparecem na resposta. A tela mostrava a lista de fatos ao lado da resposta, o que facilita confundir as duas.
+
+Igor escolheu repetir às cegas, em vez de revisar só as cinco. Regras, escritas antes da terceira:
+
+- **O juiz não muda**, nem as respostas. Só a tela: mostra a resposta e pergunta um fato por vez.
+- **15 respostas novas**, sem as 7 perguntas em que Igor já soube a opinião do juiz.
+- **Mínimo de 13**, como antes. O relatório mostra as três conferências. Repetir até passar, sem contar as que falharam, não provaria nada.
+- **É a última.** Se não passar, as notas saem como "não validadas por pessoa", e o README diz isso.
