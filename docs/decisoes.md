@@ -394,3 +394,11 @@ A segunda busca existe para isso, mas o modelo só podia pedir itens que os trec
 ### O que deu errado: perdi notas já pagas
 
 O modo Flex ficou indisponível no meio do julgamento, o programa parou e as notas prontas se perderam. Agora cada nota é gravada ao chegar, e repetir o comando paga só o que faltou.
+
+### Segunda chance: as duas versões com o mesmo juiz
+
+Igor autorizou mais US$ 0,45 para refazer a comparação. **É uma segunda chance depois de reprovar**, e vale menos que passar de primeira. O motivo é o erro do desenho, e não o resultado: a versão atual não tinha sido medida junto.
+
+- **O que roda:** a versão atual, duas vezes, nas 32 antigas. Da correção, julgo a primeira rodada, já gravada. A segunda já tem nota.
+- **Adoto a correção se,** somando as duas rodadas nas 32 antigas, ela não perder mais de 2 certas nem tiver mais suspeitas que a atual, e se ficar acima de 7 nas 10 do dia a dia nas duas rodadas.
+- **Última medição desta onda,** qualquer que seja o resultado.
