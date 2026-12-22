@@ -4,6 +4,8 @@ Execuções de 2026-12-22, commit `7d41915`, 32 perguntas de desenvolvimento. Re
 
 **A conferência reduziu as suspeitas de citação de 3 para 1 e de 4 para 0, quase sem perder respostas certas.** O preço é mais tempo, mais custo e risco de recusar o que o manual responde.
 
+> Depois desta medição, a busca extra passou a ler mais trechos (veja as [decisões](../decisoes.md)). Os números abaixo são de antes dessa mudança.
+
 ## Resultado
 
 A rodada 1 é a publicada. A 2 mostra a variação.

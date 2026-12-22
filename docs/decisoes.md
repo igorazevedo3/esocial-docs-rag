@@ -299,3 +299,12 @@ O problema era usar um rigor só. Cortar uma informação extra não custa nada,
 Rodei seis rodadas de avaliação sem dizer o custo antes, e Igor reclamou. As respostas e o juiz custaram US$ 1,77. O Ragas e o pedaço interrompido do juiz gastaram à parte, sem registro. Interrompi a sexta rodada no meio do juiz e, com a autorização de Igor, julguei as respostas já gravadas, sem o Ragas. Por isso essa rodada não tem fidelidade.
 
 **O que mudou:** o juiz ganhou a opção `--sem-ragas`, e as instruções globais de Igor para agentes agora pedem estimativa e autorização antes de gastar mais de US$ 0,10.
+
+### Igor achou uma recusa errada no roteiro
+
+- **O que houve:** "Até quando comunico um acidente de trabalho?" voltou como `nao_encontrada`. No meu teste, a mesma pergunta tinha sido respondida.
+- **Causa:** a busca, e não a conferência nova. O trecho do prazo ficou em 7º, e o modelo lê 5. A segunda busca depende das palavras que o modelo escolhe, e naquela vez não trouxe o trecho.
+- **Correção:** quando o modelo decide buscar mais, ele também lê do 6º ao 10º da primeira busca. Isso não depende da consulta nova.
+- **Conferido:** 4 respostas certas em 4 com a mesma pergunta, 1 em 1 com "Qual o prazo da CAT?", e a do salário mínimo seguiu recusada. Nas rodadas gravadas, a simulação não perdeu nenhuma fonte e ganhou 1 em 468, então o ganho nas 32 perguntas deve ser pequeno.
+- **O que isso mostra:** o gabarito tem essa pergunta com outra redação, e nela tudo funciona. As 32 perguntas não medem bem a mudança de palavras.
+- **Pendente:** os números da onda 5b são do commit `7d41915`, anterior a esta correção. Medir de novo é gasto e depende da autorização de Igor.
