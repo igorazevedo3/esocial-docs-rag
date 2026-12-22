@@ -450,6 +450,9 @@ class Assistente:
     def _buscar_mais(self, estado: Estado) -> Estado:
         execucao, versoes = estado["execucao"], estado["versoes"]
         assert execucao.decisao is not None
+        # A consulta nova depende das palavras que o modelo escolhe. Ler mais fundo na primeira busca, não.
+        for busca in execucao.buscas:
+            busca.lidos.extend(r.trecho for r in busca.resultados[PARA_O_MODELO : 2 * PARA_O_MODELO])
         # Quem pediu uma versão específica recebe só ela.
         pedidas = [] if estado["pedida"] else execucao.decisao.versoes
         consulta = execucao.decisao.consulta or execucao.pergunta

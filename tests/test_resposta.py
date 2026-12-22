@@ -1,6 +1,7 @@
 """O fluxo da resposta com um modelo falso. Nada aqui usa a internet."""
 
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -241,6 +242,19 @@ def test_busca_extra_traz_o_item_apontado_e_nao_repete_trecho() -> None:
     execucao = assistente(modelo).perguntar("Qual é o prazo?", "agentic")
     assert [t.origens[0].item for t in execucao.lidos] == ["1", "2"]
     assert execucao.resposta is not None and execucao.resposta.citacoes[0].item == "2"
+
+
+@pytest.mark.parametrize(("basta", "quantos"), [(True, 5), (False, 10)])
+def test_quando_nao_basta_le_tambem_do_6o_ao_10o_da_primeira_busca(
+    monkeypatch: pytest.MonkeyPatch, basta: bool, quantos: int
+) -> None:
+    primeiro = por_item(itens())[0]
+    achados = [Resultado(replace(primeiro, cabecalho=str(n)), n, n, None, n) for n in range(1, 13)]
+    monkeypatch.setattr(
+        BuscadorFalso, "buscar", lambda _, pergunta, modo: achados if pergunta == "Qual é o prazo?" else []
+    )
+    execucao = assistente(ModeloFalso(decisao(basta), escrita(BOA))).perguntar("Qual é o prazo?", "agentic")
+    assert [t.cabecalho for t in execucao.lidos] == [str(n) for n in range(1, quantos + 1)]
 
 
 def test_comparacao_faz_uma_busca_por_versao_e_cita_as_duas() -> None:
