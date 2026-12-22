@@ -571,7 +571,7 @@ Rodou em 22/12/2026, com o código do commit `97b1095`.
 | 6 novas, com o caso não dito | 10 de 12 | 11 (6 e 5) |
 
 - **O que melhorou:** na RM2, o assistente parou de supor que o sindicato paga. Mas continuou errado nas duas rodadas: em uma, omitiu o pagamento só pelo empregador, e na outra, recusou.
-- **O que piorou:** as recusas indevidas foram 7 em 106. A versão atual não teve nenhuma nas últimas rodadas das 32 antigas, nem na prova final. Em P04, ele listou as exceções, perdeu a regra geral dos 10 dias e recusou.
+- **O que piorou:** as recusas indevidas foram 7 em 112. A versão atual não teve nenhuma nas últimas rodadas das 32 antigas, nem na prova final. Em P04, ele listou as exceções, perdeu a regra geral dos 10 dias e recusou.
 - **As suspeitas não foram conferidas por Igor.** O juiz apontou 10 respostas, mas o resultado já estava decidido pelas notas.
 - **Limites:** a versão atual não rodou nas 6 perguntas novas, e a comparação com ela usa rodadas de outro momento.
 - **O que fica:** as perguntas, os resultados e o conserto da nota. As três instruções voltaram ao que eram. A versão testada está no commit `97b1095`.
