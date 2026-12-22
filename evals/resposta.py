@@ -1,7 +1,8 @@
 """Responde o gabarito de desenvolvimento e confere o que o código consegue conferir sozinho, sem juiz.
 
 Uso:
-  uv run --env-file .env python -m evals.resposta
+  uv run --env-file .env python -m evals.resposta             # roda e grava em evals/resultados
+  uv run python -m evals.resposta --relatorio                 # refaz o relatório com a última execução
 """
 
 import argparse
@@ -24,6 +25,7 @@ from evals.gabarito import carregar
 from evals.metricas import percentil
 
 EM_PARALELO = 4
+RELATORIO = Path("docs/relatorios/onda-4-resposta.md")
 
 
 def conferir(caso: dict[str, Any], execucao: dict[str, Any]) -> dict[str, Any]:
@@ -68,6 +70,19 @@ def resumir(linhas: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def uma_por_linha(saida: dict[str, Any]) -> str:
+    """JSON com uma pergunta por linha. Indentado por inteiro, passaria de 19 mil linhas."""
+    soltas = [p for linha in saida["linhas"] for p in linha["perguntas"]]
+    numeradas = [
+        {**linha, "perguntas": [f"@@{soltas.index(p)}@@" for p in linha["perguntas"]]}
+        for linha in saida["linhas"]
+    ]
+    texto = json.dumps({**saida, "linhas": numeradas}, ensure_ascii=False, indent=1)
+    for i, pergunta in enumerate(soltas):
+        texto = texto.replace(f'"@@{i}@@"', json.dumps(pergunta, ensure_ascii=False))
+    return texto + "\n"
+
+
 def rodar(pasta: Path) -> Path:
     conferir_chave()
     casos = carregar()
@@ -105,14 +120,72 @@ def rodar(pasta: Path) -> Path:
     }
     pasta.mkdir(parents=True, exist_ok=True)
     arquivo = pasta / f"resposta-{agora:%Y-%m-%d-%H%M}.json"
-    arquivo.write_text(json.dumps(saida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    arquivo.write_text(uma_por_linha(saida), encoding="utf-8")
     return arquivo
+
+
+def _numero(valor: float, casas: int = 1) -> str:
+    return f"{valor:.{casas}f}".replace(".", ",")
+
+
+def escrever_relatorio() -> None:
+    arquivo = max(PASTA.glob("resposta-*.json"), key=lambda a: json.loads(a.read_text("utf-8"))["data"])
+    dados = json.loads(arquivo.read_text("utf-8"))
+    sem_commit = " Havia arquivos versionados fora do commit." if dados["codigo_sem_commit"] else ""
+    texto = [
+        "# Onda 4: a resposta, sem juiz",
+        "",
+        "Gerado por `uv run python -m evals.resposta --relatorio`. Não edite à mão.",
+        "",
+        f"Execução de {dados['data']}, commit `{dados['commit'][:7]}`, modelo `{dados['modelo']}`, esforço "
+        f"`{dados['esforco']}`, {dados['trechos_por_pergunta']} trechos por pergunta. "
+        f"Dados: [`{arquivo.name}`](../../evals/resultados/{arquivo.name}).{sem_commit}",
+        "",
+        "**Não mede se a resposta está certa.** Isso depende do juiz, na onda 5. Aqui o código confere só "
+        "a situação devolvida, as citações, o custo e o tempo.",
+        "",
+        "| Configuração | Responderam, com resposta no manual | Recusas certas | "
+        "Fontes do gabarito citadas | Corrigidas / barradas | Custo médio / máximo | Latência p50 / p95 |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for x in dados["linhas"]:
+        texto.append(
+            f"| {x['config']} | {x['respondidas']} de {x['perguntas_com_resposta']} "
+            f"| {x['recusas_certas']} de {x['perguntas_sem_resposta']} "
+            f"| {x['fontes_citadas']} de {x['fontes']} | {x['corrigidas']} / {x['barradas']} "
+            f"| US$ {_numero(x['custo_medio_usd'], 5)} / {_numero(x['custo_maximo_usd'], 5)} "
+            f"| {_numero(x['latencia_p50_s'])} s / {_numero(x['latencia_p95_s'])} s |"
+        )
+    texto += [
+        "",
+        f"Latência medida com {dados['em_paralelo']} perguntas ao mesmo tempo. O custo varia com o "
+        "desconto de cache da OpenAI.",
+        "",
+        "## Pergunta por pergunta",
+        "",
+        "Fontes: quantas do gabarito a resposta citou. Uma resposta pode estar certa citando outro item.",
+        "",
+        "| Pergunta | Tipo | " + " | ".join(x["config"] for x in dados["linhas"]) + " |",
+        "| --- | --- | --- | --- |",
+    ]
+    for lado_a_lado in zip(*(x["perguntas"] for x in dados["linhas"]), strict=True):
+        celulas = []
+        for x in lado_a_lado:
+            alerta = "" if x["situacao"] == x["situacao_esperada"] else " ⚠️"
+            celulas.append(f"`{x['situacao']}`{alerta}, {x['fontes_citadas']}/{x['fontes']}")
+        texto.append(f"| {lado_a_lado[0]['id']} | {lado_a_lado[0]['tipo']} | {' | '.join(celulas)} |")
+    RELATORIO.write_text("\n".join(texto) + "\n", encoding="utf-8")
+    print(f"Relatório em {RELATORIO}")
 
 
 def main() -> int:
     opcoes = argparse.ArgumentParser(prog="python -m evals.resposta")
     opcoes.add_argument("--pasta", type=Path, default=PASTA, help="onde gravar o resultado")
+    opcoes.add_argument("--relatorio", action="store_true", help="só refaz o relatório")
     args = opcoes.parse_args()
+    if args.relatorio:
+        escrever_relatorio()
+        return 0
     arquivo = rodar(args.pasta)
     for linha in json.loads(arquivo.read_text("utf-8"))["linhas"]:
         print({k: v for k, v in linha.items() if k != "perguntas"})
