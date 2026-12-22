@@ -189,3 +189,39 @@ Os números estão no [relatório](relatorios/onda-4-resposta.md). Rodei duas ve
 - **Conferência do juiz:** 15 respostas, com pelo menos 13 concordâncias. Até 7 são notas "errada", e o resto é "certa", sorteadas com semente fixa. Igor julga sem ver a nota do juiz. Se todas fossem "certa", concordar seria fácil demais.
 - **Vencedora:** a de maior correção, entre as que não violam travas. Até 2 perguntas de diferença é empate, e vence a mais barata. A especificação não diz o que fazer se todas violarem. Nesse caso, a regra vale entre todas, e as violações precisam ser corrigidas antes da rodada reservada.
 - **Ajustes:** posso mudar instruções e código olhando só as perguntas de desenvolvimento. Cada mudança depois da primeira rodada fica registrada aqui.
+
+### Mudanças depois da primeira rodada
+
+A primeira rodada deu 15, 15 e 21 respostas certas de 32 (`ingenuo`, `melhor-busca` e `agentic`). Lendo os erros, mudei duas coisas, uma vez só:
+
+- **Instrução de escrita, igual para as três:** pedia afirmações "curtas", e o modelo cortava condições, exceções e próximos passos. Agora pede a resposta completa.
+- **Juiz:** cobrava prova da frase "Respondi pela versão mais recente", que é escrita pelo código. Agora ignora essa linha.
+
+Depois disso, parei. Parte dos erros que sobraram parece rigor do juiz, e quem decide isso é a conferência de Igor.
+
+### Decisões
+
+| Decidi | Em vez de | Por quê |
+| --- | --- | --- |
+| A busca extra pode abrir um item pelo número | Só trocar as palavras da busca | O manual remete a itens o tempo todo. Pedir "S-2200, item 10.10" é exato. |
+| O juiz marca fato por fato, e o código decide a nota | Pedir ao juiz "certa ou errada" | A regra fica visível e testada, e dá para ver qual fato faltou. |
+| O resultado guarda o id dos trechos, e não o texto | Guardar o que o modelo leu | A licença não permite redistribuir o manual processado. |
+| Ragas em um grupo separado, sem estatística de uso | Instalar para todos | Ele traz dezenas de pacotes, e quem só usa o assistente não precisa. |
+| Publicar a primeira rodada depois da mudança | Publicar a melhor | A repetição deu 26 certas no `agentic`, contra 24. Escolher a maior seria enganar o leitor. |
+
+### Resultado
+
+Os números estão no [relatório](relatorios/onda-5-resposta.md) e **dependem da conferência do juiz**.
+
+- **O `agentic` lidera:** 24 de 32 certas, contra 17 e 15. A repetição deu 26, 19 e 16. A ordem não mudou.
+- **O ganho vem quase todo das comparações entre versões:** 6 de 6, contra 1 nas outras. É a busca por versão, e não só a busca extra.
+- **Recusa indevida:** de 4 para 0, sem perder nenhuma recusa certa.
+- **Ainda fraco:** termo exato e duas seções, com 2 de 6 em cada. Quase sempre falta um fato, e não há regra errada.
+- **Meta de correção:** 75% contra 80%. Abaixo na rodada oficial e no limite na repetição (81%).
+
+### O que deu errado
+
+| Problema | Como apareceu | Correção |
+| --- | --- | --- |
+| O modelo leu os itens 10.10 e 10.11 e não disse o que eles pedem (M01) | Leitura das respostas erradas | A instrução passou a pedir isso, mas não resolveu. Continua aberto. |
+| Os trechos do item apontado podem não caber nos 5 da busca extra | O item 18 do `S-1200` tem mais de 20 filhos | Entram primeiro os que a busca também achou. |

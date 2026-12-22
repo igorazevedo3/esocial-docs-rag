@@ -19,7 +19,7 @@ docker compose run --rm app perguntar "Até quando comunico um acidente de traba
 docker compose run --rm app buscar "Alterei a jornada de um empregado. O que envio?"
 ```
 
-O `perguntar` busca 5 trechos, escreve com o `gpt-6-luna` e confere cada citação no texto do manual. Uma frase que não existe volta para correção uma vez e depois vira recusa. Com `--diagnostico`, aparecem a busca e a conferência. Cada pergunta fica registrada em `dados/execucoes.jsonl`, com tokens, custo e tempo. Se o `.env` tiver as chaves do [Langfuse](https://langfuse.com), vai também para lá.
+O `perguntar` busca 5 trechos, escreve com o `gpt-6-luna` e confere cada citação no texto do manual. Uma frase que não existe volta para correção uma vez e depois vira recusa. Com `--diagnostico`, aparecem a busca e a conferência. Com `--config agentic`, ele compara versões e pode buscar mais uma vez. Cada pergunta fica registrada em `dados/execucoes.jsonl`, com tokens, custo e tempo. Se o `.env` tiver as chaves do [Langfuse](https://langfuse.com), vai também para lá.
 
 O `buscar` mostra a posição de cada trecho na busca por sentido (vetorial), na busca por palavra (BM25) e na lista final. Com `--modo`, `--chunking` e `--versao`, dá para comparar configurações.
 
@@ -47,11 +47,13 @@ uv run python -m evals.relatorio_busca
 
 ## Resultados da resposta
 
-Ainda sem juiz: não sabemos quantas respostas estão certas. Nas 32 perguntas de desenvolvimento, o assistente recusou as 5 que o manual não responde e respondeu 23 das 27 que ele responde, com custo médio de US$ 0,00025. Veja o [relatório](docs/relatorios/onda-4-resposta.md). Para repetir:
+Três configurações respondem as 32 perguntas de desenvolvimento: a ingênua, a com a melhor busca e a agentic, que decide se o que achou basta e pode buscar mais uma vez. Um modelo mais forte dá as notas. Elas só entram aqui depois que uma pessoa conferir 15 às cegas. Veja o [relatório](docs/relatorios/onda-5-resposta.md). Para repetir:
 
 ```bash
 uv run --env-file .env python -m evals.resposta
-uv run python -m evals.resposta --relatorio
+uv run --env-file .env --group juiz python -m evals.juiz    # US$ 0,39, mais o que o Ragas gastar
+uv run python -m evals.conferir                             # a conferência às cegas
+uv run python -m evals.relatorio_resposta
 ```
 
 Veja o [relatório da leitura](docs/relatorios/onda-1-leitura.md) e as [decisões](docs/decisoes.md).
