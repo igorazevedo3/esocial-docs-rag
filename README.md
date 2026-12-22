@@ -19,7 +19,7 @@ docker compose run --rm app perguntar "Até quando comunico um acidente de traba
 docker compose run --rm app buscar "Alterei a jornada de um empregado. O que envio?"
 ```
 
-O `perguntar` busca 5 trechos, escreve com o `gpt-6-luna` e confere cada citação no texto do manual. Uma frase que não existe volta para correção uma vez e depois vira recusa. Com `--diagnostico`, aparecem a busca e a conferência. Com `--config agentic`, ele compara versões e pode buscar mais uma vez. Cada pergunta fica registrada em `dados/execucoes.jsonl`, com tokens, custo e tempo. Se o `.env` tiver as chaves do [Langfuse](https://langfuse.com), vai também para lá.
+O `perguntar` busca 5 trechos, decide se bastam, escreve com o `gpt-6-luna` e confere cada citação no texto do manual. Uma frase que não existe volta para correção uma vez e depois vira recusa. Com `--diagnostico`, aparecem a busca e a conferência. Por padrão, ele compara versões quando a pergunta pede e pode buscar mais uma vez. Com `--config`, dá para usar as configurações mais simples. Cada pergunta fica registrada em `dados/execucoes.jsonl`, com tokens, custo e tempo. Se o `.env` tiver as chaves do [Langfuse](https://langfuse.com), vai também para lá.
 
 O `buscar` mostra a posição de cada trecho na busca por sentido (vetorial), na busca por palavra (BM25) e na lista final. Com `--modo`, `--chunking` e `--versao`, dá para comparar configurações.
 
@@ -47,7 +47,21 @@ uv run python -m evals.relatorio_busca
 
 ## Resultados da resposta
 
-Três configurações respondem as 32 perguntas de desenvolvimento: a ingênua, a com a melhor busca e a agentic, que decide se o que achou basta e pode buscar mais uma vez. Um modelo mais forte dá as notas. Elas só entram aqui depois que uma pessoa conferir 15 às cegas. Veja o [relatório](docs/relatorios/onda-5-resposta.md). Para repetir:
+Nas 32 perguntas de desenvolvimento, com um modelo mais forte dando as notas:
+
+| Configuração | Certas | Fidelidade | Recusa indevida | Custo médio |
+| --- | ---: | ---: | ---: | ---: |
+| Ingênua: corte por tamanho, só vetorial | 19 (59%) | 0,82 | 5 de 27 | US$ 0,00048 |
+| Melhor busca: corte por item, híbrida | 20 (62%) | 0,93 | 4 de 27 | US$ 0,00033 |
+| **Agentic**: compara versões e pode buscar mais uma vez | **27 (84%)** | 0,91 | 1 de 27 | US$ 0,00057 |
+
+As três recusaram as 5 perguntas que o manual não responde. O que estes números não dizem:
+
+- **As instruções foram ajustadas olhando estas perguntas.** As 16 reservadas só rodam no lançamento, e o resultado pode ser menor.
+- **O juiz passou na terceira conferência humana, às cegas:** 11, 10 e 15 de 15, com mínimo de 13. O juiz foi corrigido depois da primeira, e a tela, depois das duas primeiras.
+- **Ainda há citações que não sustentam a afirmação.** Nas três configurações, uma pessoa confirmou ao menos uma. Isso bloqueia o lançamento até ser corrigido.
+
+Veja o [relatório](docs/relatorios/onda-5-resposta.md). Para repetir:
 
 ```bash
 uv run --env-file .env python -m evals.resposta

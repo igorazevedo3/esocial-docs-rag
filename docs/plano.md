@@ -95,7 +95,7 @@ flowchart LR
 **Aceite**
 
 - [x] Nunca há mais de uma busca extra, e um teste garante isso.
-- [ ] Você conferiu 15 notas do juiz, com pelo menos 13 concordâncias.
+- [x] Você conferiu 15 notas do juiz, com pelo menos 13 concordâncias.
 - [x] A vencedora sai da regra escrita na especificação.
 - [x] O relatório mostra em quais tipos de pergunta o agentic ganha e perde.
 

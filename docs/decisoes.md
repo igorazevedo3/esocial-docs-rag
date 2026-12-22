@@ -251,3 +251,10 @@ Igor escolheu repetir às cegas, em vez de revisar só as cinco. Regras, escrita
 - **15 respostas novas**, sem as 7 perguntas em que Igor já soube a opinião do juiz.
 - **Mínimo de 13**, como antes. O relatório mostra as três conferências. Repetir até passar, sem contar as que falharam, não provaria nada.
 - **É a última.** Se não passar, as notas saem como "não validadas por pessoa", e o README diz isso.
+
+### Terceira conferência: 15 de 15, e as notas valem
+
+- **Com a tela que pergunta um fato por vez, Igor e o juiz concordaram em tudo.** O juiz e as respostas eram os mesmos da segunda. A leitura mais provável é que boa parte do desacordo vinha da tela, e não do juiz. Não dá para provar: as 15 respostas eram outras.
+- **Ressalva:** 4 das 15 eram recusas certas, fáceis de julgar.
+- **Vencedora: `agentic`**, com 27 de 32. As três configurações têm trava confirmada, então a regra vale entre todas. Ela passa a ser o padrão do comando `perguntar`.
+- **Em aberto, e bloqueia o lançamento:** citações que não sustentam a afirmação, confirmadas em M02 e V01. A instrução não resolveu.
