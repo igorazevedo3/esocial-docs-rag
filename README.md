@@ -29,6 +29,19 @@ uv run --env-file .env python -m assistente indexar
 ./scripts/verify.sh
 ```
 
+## Resultados da busca
+
+Com as 27 perguntas de desenvolvimento que têm fonte, a melhor busca pela regra põe 32 de 39 fontes entre os 5 primeiros trechos (recall@5 de 0,80, MRR de 0,71). Com o reranker mLateOn, são 34 (0,87). Veja o [relatório completo](docs/relatorios/onda-3-busca.md), com as 10 configurações. As 16 perguntas reservadas só rodam no lançamento.
+
+Para repetir a medição, com os rerankers locais (modo completo):
+
+```bash
+uv sync --extra completo
+uv run --env-file .env python -m evals.busca embeddings
+uv run --env-file .env python -m evals.busca matriz     # cerca de 20 minutos na primeira vez
+uv run python -m evals.relatorio_busca
+```
+
 Veja o [relatório da leitura](docs/relatorios/onda-1-leitura.md) e as [decisões](docs/decisoes.md).
 
 ## Fonte
