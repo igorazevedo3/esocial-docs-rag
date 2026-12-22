@@ -440,3 +440,16 @@ Somando: a versão atual teve 1 grave e 2 leves em 64 respostas, e a correção,
 ### Metas que a configuração atual não atinge
 
 Conferindo a especificação para a onda 7, duas metas estão abaixo no desenvolvimento: recall@5 de 0,80, contra 0,85, desde a onda 3; e correção de 78%, contra 80%, na medição mais recente. O aceite da onda 7 pede metas atendidas, então isso precisa de decisão antes da rodada reservada.
+
+## Onda 6c: a busca
+
+Igor tinha escolhido publicar como estudo de caso e mudou de ideia: melhorar antes de lançar. As reservadas continuam sem uso.
+
+**O que passou batido na onda 3:** com o `text-embedding-3-large`, o corte por item já passava da meta (recall@5 de 0,89 só com a vetorial e 0,87 na híbrida). A regra que escolheu o `3-small` somava os dois cortes, e o corte por tamanho, que não usamos, puxou o `3-large` para baixo.
+
+### Regra escrita antes da comparação
+
+- **Candidatas:** `3-small` e `3-large`, na vetorial e na híbrida, com o corte por item. Cada uma com e sem uma chamada antes da busca, que reescreve a pergunta com as palavras do manual. A reescrita entra como mais duas listas na fusão.
+- **Perguntas:** as 27 antigas que têm fonte e as 10 do dia a dia, 54 fontes.
+- **Escolho** a que põe mais fontes entre as 5 primeiras. Até 2 de diferença é empate, e vence a mais simples: sem reescrita, depois a híbrida, que é a atual, depois o `3-small`. A escolhida precisa atingir recall@5 de 0,85 e MRR de 0,70 nas antigas.
+- A reescrita roda duas vezes, porque o texto dela varia, e vale a pior das duas.
