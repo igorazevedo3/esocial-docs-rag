@@ -176,7 +176,7 @@ scripts/     verify.sh: estilo, tipos e testes, sem chamar o LLM
 
 ## Limitações
 
-- **Pode transformar um caso particular em regra geral.** Foi o erro que bloqueou o lançamento.
+- **Pode transformar um caso particular em regra geral.** Foi o erro que bloqueou o lançamento. [Uma correção foi testada](docs/decisoes.md) e não foi adotada: a suposição sumiu, mas o assistente passou a recusar perguntas que deveria responder.
 - **Ele pode errar.** Confira no manual antes de agir. É um projeto independente, não um canal oficial.
 - **Cobre duas versões do manual,** 05.2025 e 13.2026, e não trata de leis nem de multas.
 - **Cada pergunta é independente.** Ele não lembra da anterior.

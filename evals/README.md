@@ -8,6 +8,7 @@ O resumo está no [README](../README.pt.md). Aqui ficam as perguntas, os número
 | --- | ---: | --- |
 | [Desenvolvimento](gabarito/desenvolvimento.yaml) | 32, sendo 5 sem resposta no manual | Comparar versões |
 | [Dia a dia](gabarito/dia-a-dia.yaml) | 10 | Perguntas como o RH fala, sem citar o evento |
+| [Caso não dito](gabarito/casos.yaml) | 6 | A resposta depende de algo que a pessoa não disse |
 | [Reservadas](gabarito/reservado.yaml) | 16, sendo 3 sem resposta no manual | A prova final, 3 vezes cada. Ficaram fora do repositório até rodar, em 22/12/2026 |
 
 Cada pergunta traz a fonte no manual e os fatos que a resposta precisa ter. Os arquivos foram congelados com um código de conferência (hash) antes de medir.

@@ -10,6 +10,8 @@ import yaml
 PASTA = Path(__file__).parent
 DESENVOLVIMENTO = PASTA / "gabarito" / "desenvolvimento.yaml"
 DIA_A_DIA = PASTA / "gabarito" / "dia-a-dia.yaml"
+RESERVADO = PASTA / "gabarito" / "reservado.yaml"
+CASOS = PASTA / "gabarito" / "casos.yaml"
 MANIFESTO = PASTA / "manifesto.json"
 
 
@@ -19,8 +21,8 @@ def carregar(caminho: Path = DESENVOLVIMENTO) -> list[dict[str, Any]]:
 
 
 def carregar_tudo() -> list[dict[str, Any]]:
-    """As 32 perguntas do gabarito original e as 10 com palavras do dia a dia."""
-    return carregar() + carregar(DIA_A_DIA)
+    """32 originais, 10 do dia a dia, 16 da prova final, já usadas, e 6 em que falta dizer o caso."""
+    return [c for arquivo in (DESENVOLVIMENTO, DIA_A_DIA, RESERVADO, CASOS) for c in carregar(arquivo)]
 
 
 def carregar_reservadas(caminho: Path) -> list[dict[str, Any]]:

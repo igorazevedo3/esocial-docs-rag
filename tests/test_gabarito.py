@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from evals.gabarito import CASOS as CASOS_NAO_DITOS
 from evals.gabarito import (
     DIA_A_DIA,
     carregar,
@@ -20,7 +21,8 @@ def test_gabarito_congelado() -> None:
     assert hash_atual() == hash_esperado()
     assert hash_atual(DIA_A_DIA) == hash_esperado("dia_a_dia_sha256")
     assert len(carregar_reservadas(DIA_A_DIA.with_name("reservado.yaml"))) == 16
-    assert len({c["id"] for c in carregar_tudo()}) == 42
+    assert len({c["id"] for c in carregar_tudo()}) == 64
+    assert hash_atual(CASOS_NAO_DITOS) == hash_esperado("casos_sha256")
 
 
 def test_ids_unicos_e_quantidade() -> None:

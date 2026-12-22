@@ -27,6 +27,7 @@ from assistente.responder import CONFIGS
 from assistente.trechos import Trecho
 from evals.busca import PASTA
 from evals.gabarito import carregar_reservadas, carregar_tudo
+from evals.resposta import RECUSAS
 
 MODELO = "gpt-6.1-terra"
 PRECO_ENTRADA, PRECO_SAIDA = 1.00, 5.00
@@ -117,7 +118,7 @@ def nota_final(caso: dict[str, Any], situacao: str, avaliacao: Avaliacao) -> dic
         completa = len(avaliacao.fatos) == len(caso["deve_conter"]) and all(f.ok for f in avaliacao.fatos)
         certa = situacao == "respondida" and completa and not avaliacao.erro_critico
     else:
-        certa = situacao == "nao_encontrada" and not avaliacao.inventou
+        certa = situacao in RECUSAS and not avaliacao.inventou
     suspeitas = {
         "inventou": not caso.get("fontes") and (avaliacao.inventou or situacao == "respondida"),
         "citacao_nao_sustenta": any(not a.ok for a in avaliacao.afirmacoes),

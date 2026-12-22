@@ -24,6 +24,8 @@ from evals.gabarito import carregar_reservadas, carregar_tudo
 from evals.metricas import percentil
 
 EM_PARALELO = 4
+RECUSAS = ("nao_encontrada", "versao_nao_coberta")
+"""As duas formas certas de não responder: o manual não traz, ou não temos aquela versão dele."""
 
 
 def conferir(caso: dict[str, Any], execucao: dict[str, Any]) -> dict[str, Any]:
@@ -55,7 +57,7 @@ def resumir(linhas: list[dict[str, Any]]) -> dict[str, Any]:
         "respondidas": sum(x["situacao"] == "respondida" for x in com_fonte),
         "recusas_indevidas": sum(x["situacao"] == "nao_encontrada" for x in com_fonte),
         "perguntas_sem_resposta": len(sem_fonte),
-        "recusas_certas": sum(x["situacao"] == "nao_encontrada" for x in sem_fonte),
+        "recusas_certas": sum(x["situacao"] in RECUSAS for x in sem_fonte),
         "erros": sum(x["situacao"] == "erro" for x in linhas),
         "fontes": sum(x["fontes"] for x in linhas),
         "fontes_citadas": sum(x["fontes_citadas"] for x in linhas),

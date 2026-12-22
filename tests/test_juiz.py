@@ -38,6 +38,7 @@ def avaliacao(*fatos: bool, **campos: Any) -> Avaliacao:
         (COM_FONTE, "nao_encontrada", avaliacao(True, True), False, []),
         (COM_FONTE, "respondida", avaliacao(True, True, erro_critico=True), False, ["regra_errada"]),
         (SEM_FONTE, "nao_encontrada", avaliacao(), True, []),
+        (SEM_FONTE, "versao_nao_coberta", avaliacao(), True, []),
         (SEM_FONTE, "nao_encontrada", avaliacao(inventou=True), False, ["inventou"]),
         (SEM_FONTE, "respondida", avaliacao(), False, ["inventou"]),
     ],

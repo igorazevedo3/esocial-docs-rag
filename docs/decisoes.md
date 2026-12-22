@@ -543,3 +543,36 @@ Igor conferiu as 4 suspeitas, sabendo o motivo do juiz. As duas da RM2 são grav
 - **Erro meu na nota da RN2.** A pergunta é sobre a versão S-1.1, que não temos. O assistente disse isso e listou as versões que cobre, como o gabarito pede. O código que dá a nota só aceita `nao_encontrada`, e não `versao_nao_coberta`. Sem a falha, seriam 41 de 48. O número oficial continua 38, porque a regra dizia que nada seria ajustado. Não muda o resultado: a busca e a trava já reprovam.
 - **Decidido, pela regra escrita antes:** o projeto sai como estudo de caso. As 16 perguntas passam para o repositório e não servem mais de prova. Um lançamento exige perguntas novas.
 - **Custo:** US$ 0,31, sendo US$ 0,16 de fidelidade. A comparação de buscas nas reservadas custou menos de US$ 0,001.
+
+## Onda 7b: não supor o que a pessoa não disse
+
+Corrige o erro que bloqueou o lançamento, antes de abrir a pergunta ao vivo como versão de teste. O projeto continua como estudo de caso.
+
+**A causa:** nas três rodadas da RM2, os casos vizinhos estavam entre os trechos lidos. Quem escreveu supôs um deles, e quem revisou só reclamou de redação.
+
+### Regra escrita antes de medir
+
+- **Mudança:** só nas três instruções do modelo. Escrever cada regra com a sua condição, buscar de novo quando faltam os outros casos e reprovar a suposição.
+- **Perguntas:** 64. As 32 antigas, as 10 do dia a dia, as 16 da prova final e 6 novas em que a resposta depende de algo não dito, com fonte conferida no manual.
+- **Rodadas:** duas, sem a fidelidade.
+- **Entra só se,** somando as duas: nenhuma citação grave nas 128 respostas, com a confirmação de Igor; ao menos 52 certas em 64 nas antigas, 16 em 20 no dia a dia, 26 em 32 nas da prova final e 10 em 12 nas novas.
+- **Se não passar,** não há nova rodada nesta onda.
+- **Nota da RN2:** o código passa a aceitar "não tenho essa versão" como recusa certa. Os resultados antigos não são recalculados.
+
+### Resultado: não passou, e a correção não entra
+
+Rodou em 22/12/2026, com o código do commit `97b1095`.
+
+| Soma das duas rodadas | Mínimo | Resultado |
+| --- | ---: | ---: |
+| 32 antigas | 52 de 64 | 54 (27 e 27) |
+| 10 do dia a dia | 16 de 20 | **15** (7 e 8) |
+| 16 da prova final | 26 de 32 | **25** (12 e 13) |
+| 6 novas, com o caso não dito | 10 de 12 | 11 (6 e 5) |
+
+- **O que melhorou:** na RM2, o assistente parou de supor que o sindicato paga. Mas continuou errado nas duas rodadas: em uma, omitiu o pagamento só pelo empregador, e na outra, recusou.
+- **O que piorou:** as recusas indevidas foram 7 em 112. A versão atual não teve nenhuma nas últimas rodadas das 32 antigas, nem na prova final. Em P04, ele listou as exceções, perdeu a regra geral dos 10 dias e recusou.
+- **As suspeitas não foram conferidas por Igor.** O juiz apontou 10 respostas, mas o resultado já estava decidido pelas notas.
+- **Limites:** a versão atual não rodou nas 6 perguntas novas, e a comparação com ela usa rodadas de outro momento.
+- **O que fica:** as perguntas, os resultados e o conserto da nota. As três instruções voltaram ao que eram. A versão testada está no commit `97b1095`.
+- **Custo:** US$ 0,45, com teto de US$ 0,55.
