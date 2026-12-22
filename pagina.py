@@ -83,7 +83,7 @@ color:#1E3A6B}
 .inteiro{white-space:nowrap}
 .rodape{font-size:14px;color:#4A5568;border-top:1px solid #E2E5EB;padding-top:14px;margin-top:12px}
 [class*="st-key-sugestao"] button{justify-content:flex-start;text-align:left;color:#1E3A6B;min-height:44px}
-button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #F48A3E;outline-offset:2px}
+button:focus-visible,a:focus-visible,[data-testid="stChatInput"]:focus-within{outline:3px solid #F48A3E;outline-offset:2px}
 @media (max-width:640px){.r table{font-size:13px}.r th,.r td{padding:8px 3px}}
 </style>"""
 

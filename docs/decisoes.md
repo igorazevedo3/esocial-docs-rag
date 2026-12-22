@@ -337,3 +337,17 @@ Igor confirmou a suspeita, com gravidade baixa: a resposta omitiu "se optante pe
 - **A página chama o código direto, e não a API.** A versão pública roda no Streamlit Community Cloud, que não sobe dois serviços.
 - **A pergunta roda em segundo plano.** Assim a página mostra a etapa, e o Cancelar responde na hora. A chamada que já saiu termina e é cobrada; as seguintes não acontecem.
 - **API na porta 8010,** porque a 8000 é disputada por muitos programas. As duas portas só atendem a própria máquina.
+
+### O que ficou diferente do protótipo
+
+- **O começo do texto de cada trecho não aparece na tabela.** Os exemplos ficam no repositório, e o texto do manual não vai para lá.
+- **O botão de enviar é uma seta,** como o Streamlit traz pronto, e não a palavra "Perguntar".
+- **Nenhum exemplo mostra a ressalva.** Regravada com o código atual, a comparação de versões já trouxe a condição que faltava. Um teste cobre a tela da ressalva.
+
+### O que deu errado: a pergunta sobre férias
+
+"Preciso informar alguma coisa quando um empregado sai de férias? Até quando?" voltou como `nao_encontrada`, em uma tentativa. O manual responde: S-2230, até o dia 15 do mês seguinte, na regra "demais afastamentos".
+
+- **Causa:** o trecho do prazo ficou em 12º na primeira busca, e o assistente lê até o 10º. A segunda busca também não o trouxe entre os lidos.
+- **A tela ficou contraditória:** diz que não encontrou e mostra, como o mais próximo, uma frase que começa com "Sim".
+- **Não corrigi nesta onda.** Mudar a busca exige medir de novo, com a autorização de Igor. É a mesma fraqueza da pergunta do acidente: palavras do dia a dia ficam longe das palavras do manual. Fica para resolver antes do lançamento, junto com a trava de citação.
