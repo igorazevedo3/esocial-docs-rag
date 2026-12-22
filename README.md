@@ -68,7 +68,7 @@ Por isso, o `agentic` ganhou a conferência de sustentação, que é o padrão a
 | Agentic | 27 e 27 | 3 e 4 | 1 e 0 | US$ 0,00035 e 0,00034 |
 | **Agentic com conferência** | 27 e 26 | **1 e 0** | 1 e 4 | US$ 0,00089 e 0,00102 |
 
-O preço é mais tempo e, na segunda rodada, mais recusas indevidas do que a meta de 10%. A suspeita que sobrou ainda precisa de conferência humana.
+O preço é mais tempo e, na segunda rodada, mais recusas indevidas do que a meta de 10%. A suspeita que sobrou foi confirmada por uma pessoa, com gravidade baixa. Por isso, o lançamento segue bloqueado.
 
 Veja os relatórios da [onda 5](docs/relatorios/onda-5-resposta.md) e da [onda 5b](docs/relatorios/onda-5b-citacoes.md). Para repetir:
 

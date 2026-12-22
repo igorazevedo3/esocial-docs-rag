@@ -107,7 +107,7 @@ Fora do plano original. Corrige a trava de citação confirmada na onda 5.
 
 - [x] O que não se sustenta é corrigido uma vez ou cortado, com teste.
 - [x] As suspeitas caem nas duas rodadas, sem perder mais de 2 respostas certas em nenhuma.
-- [ ] Você conferiu a suspeita que sobrou na rodada publicada.
+- [x] Você conferiu a suspeita que sobrou na rodada publicada: confirmada, então a trava segue aberta.
 
 ## Onda 6: API e página
 

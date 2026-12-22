@@ -308,3 +308,7 @@ Rodei seis rodadas de avaliação sem dizer o custo antes, e Igor reclamou. As r
 - **Conferido:** 4 respostas certas em 4 com a mesma pergunta, 1 em 1 com "Qual o prazo da CAT?", e a do salário mínimo seguiu recusada. Nas rodadas gravadas, a simulação não perdeu nenhuma fonte e ganhou 1 em 468, então o ganho nas 32 perguntas deve ser pequeno.
 - **O que isso mostra:** o gabarito tem essa pergunta com outra redação, e nela tudo funciona. As 32 perguntas não medem bem a mudança de palavras.
 - **Pendente:** os números da onda 5b são do commit `7d41915`, anterior a esta correção. Medir de novo é gasto e depende da autorização de Igor.
+
+### V01 confirmada: a trava segue aberta
+
+Igor confirmou a suspeita, com gravidade baixa: a resposta omitiu "se optante pelo registro eletrônico", mas os fatos do gabarito estão certos. A regra foi escrita antes de medir e não distingue gravidade, então não a afrouxo depois do resultado. A trava precisa ser resolvida antes da onda 7.

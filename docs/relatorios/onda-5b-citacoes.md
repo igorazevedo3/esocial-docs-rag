@@ -31,4 +31,6 @@ Todas foram medidas nas mesmas 32 perguntas, duas rodadas cada. Só a última va
 
 ## O que falta
 
-A suspeita da rodada 1, V01, espera a conferência humana. A resposta diz que a falta do grupo descumpria a obrigação de registro de empregados. Segundo o juiz, o manual só diz isso para quem optou pelo registro eletrônico. A trava só fecha com zero confirmadas.
+**Igor confirmou a suspeita da rodada 1, V01, então a trava segue aberta.** O item 1.3 do S-2190, na versão 05.2025, só aponta descumprimento do registro de empregados "se optante pelo registro eletrônico". A resposta omitiu a condição e generalizou a regra.
+
+Para Igor, a gravidade é baixa: os dois fatos do gabarito estão certos, a parte da anotação em CTPS também, e as versões não foram invertidas. A regra não distingue gravidade, e a trava só fecha com zero confirmadas.
