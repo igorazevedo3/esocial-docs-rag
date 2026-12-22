@@ -295,7 +295,9 @@ with st.bottom:
     if ao_vivo:
         st.caption(f"Escreva a pergunta completa: o assistente não usa as anteriores.{custo}")
     else:
-        st.caption(f"Fazer a sua pergunta aqui ainda não dá. Se você programa, [rode o projeto no seu computador]({COMO_RODAR}).")
+        st.caption(
+            f"Fazer a sua pergunta aqui ainda não dá. Se você programa, [rode o projeto no seu computador]({COMO_RODAR})."
+        )
 
 conversa, sugestoes = st.container(), st.container()
 with sugestoes:
