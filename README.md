@@ -12,7 +12,7 @@ O assistente responde em uma página, no terminal ou por API, com citação conf
 
 ```bash
 cp .env.example .env    # preencha a OPENAI_API_KEY
-docker compose up       # baixa o manual, liga o banco e indexa em cerca de 1 minuto
+docker compose up       # baixa o manual, liga o banco e indexa, por cerca de US$ 0,18
 ```
 
 - **Página:** http://localhost:8501. Abre com exemplos gravados, que funcionam sem chave e com o banco desligado. Para perguntar, espere a indexação terminar. O **Modo técnico** mostra a posição de cada trecho em cada etapa da busca, o custo e o tempo.
@@ -43,7 +43,7 @@ uv run --env-file .env streamlit run pagina.py
 
 ## Resultados da busca
 
-Com as 27 perguntas de desenvolvimento que têm fonte, a melhor busca pela regra põe 32 de 39 fontes entre os 5 primeiros trechos (recall@5 de 0,80, MRR de 0,71). Com o reranker mLateOn, são 34 (0,87). Veja o [relatório completo](docs/relatorios/onda-3-busca.md), com as 10 configurações. As 16 perguntas reservadas só rodam no lançamento.
+Com as 27 perguntas de desenvolvimento que têm fonte, a busca atual põe 35 de 39 fontes entre os 5 primeiros trechos (recall@5 de 0,89, MRR de 0,77). Usa só a busca por sentido, com o `text-embedding-3-large`. A escolhida na onda 3, híbrida com o `3-small`, ficava em 32 (0,80 e 0,71). Nas perguntas do dia a dia, a primeira busca ainda acha só 5 de 15 fontes, e a busca extra resolve a maior parte do resto. Veja o [relatório completo](docs/relatorios/onda-3-busca.md), com as 10 configurações. As 16 perguntas reservadas só rodam no lançamento.
 
 Para repetir a medição, com os rerankers locais (modo completo):
 
@@ -79,17 +79,24 @@ Por isso, o `agentic` ganhou a conferência de sustentação, que é o padrão a
 
 O preço é mais tempo e, na segunda rodada, mais recusas indevidas do que a meta de 10%. A suspeita que sobrou foi confirmada por uma pessoa, com gravidade baixa.
 
-**Medido de novo na onda 6b, com o código atual,** em duas rodadas das mesmas 32 perguntas: 24 e 26 certas (78%, abaixo da meta de 80%), nenhuma recusa indevida e 4 suspeitas de citação. Uma pessoa confirmou 3 delas, sendo 1 grave: a resposta deixava de avisar de um envio obrigatório. Sem mudança que explique a queda, os números variam alguns pontos de uma rodada para outra.
+**Medida de novo na onda 6b, essa versão caiu para 24 e 26 certas,** com uma citação grave: a resposta deixava de avisar de um envio obrigatório. Nas 10 perguntas escritas como o RH fala, sem citar o evento, acertou 7.
 
-**Com as palavras do dia a dia, ele falha mais.** Em 10 perguntas escritas como o RH fala, sem citar o evento, acertou 7. Exemplo de falha: o prazo para informar as férias. Uma correção foi testada e não passou na regra definida antes da medição. Por isso, não foi adotada.
+**O padrão atual é a versão da onda 6c.** Ela troca a busca, e a busca extra pode pedir uma parte do evento pelo nome, como "Prazo de envio". Soma de duas rodadas, com a regra de aprovação escrita antes:
+
+| Versão | 32 antigas, certas | 10 do dia a dia, certas | Recusa indevida | Citações que não sustentam, nas antigas | Custo médio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Onda 6b | 50 de 64 (78%) | 7 de 10, uma rodada | 0 de 54 | 1 grave e 2 leves | US$ 0,0012 |
+| **Atual** | **55 de 64 (86%)** | **19 de 20** | 0 de 54 | **1 leve** | US$ 0,0014 |
+
+Nas do dia a dia, a atual teve mais 2 leves. Leve é a que não levaria a pessoa a fazer algo errado. As duas versões foram medidas em horas diferentes, e os números variam alguns pontos entre rodadas. A fidelidade desta versão ainda não foi medida.
 
 O lançamento segue bloqueado até a rodada reservada, com a [regra da trava](docs/especificacao.md#travas).
 
-Veja os relatórios da [onda 5](docs/relatorios/onda-5-resposta.md) e da [onda 5b](docs/relatorios/onda-5b-citacoes.md), e os [dados da onda 6b](evals/resultados/onda-6b). Para repetir:
+Veja os relatórios da [onda 5](docs/relatorios/onda-5-resposta.md) e da [onda 5b](docs/relatorios/onda-5b-citacoes.md), e os dados das ondas [6b](evals/resultados/onda-6b) e [6c](evals/resultados/onda-6c). Para repetir:
 
 ```bash
-uv run --env-file .env python -m evals.resposta
-uv run --env-file .env --group juiz python -m evals.juiz    # US$ 0,39, mais o Ragas. Com --sem-ragas, só o juiz
+uv run --env-file .env python -m evals.resposta --configs agentic-conferido
+uv run --env-file .env --group juiz python -m evals.juiz    # cerca de US$ 0,09 com --sem-ragas. O Ragas gasta à parte
 uv run python -m evals.conferir                             # a conferência às cegas
 uv run python -m evals.relatorio_resposta
 ```

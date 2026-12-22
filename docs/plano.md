@@ -129,6 +129,16 @@ Fora do plano original. Mede perguntas com as palavras do RH e refaz a conta da 
 - [x] Correção medida ao lado da versão atual. Não cumpriu a regra e não foi adotada.
 - [x] Você conferiu as suspeitas e definiu a nova regra da trava.
 
+## Onda 6c: a busca
+
+Fora do plano original. Atinge a meta da busca e melhora as perguntas do dia a dia antes do lançamento.
+
+**Aceite**
+
+- [x] recall@5 de 0,85 e MRR de 0,70 nas perguntas de desenvolvimento.
+- [x] A versão nova passa na regra escrita antes, em duas rodadas.
+- [x] Você conferiu as suspeitas: nenhuma grave.
+
 ## Onda 7: lançamento
 
 **Entrega:** rodada reservada, README em PT-BR e inglês, licença, página pública com execuções gravadas.

@@ -102,7 +102,9 @@ A fusão RRF fica em código próprio, porque o diagnóstico precisa da posiçã
 | [bge-m3](https://huggingface.co/BAAI/bge-m3) | local | Multilíngue, licença MIT | Pesado para indexar sem GPU |
 | [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | local | Multilíngue, Apache 2.0 | Também pesado sem GPU |
 
-As duas versões somam cerca de 2 milhões de letras, algo perto de 600 mil tokens. Indexar tudo custa centavos nos dois modelos da OpenAI. Comparo os dois só nos casos de desenvolvimento e sigo com o vencedor, para não dobrar a matriz.
+As duas versões somam cerca de 2 milhões de letras, algo perto de 600 mil tokens. Indexar tudo custa centavos nos dois modelos da OpenAI. **Na onda 6c, o padrão passou a ser o `3-large`:** com o corte por item, ele atinge as duas metas da busca.
+
+Comparo os dois só nos casos de desenvolvimento e sigo com o vencedor, para não dobrar a matriz.
 
 ### Rerankers
 

@@ -478,3 +478,21 @@ Igor tinha escolhido publicar como estudo de caso e mudou de ideia: melhorar ant
 - **Rodadas:** duas, com as 32 perguntas antigas e as 10 do dia a dia, sem o Ragas.
 - **Entra só se,** somando as duas rodadas: as antigas tiverem ao menos 52 certas em 64; as do dia a dia, ao menos 16 em 20; nenhuma citação grave em nenhuma das 84 respostas; e no máximo 4 leves nas 64 antigas. Igor confirma as suspeitas.
 - **É a última medição da onda.** Teto de US$ 0,45.
+
+### Resultado: a versão nova entra
+
+| Regra, soma das duas rodadas | Mínimo | Resultado |
+| --- | ---: | ---: |
+| 32 antigas, certas | 52 de 64 | 55 (28 e 27) |
+| 10 do dia a dia, certas | 16 de 20 | 19 (9 e 10) |
+| Citações graves, nas 84 respostas | 0 | 0 |
+| Citações leves, nas 64 antigas | até 4 | 1 |
+
+O juiz apontou 4 suspeitas, e Igor conferiu todas, sabendo o motivo do juiz: C04, C01 e N01 são leves, e V01 foi descartada.
+
+- **Decidido:** `agentic-conferido` usa a busca vetorial com o `3-large` e a busca extra por parte do evento. Continua sendo o padrão.
+- **O que ainda erra:** M01, M02 e T06 falharam nas duas rodadas, por omitir um dos fatos pedidos. F03 falhou em uma, sem deixar de mandar enviar o S-2206.
+- **Limite:** as perguntas são as mesmas usadas para escolher a busca. Só as reservadas dizem se o ganho vale fora delas.
+- **As configurações `melhor-busca` e `agentic` também passaram a usar o `3-large`,** porque o modelo é um só no código. Para repetir os números antigos, use o commit anotado em cada resultado.
+- **Os exemplos gravados da página ainda são da busca anterior.** Serão gravados de novo na onda 7.
+- **Custo:** US$ 0,29 na medição e cerca de US$ 0,01 na comparação de buscas. O Flex caiu no meio, e as notas já pagas foram reaproveitadas.
