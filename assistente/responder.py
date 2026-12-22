@@ -50,7 +50,11 @@ próximo e útil, escreva isso em até duas afirmações, sem sugerir que respon
 Se não houver nada útil, deixe a lista vazia.
 
 Afirmações:
-- Curtas e diretas, em português. A primeira responde à pergunta.
+- Diretas, em português. A primeira responde à pergunta.
+- Depois, complete com o que a pessoa precisa para agir certo, se estiver nos trechos: condições, exceções, \
+data em que a regra começa a valer, prazo, evento e campo em que se informa, e o que fazer em seguida.
+- Responda a todas as partes da pergunta. Deixe de fora o que não ajuda a respondê-la.
+- Quando o manual manda seguir um item, diga qual é e o que ele pede, se ele estiver nos trechos.
 - Cada uma traz ao menos uma citação: o número do trecho e uma frase copiada letra por letra do texto dele, \
 com pelo menos 4 palavras, sem reticências e sem juntar partes separadas. A frase precisa sustentar a \
 afirmação.

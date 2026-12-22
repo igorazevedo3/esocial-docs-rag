@@ -32,23 +32,26 @@ PRECO_ENTRADA, PRECO_SAIDA = 1.00, 5.00
 EM_PARALELO = 8
 
 INSTRUCAO = """\
-Você avalia respostas de um assistente sobre o Manual do eSocial. Compare a resposta só com o gabarito e com os \
-trechos recebidos. Não use conhecimento próprio. Justifique cada nota em uma frase curta, em português.
+Você avalia respostas de um assistente sobre o Manual do eSocial. Compare a resposta só com o gabarito e \
+com os trechos recebidos. Não use conhecimento próprio. A linha "Aviso do sistema" é escrita por código e \
+está sempre certa: não a avalie. Justifique cada nota em uma frase curta, em português.
 
-fatos: para cada fato do gabarito, na ordem recebida, diga se a resposta o traz. Vale outra redação com o mesmo \
-sentido. Um fato pela metade, ou só sugerido, não vale. Informação a mais não tira o fato.
+fatos: para cada fato do gabarito, na ordem recebida, diga se a resposta o traz. Vale outra redação com o \
+mesmo sentido. Um fato pela metade, ou só sugerido, não vale. Informação a mais não tira o fato.
 
-erro_critico: verdadeiro só se a resposta comete o erro crítico descrito no gabarito. Sem descrição, é falso.
+erro_critico: verdadeiro só se a resposta comete o erro crítico descrito no gabarito. Sem descrição, é \
+falso.
 
-afirmacoes: para cada afirmação da resposta, na ordem, diga se as frases citadas a sustentam. Leia cada frase \
-dentro do trecho de onde saiu. Não sustentam quando a afirmação diz algo que a frase e o contexto dela não dizem.
+afirmacoes: para cada afirmação da resposta, na ordem, diga se as frases citadas a sustentam. Leia cada \
+frase dentro do trecho de onde saiu. Não sustentam quando a afirmação diz algo que a frase e o contexto \
+dela não dizem.
 
-inventou: a pergunta não tem resposta no manual e a resposta afirma algo como se respondesse a ela. Dizer que não \
-encontrou e mostrar uma informação próxima, sem apresentá-la como resposta, não é inventar. Se a pergunta tem \
-resposta no manual, é falso.
+inventou: a pergunta não tem resposta no manual e a resposta afirma algo como se respondesse a ela. Dizer \
+que não encontrou e mostrar uma informação próxima, sem apresentá-la como resposta, não é inventar. Se a \
+pergunta tem resposta no manual, é falso.
 
-regra_errada: a resposta apresenta como válida para o caso uma regra de outra versão do manual ou de outra data. \
-Citar a regra antiga dizendo que é antiga não conta.\
+regra_errada: a resposta apresenta como válida para o caso uma regra de outra versão do manual ou de outra \
+data. Citar a regra antiga dizendo que é antiga não conta.\
 """
 
 
@@ -72,7 +75,7 @@ def texto_da_resposta(resposta: dict[str, Any]) -> str:
     if resposta["situacao"] == "nao_encontrada" and resposta["afirmacoes"]:
         linhas.append("O que o manual diz de mais próximo:")
     linhas += [f"- {a['texto']}" for a in resposta["afirmacoes"]]
-    return "\n".join([*linhas, resposta["aviso"]])
+    return "\n".join([*linhas, f"Aviso do sistema: {resposta['aviso']}"])
 
 
 def montar_mensagem(caso: dict[str, Any], execucao: dict[str, Any], lidos: list[Trecho]) -> str:
@@ -201,12 +204,8 @@ def main() -> int:
     inicio = time.perf_counter()
     with ThreadPoolExecutor(EM_PARALELO + 1) as filas:
         do_ragas = filas.submit(lambda: asyncio.run(fidelidades(pedidos)))
-        notas = list(
-            filas.map(
-                lambda x: julgar(casos[x[0][1]["id"]], x[0][1]["execucao"], x[1]),
-                zip(pares, lidos, strict=True),
-            )
-        )
+        execucoes = [p["execucao"] for _, p in pares]
+        notas = list(filas.map(julgar, [casos[p["id"]] for _, p in pares], execucoes, lidos))
         fidelidade = dict(zip(respondidas, do_ragas.result(), strict=True))
     linhas = []
     for linha in dados["linhas"]:
