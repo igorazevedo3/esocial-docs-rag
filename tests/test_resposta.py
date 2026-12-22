@@ -357,17 +357,6 @@ def test_correcao_com_citacao_inventada_usa_a_primeira_versao_limpa() -> None:
     assert len(modelo.mensagens) == 4, "a versão limpa não é revisada de novo"
 
 
-@pytest.mark.parametrize(
-    "correcao",
-    [(escrita(BOA), revisao(False)), (escrita(situacao="nao_encontrada"),)],
-    ids=["cortada", "recusa"],
-)
-def test_correcao_que_vira_recusa_perde_para_a_primeira_versao(correcao: tuple[BaseModel, ...]) -> None:
-    execucao, _ = perguntar_conferido(escrita(BOA, OUTRA), revisao(True, False), *correcao)
-    assert execucao.resposta.situacao == "respondida"
-    assert [a.texto for a in execucao.resposta.afirmacoes] == [f"Afirmação {BOA}"]
-
-
 def test_recusa_corta_sem_pagar_correcao_e_revisao_esquecida_nao_vale() -> None:
     execucao, modelo = perguntar_conferido(escrita(BOA, OUTRA, situacao="nao_encontrada"), revisao(True))
     assert len(execucao.resposta.afirmacoes) == 1 and len(modelo.mensagens) == 3

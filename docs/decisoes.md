@@ -375,3 +375,22 @@ A segunda busca existe para isso, mas o modelo só podia pedir itens que os trec
 - **Adoto se:** nas 10 novas, as duas rodadas ficarem acima da versão antiga; e nas 32 antigas, a soma das duas rodadas tiver pelo menos 51 certas (eram 53), até 5 recusas indevidas (eram 5) e até 1 suspeita (era 1).
 - **Parada:** uma medição final só. Se não passar, volto ao código anterior e conto o que aconteceu.
 - **Ressalva:** escrevi as dez perguntas depois de ver uma delas falhar e antes de escrever a correção. São de desenvolvimento, e não provam o resultado no lançamento.
+
+### Resultado: não passou na regra, e o código voltou ao anterior
+
+| | Versão atual | Com a correção |
+| --- | ---: | ---: |
+| 10 perguntas do dia a dia, certas | 7 | **10** (uma rodada julgada) |
+| 10 perguntas do dia a dia, recusas indevidas | 2 | 1 e 0 |
+| 32 perguntas antigas, certas | 27 e 26, na onda 5b | **23** (uma rodada julgada) |
+| 32 perguntas antigas, suspeitas de citação | 1 e 0, na onda 5b | **4** |
+| 32 perguntas antigas, recusas indevidas | 1 e 4, na onda 5b | 0 e 0 |
+
+- **A terceira tentativa caiu antes:** as respostas com ressalva foram 5 com ela e 5 sem.
+- **A correção reprovou:** o limite era 1 suspeita nas 32 antigas, e só a primeira rodada julgada já teve 4. Não havia o que a outra rodada pudesse mudar, então não paguei por ela.
+- **A causa da queda não está clara.** Em F03 e D06, a resposta é quase igual à da onda 5b e recebeu nota pior. Em D05, M02 e V06, a busca extra nem foi usada, embora a reserva possa ter pesado em M02 e V06. Isso aponta para variação do modelo e do juiz, mas não prova. As duas versões não rodaram lado a lado, e esse foi o erro do desenho: comparei com notas de outro momento.
+- **Custo:** US$ 0,35 registrados. Parte do juiz da primeira rodada, até US$ 0,10, ficou sem registro.
+
+### O que deu errado: perdi notas já pagas
+
+O modo Flex ficou indisponível no meio do julgamento, o programa parou e as notas prontas se perderam. Agora cada nota é gravada ao chegar, e repetir o comando paga só o que faltou.

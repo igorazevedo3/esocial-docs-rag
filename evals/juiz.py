@@ -14,7 +14,9 @@ import sys
 import time
 from collections.abc import Awaitable
 from concurrent.futures import ThreadPoolExecutor
+from itertools import repeat
 from pathlib import Path
+from threading import Lock
 from typing import Any
 
 from pydantic import BaseModel
@@ -29,6 +31,7 @@ from evals.gabarito import carregar_tudo
 MODELO = "gpt-6.1-terra"
 PRECO_ENTRADA, PRECO_SAIDA = 1.00, 5.00
 """US$ por milhão de tokens, conferido em 21/12/2026."""
+TRAVA = Lock()
 DESCONTO_FLEX = 0.5
 """O modo Flex é o mesmo modelo, sem pressa, pela metade do preço."""
 EM_PARALELO = 8
@@ -149,6 +152,22 @@ def julgar(caso: dict[str, Any], execucao: dict[str, Any], lidos: list[Trecho]) 
     }
 
 
+def julgar_guardando(
+    chave: str, parcial: Path, caso: dict[str, Any], execucao: dict[str, Any], lidos: list[Trecho]
+) -> dict[str, Any]:
+    """Grava cada nota assim que ela chega. Se o juiz cair no meio, a próxima vez paga só o que faltou."""
+    if parcial.exists():
+        for linha in parcial.read_text("utf-8").splitlines():
+            guardada = json.loads(linha)
+            if guardada["chave"] == chave:
+                nota: dict[str, Any] = guardada["nota"]
+                return nota
+    nota = julgar(caso, execucao, lidos)
+    with TRAVA, parcial.open("a", encoding="utf-8") as aberto:
+        aberto.write(json.dumps({"chave": chave, "nota": nota}, ensure_ascii=False) + "\n")
+    return nota
+
+
 async def fidelidades(pedidos: list[tuple[str, str, list[str]]]) -> list[float | None]:
     """Ragas: quebra a resposta em afirmações e vê quantas os trechos lidos sustentam."""
     if not pedidos:
@@ -220,10 +239,15 @@ def main() -> int:
         for i in respondidas
     ]
     inicio = time.perf_counter()
+    destino = args.pasta / arquivo.name.replace("resposta-", "juiz-")
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    parcial = destino.with_suffix(".parcial")
     with ThreadPoolExecutor(EM_PARALELO + 1) as filas:
         do_ragas = filas.submit(lambda: asyncio.run(fidelidades(pedidos)))
         execucoes = [p["execucao"] for _, p in pares]
-        notas = list(filas.map(julgar, [casos[p["id"]] for _, p in pares], execucoes, lidos))
+        chaves = [f"{config} {p['id']}" for config, p in pares]
+        meus = [casos[p["id"]] for _, p in pares]
+        notas = list(filas.map(julgar_guardando, chaves, repeat(parcial), meus, execucoes, lidos))
         fidelidade = dict(zip(respondidas, do_ragas.result(), strict=True))
     linhas = []
     for linha in dados["linhas"]:
@@ -249,9 +273,8 @@ def main() -> int:
                 print(f"     {(n['avaliacao'] or {}).get('explicacao', 'erro na execução')}")
     custo = sum(n["custo_usd"] for n in notas)
     saida = {"execucao": arquivo.name, "juiz": MODELO, "custo_sem_ragas_usd": custo, "linhas": linhas}
-    destino = args.pasta / arquivo.name.replace("resposta-", "juiz-")
-    destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(saida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    parcial.unlink(missing_ok=True)
     print(f"Notas em {destino}. Custo sem o Ragas: US$ {custo:.2f}. {time.perf_counter() - inicio:.0f}s")
     return 0
 

@@ -1,10 +1,12 @@
 """As regras que transformam o que o juiz viu em nota, sem chamar nenhum modelo."""
 
 import json
+from pathlib import Path
 from typing import Any
 
 import pytest
 
+from evals import juiz
 from evals.conferir import concordancias, julgar_por_fato, sortear
 from evals.juiz import Avaliacao, nota_final
 from evals.relatorio_resposta import vencedora
@@ -102,3 +104,17 @@ def test_uma_pergunta_por_linha_nao_muda_o_conteudo() -> None:
         "linhas": [{"config": "a", "perguntas": [{"id": i, "t": "ação"} for i in range(12)]}],
     }
     assert json.loads(uma_por_linha(saida)) == saida
+
+
+def test_nota_ja_paga_nao_e_pedida_de_novo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    pedidas: list[str] = []
+
+    def falso(caso: dict[str, Any], execucao: dict[str, Any], lidos: list[Any]) -> dict[str, Any]:
+        pedidas.append(caso["id"])
+        return {"certa": True}
+
+    monkeypatch.setattr(juiz, "julgar", falso)
+    for _ in range(2):
+        nota = juiz.julgar_guardando("agentic D01", tmp_path / "x.parcial", {"id": "D01"}, {}, [])
+        assert nota == {"certa": True}
+    assert pedidas == ["D01"]
