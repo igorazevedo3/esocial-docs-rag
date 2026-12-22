@@ -11,6 +11,7 @@ import pytest
 
 from assistente import banco
 from assistente.busca import Buscador, IndiceIncompleto
+from assistente.embeddings import MODELO
 from assistente.indexar import indexar_itens
 from assistente.itens import Linha, montar_itens
 
@@ -99,9 +100,7 @@ def test_indice_incompleto_avisa_em_vez_de_buscar_pela_metade(conexao: banco.Con
         Buscador(conexao, "a", "item", gerar_falso)
     indexar_itens(conexao, manual("a", "A jornada.", "As férias."), gerar_falso)
     conexao.execute("DELETE FROM vetores WHERE trecho_id = (SELECT min(trecho_id) FROM vetores)")
-    incompletos = [
-        c for c in ("item", "tamanho") if banco.sem_vetor(conexao, "a", c, "text-embedding-3-small")
-    ]
+    incompletos = [c for c in ("item", "tamanho") if banco.sem_vetor(conexao, "a", c, MODELO)]
     with pytest.raises(IndiceIncompleto, match="1 trechos"):
         Buscador(conexao, "a", incompletos[0], gerar_falso).buscar("jornada")
 

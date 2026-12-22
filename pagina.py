@@ -158,21 +158,31 @@ def mostrar_diagnostico(execucao: dict[str, Any]) -> None:
     resumo = f"<p><b>Posição do trecho citado:</b> {texto(posicao_do_citado(execucao))}.</p>"
     st.html(f'<div class="r"><h3>Como a resposta foi achada</h3><ol>{lista}</ol>{resumo}</div>')
     todos = quadros(execucao)
+    # Na busca só por sentido, as colunas da BM25 e da fusão não dizem nada.
+    hibrida = any(x.bm25 != "–" for q in todos for x in q.linhas)
+    nomes = ("Trecho", "Vetorial", "BM25", "Fusão", "Modelo") if hibrida else ("Trecho", "Vetorial", "Modelo")
+    titulos = "".join(f"<th>{n}</th>" for n in nomes)
     if todos:
         for aba, quadro in zip(st.tabs([q.nome for q in todos]), todos, strict=True):
             linhas = ""
             for x in quadro.linhas:
                 classe = {"citado": "citado", "não leu": "fora"}.get(x.modelo, "")
-                celulas = (texto(x.origem), x.vetorial, x.bm25, x.fusao, x.modelo)
+                etapas = (x.vetorial, x.bm25, x.fusao) if hibrida else (x.vetorial,)
+                celulas = (texto(x.origem), *etapas, x.modelo)
                 linhas += f'<tr class="{classe}">' + "".join(f"<td>{c}</td>" for c in celulas) + "</tr>"
             aba.html(
                 f'<div class="r"><p class="nota">Consulta: {texto(quadro.consulta)}</p><table><thead><tr>'
-                "<th>Trecho</th><th>Vetorial</th><th>BM25</th><th>Fusão</th><th>Modelo</th></tr></thead>"
+                f"{titulos}</tr></thead>"
                 f"<tbody>{linhas}</tbody></table></div>"
             )
+    explica = (
+        "A fusão (RRF) junta a busca vetorial, por sentido, e a BM25, por palavra. "
+        if hibrida
+        else "A busca vetorial compara sentidos, não palavras. "
+    )
     st.html(
         '<div class="r"><p class="nota">Os números são a posição do trecho em cada etapa. '
-        "A fusão (RRF) junta a busca vetorial, por sentido, e a BM25, por palavra. "
+        f"{explica}"
         "O fundo creme marca o trecho citado.</p>"
         f'<p class="nota">{medidas(execucao)}</p></div>'
     )

@@ -440,3 +440,59 @@ Somando: a versão atual teve 1 grave e 2 leves em 64 respostas, e a correção,
 ### Metas que a configuração atual não atinge
 
 Conferindo a especificação para a onda 7, duas metas estão abaixo no desenvolvimento: recall@5 de 0,80, contra 0,85, desde a onda 3; e correção de 78%, contra 80%, na medição mais recente. O aceite da onda 7 pede metas atendidas, então isso precisa de decisão antes da rodada reservada.
+
+## Onda 6c: a busca
+
+Igor tinha escolhido publicar como estudo de caso e mudou de ideia: melhorar antes de lançar. As reservadas continuam sem uso.
+
+**O que passou batido na onda 3:** com o `text-embedding-3-large`, o corte por item já passava da meta (recall@5 de 0,89 só com a vetorial e 0,87 na híbrida). A regra que escolheu o `3-small` somava os dois cortes, e o corte por tamanho, que não usamos, puxou o `3-large` para baixo.
+
+### Regra escrita antes da comparação
+
+- **Candidatas:** `3-small` e `3-large`, na vetorial e na híbrida, com o corte por item. Cada uma com e sem uma chamada antes da busca, que reescreve a pergunta com as palavras do manual. A reescrita entra como mais duas listas na fusão.
+- **Perguntas:** as 27 antigas que têm fonte e as 10 do dia a dia, 54 fontes.
+- **Escolho** a que põe mais fontes entre as 5 primeiras. Até 2 de diferença é empate, e vence a mais simples: sem reescrita, depois a híbrida, que é a atual, depois o `3-small`. A escolhida precisa atingir recall@5 de 0,85 e MRR de 0,70 nas antigas.
+- A reescrita roda duas vezes, porque o texto dela varia, e vale a pior das duas.
+
+### Resultado: `3-large` na busca vetorial, sem reescrita
+
+| Busca, corte por item | Fontes no top 5, de 54 | recall@5 antigas | MRR antigas | Dia a dia no top 5, de 15 |
+| --- | ---: | ---: | ---: | ---: |
+| `3-small` híbrida (atual) | 35 | 0,80 | 0,71 | 3 |
+| `3-small` híbrida, com reescrita | 41 e 41 | 0,89 e 0,85 | 0,76 e 0,80 | 6 e 7 |
+| `3-small` vetorial | 38 | 0,83 | 0,65 | 6 |
+| `3-small` vetorial, com reescrita | 38 e 41 | 0,74 e 0,83 | 0,69 e 0,73 | 8 e 8 |
+| `3-large` híbrida | 37 | 0,87 | 0,78 | 3 |
+| `3-large` híbrida, com reescrita | 42 e 43 | 0,89 e 0,93 | 0,75 e 0,81 | 7 e 7 |
+| **`3-large` vetorial** | **40** | **0,89** | **0,77** | 5 |
+| `3-large` vetorial, com reescrita | 43 e 40 | 0,93 e 0,85 | 0,81 e 0,81 | 7 e 7 |
+
+- **Escolhida pela regra:** `3-large` vetorial. Fica a 2 fontes da melhor (42 na pior rodada), então é empate, e não paga outra chamada nem os 2,5 s da reescrita. As duas metas da busca são atingidas.
+- **A BM25 atrapalha as perguntas do dia a dia:** quem não usa a palavra do manual recebe trechos de outro assunto.
+- **O dia a dia continua fraco na primeira busca,** com 5 de 15 fontes. Quem precisa resolver o resto é a segunda busca.
+- **Custo:** cerca de US$ 0,01.
+
+### Regra escrita antes da medição das respostas
+
+- **O que mede:** uma versão só, com a busca nova (`3-large` vetorial) e a busca extra que pede uma parte pelo nome. A busca extra é a correção não adotada na onda 6b. Volta com regra nova, autorizada por Igor.
+- **Rodadas:** duas, com as 32 perguntas antigas e as 10 do dia a dia, sem o Ragas.
+- **Entra só se,** somando as duas rodadas: as antigas tiverem ao menos 52 certas em 64; as do dia a dia, ao menos 16 em 20; nenhuma citação grave em nenhuma das 84 respostas; e no máximo 4 leves nas 64 antigas. Igor confirma as suspeitas.
+- **É a última medição da onda.** Teto de US$ 0,45.
+
+### Resultado: a versão nova entra
+
+| Regra, soma das duas rodadas | Mínimo | Resultado |
+| --- | ---: | ---: |
+| 32 antigas, certas | 52 de 64 | 55 (28 e 27) |
+| 10 do dia a dia, certas | 16 de 20 | 19 (9 e 10) |
+| Citações graves, nas 84 respostas | 0 | 0 |
+| Citações leves, nas 64 antigas | até 4 | 1 |
+
+O juiz apontou 4 suspeitas, e Igor conferiu todas, sabendo o motivo do juiz: C04, C01 e N01 são leves, e V01 foi descartada.
+
+- **Decidido:** `agentic-conferido` usa a busca vetorial com o `3-large` e a busca extra por parte do evento. Continua sendo o padrão.
+- **O que ainda erra:** M01, M02 e T06 falharam nas duas rodadas, por omitir um dos fatos pedidos. F03 falhou em uma, sem deixar de mandar enviar o S-2206.
+- **Limite:** as perguntas são as mesmas usadas para escolher a busca. Só as reservadas dizem se o ganho vale fora delas.
+- **As configurações `melhor-busca` e `agentic` também passaram a usar o `3-large`,** porque o modelo é um só no código. Para repetir os números antigos, use o commit anotado em cada resultado.
+- **Os exemplos gravados da página ainda são da busca anterior.** Serão gravados de novo na onda 7.
+- **Custo:** US$ 0,29 na medição e cerca de US$ 0,01 na comparação de buscas. O Flex caiu no meio, e as notas já pagas foram reaproveitadas.
