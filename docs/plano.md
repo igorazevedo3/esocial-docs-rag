@@ -145,9 +145,9 @@ Fora do plano original. Atinge a meta da busca e melhora as perguntas do dia a d
 
 **Aceite**
 
-- [ ] Configuração congelada em commit antes da rodada reservada.
-- [ ] Metas e travas atendidas.
-- [ ] Todo número do README aponta para um resultado salvo.
+- [x] Configuração congelada em commit antes da rodada reservada.
+- [ ] Metas e travas atendidas. **Não foram:** três metas ficaram abaixo e a trava de citação foi acionada. O projeto sai como estudo de caso.
+- [x] Todo número do README aponta para um resultado salvo.
 - [x] Fonte, licença do manual e autoria com IA declaradas.
 
 ## Onda 8: pergunta ao vivo

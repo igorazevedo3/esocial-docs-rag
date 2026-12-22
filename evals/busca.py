@@ -3,6 +3,7 @@
 Uso:
   uv run --env-file .env python -m evals.busca embeddings   # 3-small x 3-large
   uv run --env-file .env python -m evals.busca matriz       # as 10 linhas, com o embedding escolhido
+  uv run --env-file .env python -m evals.busca atual        # só a busca que o assistente usa
 """
 
 import argparse
@@ -23,9 +24,10 @@ import tiktoken
 
 from assistente import banco
 from assistente.busca import Buscador
-from assistente.embeddings import gerar
+from assistente.embeddings import MODELO, gerar
 from assistente.rerank import RERANKERS, THREADS, Reordenador
-from evals.gabarito import carregar
+from assistente.responder import CONFIGS, PADRAO
+from evals.gabarito import carregar, carregar_reservadas
 from evals.metricas import cabem, culpada, percentil, recall, rr
 
 PASTA = Path("evals/resultados")
@@ -147,8 +149,8 @@ def resumir(perguntas: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def rodar(configs: list[Config], etapa: str, pasta: Path = PASTA) -> Path:
-    casos = [c for c in carregar() if c.get("fontes")]
+def rodar(configs: list[Config], etapa: str, pasta: Path = PASTA, reservadas: Path | None = None) -> Path:
+    casos = [c for c in (carregar_reservadas(reservadas) if reservadas else carregar()) if c.get("fontes")]
     embeddings = Embeddings()
     linhas = []
     with banco.conectar() as conexao:
@@ -221,7 +223,8 @@ def escolher_embedding(arquivo: Path) -> str:
 
 def main() -> int:
     opcoes = argparse.ArgumentParser(prog="python -m evals.busca")
-    opcoes.add_argument("etapa", choices=["embeddings", "matriz"])
+    opcoes.add_argument("etapa", choices=["embeddings", "matriz", "atual"])
+    opcoes.add_argument("--reservadas", type=Path, help="só na etapa atual: mede as perguntas deste arquivo")
     opcoes.add_argument(
         "--modelo", choices=PRECO, help="só na matriz. Padrão: o escolhido na etapa embeddings"
     )
@@ -235,6 +238,10 @@ def main() -> int:
         ]
         arquivo = rodar(configs, "embeddings", args.pasta)
         print(f"Embedding escolhido: {escolher_embedding(arquivo)}")
+    elif args.etapa == "atual":
+        padrao = CONFIGS[PADRAO]
+        config = Config(padrao.chunking, padrao.modo, MODELO)
+        arquivo = rodar([config], "atual", args.pasta, args.reservadas)
     else:
         modelo = args.modelo or escolher_embedding(ultimo("embeddings"))
         configs = [

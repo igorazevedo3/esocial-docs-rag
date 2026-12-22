@@ -8,7 +8,7 @@ O resumo está no [README](../README.pt.md). Aqui ficam as perguntas, os número
 | --- | ---: | --- |
 | [Desenvolvimento](gabarito/desenvolvimento.yaml) | 32, sendo 5 sem resposta no manual | Comparar versões |
 | [Dia a dia](gabarito/dia-a-dia.yaml) | 10 | Perguntas como o RH fala, sem citar o evento |
-| Reservadas | 16 | Só rodam no lançamento, 3 vezes cada. Ficam fora do repositório até lá |
+| [Reservadas](gabarito/reservado.yaml) | 16, sendo 3 sem resposta no manual | A prova final, 3 vezes cada. Ficaram fora do repositório até rodar, em 22/12/2026 |
 
 Cada pergunta traz a fonte no manual e os fatos que a resposta precisa ter. Os arquivos foram congelados com um código de conferência (hash) antes de medir.
 
@@ -20,7 +20,7 @@ Cada pergunta traz a fonte no manual e os fatos que a resposta precisa ter. Os a
 
 ## Resultados da busca
 
-Com as 27 perguntas de desenvolvimento que têm fonte, a busca atual põe 35 de 39 fontes entre os 5 primeiros trechos (recall@5 de 0,89, MRR de 0,77). Usa só a busca por sentido, com o `text-embedding-3-large`. A escolhida na onda 3, híbrida com o `3-small`, ficava em 32 (0,80 e 0,71). Nas perguntas do dia a dia, a primeira busca ainda acha só 5 de 15 fontes, e a busca extra resolve a maior parte do resto. Veja o [relatório completo](../docs/relatorios/onda-3-busca.md), com as 10 configurações. As 16 perguntas reservadas só rodam no lançamento.
+Com as 27 perguntas de desenvolvimento que têm fonte, a busca atual põe 35 de 39 fontes entre os 5 primeiros trechos (recall@5 de 0,89, MRR de 0,77). Usa só a busca por sentido, com o `text-embedding-3-large`. A escolhida na onda 3, híbrida com o `3-small`, ficava em 32 (0,80 e 0,71). Nas perguntas do dia a dia, a primeira busca ainda acha só 5 de 15 fontes, e a busca extra resolve a maior parte do resto. Veja o [relatório completo](../docs/relatorios/onda-3-busca.md), com as 10 configurações. Nas reservadas, a busca pôs 16 de 19 fontes entre as 5 primeiras (0,85 arredondado, abaixo da meta por uma fração, e MRR de 0,68).
 
 Para repetir a medição, com os rerankers locais (modo completo):
 
@@ -43,7 +43,7 @@ Nas 32 perguntas de desenvolvimento, com um modelo mais forte dando as notas:
 
 As três recusaram as 5 perguntas que o manual não responde. O que estes números não dizem:
 
-- **As instruções foram ajustadas olhando estas perguntas.** As 16 reservadas só rodam no lançamento, e o resultado pode ser menor.
+- **As instruções foram ajustadas olhando estas perguntas.** Nas 16 reservadas, o resultado foi menor.
 - **O juiz passou na terceira conferência humana, às cegas:** 11, 10 e 15 de 15, com mínimo de 13. O juiz foi corrigido depois da primeira, e a tela, depois das duas primeiras.
 - **Nas três, uma pessoa confirmou ao menos uma citação que não sustenta a afirmação.** Isso bloqueia o lançamento.
 
@@ -65,15 +65,15 @@ O preço é mais tempo e, na segunda rodada, mais recusas indevidas do que a met
 | Onda 6b | 50 de 64 (78%) | 7 de 10, uma rodada | 0 de 54 | 1 grave e 2 leves | US$ 0,0012 |
 | **Atual** | **55 de 64 (86%)** | **19 de 20** | 0 de 54 | **1 leve** | US$ 0,0014 |
 
-Nas do dia a dia, a atual teve mais 2 leves. Leve é a que não levaria a pessoa a fazer algo errado. As duas versões foram medidas em horas diferentes, e os números variam alguns pontos entre rodadas. A fidelidade desta versão ainda não foi medida.
+Nas do dia a dia, a atual teve mais 2 leves. Leve é a que não levaria a pessoa a fazer algo errado. As duas versões foram medidas em horas diferentes, e os números variam alguns pontos entre rodadas. A fidelidade desta versão, medida na primeira rodada com as 42 perguntas, é de 0,95.
 
-O lançamento segue bloqueado até a rodada reservada, com a [regra da trava](../docs/especificacao.md#travas).
+**Na prova final, com as reservadas, o assistente não atingiu a meta.** Acertou 38 de 48, com 2 citações graves. A tabela está no [README](../README.pt.md#a-prova-final), e os dados, em [onda-7](resultados/onda-7).
 
 Veja os relatórios da [onda 5](../docs/relatorios/onda-5-resposta.md) e da [onda 5b](../docs/relatorios/onda-5b-citacoes.md), e os dados das ondas [6b](resultados/onda-6b) e [6c](resultados/onda-6c). Para repetir:
 
 ```bash
 uv run --env-file .env python -m evals.resposta --configs agentic-conferido
-uv run --env-file .env --group juiz python -m evals.juiz    # cerca de US$ 0,09 com --sem-ragas. O Ragas gasta à parte
+uv run --env-file .env --group juiz python -m evals.juiz    # cerca de US$ 0,09 com --sem-ragas. O Ragas gasta mais, e o valor fica registrado
 uv run python -m evals.conferir                             # a conferência às cegas
 uv run python -m evals.relatorio_resposta
 ```
