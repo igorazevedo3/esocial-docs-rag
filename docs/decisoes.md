@@ -417,3 +417,26 @@ Igor autorizou mais US$ 0,45 para refazer a comparação. **É uma segunda chanc
 - **A pergunta de férias ainda falha às vezes,** em 1 de 2 rodadas com a correção.
 - **A trava está mais longe do que parecia.** São 4 suspeitas em 64 respostas em cada versão, ainda não conferidas por Igor, e não 1 em 64.
 - **Custo:** US$ 0,30, dentro dos US$ 0,45 autorizados.
+
+### Decisões de Igor, em entrevista
+
+Igor conferiu as 8 suspeitas, sabendo o motivo do juiz e de qual versão vinha parte delas. Não foi às cegas.
+
+| Suspeita | Versão | Decisão |
+| --- | --- | --- |
+| F03, código 4: disse que os trechos não permitiam concluir que faltava enviar algo | Atual | **Grave** |
+| T05, `{perRef}`: regra de um caso apresentada como geral | Atual (2 vezes) e correção (1) | Leve |
+| V05, campo renomeado, com as duas versões citadas | Atual | Descartada |
+| V05, campo renomeado, sem citar a versão antiga | Correção | Leve |
+| D06, prazo sem as ressalvas | Correção | Leve |
+| V01, comparação citada na afirmação anterior | Correção | Descartada |
+
+Somando: a versão atual teve 1 grave e 2 leves em 64 respostas, e a correção, 3 leves e nenhuma grave.
+
+- **A correção não foi adotada.** Igor preferiu manter a regra escrita antes de medir a abrir uma exceção, que eu tinha recomendado. As falhas do dia a dia ficam declaradas no README. O código está no commit `afae528`.
+- **A trava de citação mudou:** uma grave bloqueia, e as leves bloqueiam se passarem de 3 em 48. A mudança foi depois dos resultados de desenvolvimento e antes da rodada reservada.
+- **O que isso dá:** no ritmo atual, a chance de passar nessa trava é de uns 44%. É uma conta com poucos casos.
+
+### Metas que a configuração atual não atinge
+
+Conferindo a especificação para a onda 7, duas metas estão abaixo no desenvolvimento: recall@5 de 0,80, contra 0,85, desde a onda 3; e correção de 78%, contra 80%, na medição mais recente. O aceite da onda 7 pede metas atendidas, então isso precisa de decisão antes da rodada reservada.

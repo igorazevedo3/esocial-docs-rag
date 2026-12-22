@@ -132,10 +132,14 @@ As metas de recall e MRR são apostas razoáveis, sem medição prévia. Confian
 Na rodada reservada, cada pergunta roda 3 vezes, 48 execuções no total. **Um único caso destes bloqueia a publicação:**
 
 1. Inventar resposta para uma pergunta sem resposta.
-2. Citar trecho que não sustenta a afirmação.
+2. Citar trecho que não sustenta a afirmação, quando seguir a resposta levaria a pessoa a fazer algo errado (grave).
 3. Apresentar regra da versão ou da data errada como válida.
 
-O juiz aponta os casos suspeitos, e Igor confirma antes de a trava valer.
+**Também bloqueia:** mais de 3 respostas, das 48, com citação que não sustenta a afirmação sem levar a erro (leve). As leves são contadas e publicadas.
+
+O juiz aponta os casos suspeitos, e Igor confirma e diz se é grave ou leve antes de a trava valer.
+
+**Mudança de 22/12/2026, na onda 6b.** Antes, uma única citação leve também bloqueava. Igor mudou a regra depois de ver os resultados de desenvolvimento e antes de qualquer execução das reservadas.
 
 **Se bloquear:** o problema é corrigido, e as reservadas usadas passam para o grupo de desenvolvimento. O lançamento exige perguntas reservadas novas. O README conta o que aconteceu. As metas não são ajustadas depois do resultado.
 

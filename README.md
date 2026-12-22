@@ -77,9 +77,15 @@ Por isso, o `agentic` ganhou a conferência de sustentação, que é o padrão a
 | Agentic | 27 e 27 | 3 e 4 | 1 e 0 | US$ 0,00035 e 0,00034 |
 | **Agentic com conferência** | 27 e 26 | **1 e 0** | 1 e 4 | US$ 0,00089 e 0,00102 |
 
-O preço é mais tempo e, na segunda rodada, mais recusas indevidas do que a meta de 10%. A suspeita que sobrou foi confirmada por uma pessoa, com gravidade baixa. Por isso, o lançamento segue bloqueado.
+O preço é mais tempo e, na segunda rodada, mais recusas indevidas do que a meta de 10%. A suspeita que sobrou foi confirmada por uma pessoa, com gravidade baixa.
 
-Veja os relatórios da [onda 5](docs/relatorios/onda-5-resposta.md) e da [onda 5b](docs/relatorios/onda-5b-citacoes.md). Para repetir:
+**Medido de novo na onda 6b, com o código atual,** em duas rodadas das mesmas 32 perguntas: 24 e 26 certas (78%, abaixo da meta de 80%), nenhuma recusa indevida e 4 suspeitas de citação. Uma pessoa confirmou 3 delas, sendo 1 grave: a resposta deixava de avisar de um envio obrigatório. Sem mudança que explique a queda, os números variam alguns pontos de uma rodada para outra.
+
+**Com as palavras do dia a dia, ele falha mais.** Em 10 perguntas escritas como o RH fala, sem citar o evento, acertou 7. Exemplo de falha: o prazo para informar as férias. Uma correção foi testada e não passou na regra definida antes da medição. Por isso, não foi adotada.
+
+O lançamento segue bloqueado até a rodada reservada, com a [regra da trava](docs/especificacao.md#travas).
+
+Veja os relatórios da [onda 5](docs/relatorios/onda-5-resposta.md) e da [onda 5b](docs/relatorios/onda-5b-citacoes.md), e os [dados da onda 6b](evals/resultados/onda-6b). Para repetir:
 
 ```bash
 uv run --env-file .env python -m evals.resposta
