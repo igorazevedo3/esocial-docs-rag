@@ -67,10 +67,18 @@ def _mostrar_execucao(execucao: Execucao, diagnostico: bool) -> None:
             )
     if diagnostico:
         print("\n--- Diagnóstico")
-        _mostrar_busca((execucao.resultados or [])[:5])
-        for i, problemas in enumerate(execucao.problemas or [], 1):
+        for busca in execucao.buscas:
+            print(f"Busca na versão {busca.versao}: {busca.consulta}")
+            _mostrar_busca(busca.resultados[:5])
+            lidos = ", ".join(f"{t.origens[0].secao} {t.origens[0].item}" for t in busca.lidos)
+            print(f"Lidos pelo modelo: {lidos or 'nenhum trecho novo'}")
+            if execucao.decisao and busca is execucao.buscas[-1] and execucao.decisao.basta:
+                print("O que achou basta: sim")
+        if execucao.decisao and not execucao.decisao.basta:
+            print(f"A primeira busca não bastou. Faltava: {execucao.decisao.falta}")
+        for i, problemas in enumerate(execucao.problemas, 1):
             print(f"Tentativa {i}: " + ("citações conferidas" if not problemas else " | ".join(problemas)))
-    chamadas = execucao.chamadas or []
+    chamadas = execucao.chamadas
     print(
         f"\n{len(chamadas)} chamada(s) ao modelo · {sum(c.entrada for c in chamadas)} tokens de entrada "
         f"e {sum(c.saida for c in chamadas)} de saída · "
