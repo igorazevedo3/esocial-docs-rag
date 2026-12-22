@@ -496,3 +496,17 @@ O juiz apontou 4 suspeitas, e Igor conferiu todas, sabendo o motivo do juiz: C04
 - **As configurações `melhor-busca` e `agentic` também passaram a usar o `3-large`,** porque o modelo é um só no código. Para repetir os números antigos, use o commit anotado em cada resultado.
 - **Os exemplos gravados da página ainda são da busca anterior.** Serão gravados de novo na onda 7.
 - **Custo:** US$ 0,29 na medição e cerca de US$ 0,01 na comparação de buscas. O Flex caiu no meio, e as notas já pagas foram reaproveitadas.
+
+## Onda 7: lançamento
+
+### Parte 1, sem gasto: página pública e README
+
+| Decidi | Em vez de | Por quê |
+| --- | --- | --- |
+| Exemplos da página tirados da primeira rodada da onda 6c, sem edição | Gravar de novo | Já estavam pagos e julgados: os cinco estão certos e sem suspeita. São exemplos escolhidos, não uma amostra. |
+| Trocar a pergunta do acidente pela do gabarito e incluir a do exame médico | Manter os quatro antigos | Vêm da mesma rodada, e a do exame usa palavras de RH. |
+| Sem chave, o campo de pergunta fica desligado e explica por quê | Deixar perguntar e mostrar o erro da chave | É o que um visitante vê na página pública até a onda 8. |
+| README em inglês e em português, no modelo do Metric Investigator | Um só, com as medições inteiras | O resumo cabe em uma leitura. O detalhe foi para `evals/README.md`. |
+| Licença MIT só para o código | Uma licença para tudo | O manual é CC BY-ND 3.0 e não está no repositório. |
+
+Igor confirmou a pergunta ao vivo (onda 8), com 5 perguntas por visitante e 50 no total, por dia.

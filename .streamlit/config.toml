@@ -1,6 +1,5 @@
 [browser]
 gatherUsageStats = false
-serverAddress = "localhost"
 
 [client]
 toolbarMode = "minimal"

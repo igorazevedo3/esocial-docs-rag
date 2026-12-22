@@ -1,5 +1,6 @@
 """Terminal, API e página mostram o mesmo registro. Nada aqui usa a internet, a chave ou o banco."""
 
+import copy
 import time
 from collections.abc import Callable
 from typing import Any
@@ -76,7 +77,8 @@ def test_diagnostico_traz_a_posicao_em_cada_etapa() -> None:
     primeira = quadros(execucao)[0]
     [citada] = [x for x in primeira.linhas if x.modelo == "citado"]
     gravado = next(t for t in execucao["buscas"][0]["trechos"] if citada.origem in t["origens"])
-    esperado = tuple(f"{gravado[e]}º" for e in ("vetorial", "bm25", "fusao"))
+    # A busca atual é só por sentido. Sem posição na BM25, aparece um traço.
+    esperado = tuple(f"{gravado[e]}º" if gravado[e] else "–" for e in ("vetorial", "bm25", "fusao"))
     assert (citada.vetorial, citada.bm25, citada.fusao) == esperado
     assert f"1ª busca, {citada.fusao}" in posicao_do_citado(execucao)
     assert passos(execucao)[0] == "Buscou na versão 13.2026."
@@ -84,9 +86,19 @@ def test_diagnostico_traz_a_posicao_em_cada_etapa() -> None:
 
 def test_diagnostico_so_aparece_no_modo_tecnico() -> None:
     aberta = pagina()
-    assert "BM25" not in tela(aberta)
+    assert "Vetorial" not in tela(aberta)
     aberta.toggle(key="tecnico").set_value(True).run()
-    assert "BM25" in tela(aberta) and "Posição do trecho citado" in tela(aberta)
+    assert "Vetorial" in tela(aberta) and "Posição do trecho citado" in tela(aberta)
+    assert "BM25" not in tela(aberta)
+
+
+def test_diagnostico_mostra_bm25_e_fusao_quando_a_busca_e_hibrida(monkeypatch: pytest.MonkeyPatch) -> None:
+    gravada = copy.deepcopy(exemplos.carregar()["acidente"])
+    gravada["buscas"][0]["trechos"][0]["bm25"] = 3
+    monkeypatch.setattr(exemplos, "carregar", lambda: {"acidente": gravada})
+    aberta = pagina()
+    aberta.toggle(key="tecnico").set_value(True).run()
+    assert "BM25" in tela(aberta) and "Fusão" in tela(aberta)
 
 
 # --- API
@@ -135,19 +147,34 @@ def test_pagina_responde_e_escapa_o_que_recebe(monkeypatch: pytest.MonkeyPatch) 
     execucao = {**exemplos.carregar()["acidente"]}
     afirmacao = {**execucao["resposta"]["afirmacoes"][0], "ressalva": "falta <b>isto</b>"}
     execucao["resposta"] = {**execucao["resposta"], "afirmacoes": [afirmacao]}
+    monkeypatch.setenv("OPENAI_API_KEY", "falsa")
     monkeypatch.setattr(servico, "responder", falso(lambda: execucao))
     aberta = pagina()
+    assert not aberta.chat_input[0].disabled
     aberta.chat_input[0].set_value("<script>oi</script>").run()
     visto = tela(terminar(aberta))
     assert "&lt;script&gt;oi" in visto and "<script>oi" not in visto
     assert "pode faltar uma condição" in visto and "falta &lt;b&gt;isto" in visto
 
 
-def test_pagina_mostra_o_que_falta_e_mantem_os_exemplos(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_pagina_sem_chave_desliga_a_pergunta_e_mantem_os_exemplos(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     aberta = pagina()
+    assert aberta.chat_input[0].disabled
+    assert "rode o projeto no seu computador" in " ".join(c.value for c in aberta.caption)
+    aberta.button(key="sugestao-multa").click().run()
+    assert "Não encontrei no manual" in tela(aberta)
+
+
+def test_pagina_mostra_o_que_falta_e_mantem_os_exemplos(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fora_do_ar() -> dict[str, Any]:
+        raise servico.Indisponivel("Não consegui falar com o banco.")
+
+    monkeypatch.setenv("OPENAI_API_KEY", "falsa")
+    monkeypatch.setattr(servico, "responder", falso(fora_do_ar))
+    aberta = pagina()
     aberta.chat_input[0].set_value("Qual é o prazo?").run()
-    assert "Falta a OPENAI_API_KEY" in tela(terminar(aberta))
+    assert "Não consegui falar com o banco. Os exemplos continuam abrindo." in tela(terminar(aberta))
     aberta.button(key="sugestao-multa").click().run()
     assert "Não encontrei no manual" in tela(aberta)
 

@@ -4,6 +4,7 @@ O Streamlit roda este arquivo de novo a cada clique. O que precisa durar fica em
 """
 
 import logging
+import os
 import re
 import threading
 import time
@@ -25,6 +26,7 @@ ETAPAS = {
     "sustentar": "Conferindo as frases citadas…",
 }
 PROCURANDO = "Procurando no manual…"
+COMO_RODAR = "https://github.com/igorazevedo3/esocial-docs-rag/blob/main/README.pt.md#rode-na-sua-máquina"
 SITUACOES = {
     "respondida": "O manual responde",
     "nao_encontrada": "Não encontrei no manual",
@@ -261,6 +263,7 @@ if "mensagens" not in st.session_state:
     abrir_exemplo("acidente")
 mensagens: list[dict[str, Any]] = st.session_state.mensagens
 ocupada = any("trabalho" in m for m in mensagens)
+ao_vivo = bool(os.environ.get("OPENAI_API_KEY"))
 
 with st.container(key="topo", horizontal=True, vertical_alignment="center"):
     st.html(
@@ -272,7 +275,7 @@ with st.container(key="topo", horizontal=True, vertical_alignment="center"):
 
 # O campo vem antes das mensagens no código para continuar na tela enquanto a resposta não chega.
 with st.bottom:
-    if tecnico:
+    if tecnico and ao_vivo:
         st.selectbox(
             "Versão do manual",
             list(FONTES),
@@ -282,14 +285,17 @@ with st.bottom:
             label_visibility="collapsed",
         )
     st.chat_input(
-        "Escreva sua pergunta",
+        "Escreva sua pergunta" if ao_vivo else "Só exemplos, por enquanto",
         key="pergunta",
         on_submit=enviar,
         max_chars=MAXIMO_DE_LETRAS,
-        disabled=ocupada,
+        disabled=ocupada or not ao_vivo,
     )
     custo = " Usa a sua chave da OpenAI, cerca de US$ 0,001 por pergunta." if tecnico else ""
-    st.caption(f"Escreva a pergunta completa: o assistente não usa as anteriores.{custo}")
+    if ao_vivo:
+        st.caption(f"Escreva a pergunta completa: o assistente não usa as anteriores.{custo}")
+    else:
+        st.caption(f"Fazer a sua pergunta aqui ainda não dá. Se você programa, [rode o projeto no seu computador]({COMO_RODAR}).")
 
 conversa, sugestoes = st.container(), st.container()
 with sugestoes:

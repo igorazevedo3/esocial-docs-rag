@@ -1,5 +1,5 @@
 {
- "data": "2026-12-22T19:15:05+00:00",
+ "data": "2026-12-22T21:01:22+00:00",
  "pergunta": "Qual é o valor da multa por enviar a comunicação de acidente fora do prazo?",
  "config": "agentic-conferido",
  "resposta": {
@@ -18,15 +18,15 @@
    "consulta": "Qual é o valor da multa por enviar a comunicação de acidente fora do prazo?",
    "lidos": [
     "9eef66f0d1ceedaa5884",
-    "f857ee750c1803be5ecf",
     "9744e667e5585398fd92",
-    "d35141d426357294008f",
-    "9b55344a0df5bff685ad",
-    "41729be8d2206e9cdfc4",
-    "0f9d08010221c9a8d140",
-    "767da3f7ac235f5bad93",
-    "c9da5384c2efd1d13941",
-    "6b45f214b204e5f2888f"
+    "ed4f8073e2f242a80be9",
+    "07842007d8c726f5ef20",
+    "ca5226c925b4ee550e92",
+    "30d877f87457a6d64a74",
+    "f1f5b5441551de607c75",
+    "7ef96cf7bd039bba0336",
+    "2458500aa1bddd296daa",
+    "41729be8d2206e9cdfc4"
    ],
    "trechos": [
     {
@@ -35,19 +35,9 @@
       "S-2210 Prazo de envio (p. 247)"
      ],
      "vetorial": 1,
-     "bm25": 1,
+     "bm25": null,
      "fusao": 1,
      "final": 1
-    },
-    {
-     "id": "f857ee750c1803be5ecf",
-     "origens": [
-      "S-2210 1.2 (p. 247)"
-     ],
-     "vetorial": 7,
-     "bm25": 7,
-     "fusao": 2,
-     "final": 2
     },
     {
      "id": "9744e667e5585398fd92",
@@ -55,177 +45,187 @@
       "S-2230 Prazo de envio (p. 256)"
      ],
      "vetorial": 2,
-     "bm25": 13,
+     "bm25": null,
+     "fusao": 2,
+     "final": 2
+    },
+    {
+     "id": "ed4f8073e2f242a80be9",
+     "origens": [
+      "S-2240 Prazo de envio (p. 272)"
+     ],
+     "vetorial": 3,
+     "bm25": null,
      "fusao": 3,
      "final": 3
     },
     {
-     "id": "d35141d426357294008f",
+     "id": "07842007d8c726f5ef20",
      "origens": [
-      "S-2210 7.1 (p. 249)"
+      "S-2206 Prazo de envio (p. 238)"
      ],
-     "vetorial": 13,
-     "bm25": 4,
+     "vetorial": 4,
+     "bm25": null,
      "fusao": 4,
      "final": 4
     },
     {
-     "id": "9b55344a0df5bff685ad",
+     "id": "ca5226c925b4ee550e92",
      "origens": [
-      "S-2210 1.1 (p. 247)"
+      "S-2221 Prazo de envio (p. 255)"
      ],
-     "vetorial": 16,
-     "bm25": 9,
+     "vetorial": 5,
+     "bm25": null,
      "fusao": 5,
      "final": 5
-    },
-    {
-     "id": "41729be8d2206e9cdfc4",
-     "origens": [
-      "S-2210 1.10 (p. 248)"
-     ],
-     "vetorial": 11,
-     "bm25": 16,
-     "fusao": 6,
-     "final": 6
-    },
-    {
-     "id": "0f9d08010221c9a8d140",
-     "origens": [
-      "S-2210 1.5 (p. 248)"
-     ],
-     "vetorial": 17,
-     "bm25": 11,
-     "fusao": 7,
-     "final": 7
-    },
-    {
-     "id": "767da3f7ac235f5bad93",
-     "origens": [
-      "S-2210 Pré-requisitos (p. 247)"
-     ],
-     "vetorial": 24,
-     "bm25": 8,
-     "fusao": 8,
-     "final": 8
-    },
-    {
-     "id": "c9da5384c2efd1d13941",
-     "origens": [
-      "S-2299 1.7 (p. 285)"
-     ],
-     "vetorial": 3,
-     "bm25": 36,
-     "fusao": 9,
-     "final": 9
-    },
-    {
-     "id": "6b45f214b204e5f2888f",
-     "origens": [
-      "S-2299 Prazo de envio (p. 283)"
-     ],
-     "vetorial": 6,
-     "bm25": 47,
-     "fusao": 10,
-     "final": 10
-    },
-    {
-     "id": "6734397b4ce195912328",
-     "origens": [
-      "S-2210 7.2 (p. 250)"
-     ],
-     "vetorial": 31,
-     "bm25": 15,
-     "fusao": 11,
-     "final": 11
     },
     {
      "id": "30d877f87457a6d64a74",
      "origens": [
       "S-2210 Quem está obrigado (p. 247)"
      ],
-     "vetorial": 23,
-     "bm25": 22,
+     "vetorial": 6,
+     "bm25": null,
+     "fusao": 6,
+     "final": 6
+    },
+    {
+     "id": "f1f5b5441551de607c75",
+     "origens": [
+      "S-1070 Prazo de envio (p. 121)"
+     ],
+     "vetorial": 7,
+     "bm25": null,
+     "fusao": 7,
+     "final": 7
+    },
+    {
+     "id": "7ef96cf7bd039bba0336",
+     "origens": [
+      "S-2501 Prazo de envio (p. 369)"
+     ],
+     "vetorial": 8,
+     "bm25": null,
+     "fusao": 8,
+     "final": 8
+    },
+    {
+     "id": "2458500aa1bddd296daa",
+     "origens": [
+      "S-2500 (Justiça Comum) Prazo de envio (p. 362)"
+     ],
+     "vetorial": 9,
+     "bm25": null,
+     "fusao": 9,
+     "final": 9
+    },
+    {
+     "id": "41729be8d2206e9cdfc4",
+     "origens": [
+      "S-2210 1.10 (p. 248)"
+     ],
+     "vetorial": 10,
+     "bm25": null,
+     "fusao": 10,
+     "final": 10
+    },
+    {
+     "id": "f857ee750c1803be5ecf",
+     "origens": [
+      "S-2210 1.2 (p. 247)"
+     ],
+     "vetorial": 11,
+     "bm25": null,
+     "fusao": 11,
+     "final": 11
+    },
+    {
+     "id": "9a8ac65cc794b266e21b",
+     "origens": [
+      "S-2220 Prazo de envio (p. 252)"
+     ],
+     "vetorial": 12,
+     "bm25": null,
      "fusao": 12,
      "final": 12
     },
     {
-     "id": "3221ba881c29d7e812ec",
+     "id": "470fe39676d963eea457",
      "origens": [
-      "S-2210 1.3 (p. 247)"
+      "S-2205 Prazo de envio (p. 237)"
      ],
-     "vetorial": 15,
-     "bm25": 35,
+     "vetorial": 13,
+     "bm25": null,
      "fusao": 13,
      "final": 13
     },
     {
-     "id": "7523f329e1effbb20e13",
+     "id": "767da3f7ac235f5bad93",
      "origens": [
-      "S-2210 4.1 (p. 249)"
+      "S-2210 Pré-requisitos (p. 247)"
      ],
-     "vetorial": 34,
-     "bm25": 21,
+     "vetorial": 14,
+     "bm25": null,
      "fusao": 14,
      "final": 14
     },
     {
-     "id": "f407d7511a594c0a8ff4",
+     "id": "df748b2b194513a5b402",
      "origens": [
-      "S-8299 Prazo de envio (p. 427)"
+      "S-2500 (Justiça Comum) 1.7 (p. 363)"
      ],
-     "vetorial": 12,
-     "bm25": 50,
+     "vetorial": 15,
+     "bm25": null,
      "fusao": 15,
      "final": 15
     },
     {
-     "id": "55b3a70414bf6f1768dc",
+     "id": "d35141d426357294008f",
      "origens": [
-      "S-2210 6.1 (p. 249)"
+      "S-2210 7.1 (p. 249)"
      ],
-     "vetorial": 48,
-     "bm25": 14,
+     "vetorial": 16,
+     "bm25": null,
      "fusao": 16,
      "final": 16
     },
     {
-     "id": "6f309634cfec9bf9b82f",
+     "id": "2d6729c8178ab5842f8a",
      "origens": [
-      "S-2210 5.1 (p. 249)"
+      "S-2210 Conceito (p. 247)"
      ],
-     "vetorial": 44,
-     "bm25": 17,
+     "vetorial": 17,
+     "bm25": null,
      "fusao": 17,
      "final": 17
     },
     {
-     "id": "5402f5a2417246068085",
+     "id": "75b4902d6340060a4eed",
      "origens": [
-      "S-2210 1.7 (p. 248)"
+      "S-2210 11.1 (p. 250)"
      ],
-     "vetorial": 30,
-     "bm25": 34,
+     "vetorial": 18,
+     "bm25": null,
      "fusao": 18,
      "final": 18
     },
     {
-     "id": "e168c9d1dc59351ef4e1",
+     "id": "8694c9804f6c9cf2037f",
      "origens": [
-      "S-2210 1.4 (p. 248)"
+      "S-2500 (Justiça do Trabalho, CCP ou Ninter) Prazo de envio (p. 328)"
      ],
-     "vetorial": 33,
-     "bm25": 40,
+     "vetorial": 19,
+     "bm25": null,
      "fusao": 19,
      "final": 19
     },
     {
-     "id": "1a6e021e23fd43d5b5fe",
+     "id": "6b45f214b204e5f2888f",
      "origens": [
-      "S-2210 1.8 (p. 248)"
+      "S-2299 Prazo de envio (p. 283)"
      ],
-     "vetorial": 38,
-     "bm25": 44,
+     "vetorial": 20,
+     "bm25": null,
      "fusao": 20,
      "final": 20
     }
@@ -233,13 +233,13 @@
   },
   {
    "versao": "13.2026",
-   "consulta": "S-2210 Comunicação de Acidente de Trabalho; prazo de envio; penalidade por atraso; multa",
+   "consulta": "S-2210 multa atraso comunicação acidente de trabalho valor penalidade legislação",
    "lidos": [
     "2d6729c8178ab5842f8a",
-    "55b3a70414bf6f1768dc",
-    "6734397b4ce195912328",
-    "75b4902d6340060a4eed",
-    "7523f329e1effbb20e13"
+    "f857ee750c1803be5ecf",
+    "d35141d426357294008f",
+    "7d88f0f46db08e9b46ef",
+    "3112362266bcd846d69c"
    ],
    "trechos": [
     {
@@ -248,7 +248,7 @@
       "S-2210 Prazo de envio (p. 247)"
      ],
      "vetorial": 1,
-     "bm25": 1,
+     "bm25": null,
      "fusao": 1,
      "final": 1
     },
@@ -257,188 +257,188 @@
      "origens": [
       "S-2210 Conceito (p. 247)"
      ],
-     "vetorial": 4,
-     "bm25": 3,
+     "vetorial": 2,
+     "bm25": null,
      "fusao": 2,
      "final": 2
-    },
-    {
-     "id": "767da3f7ac235f5bad93",
-     "origens": [
-      "S-2210 Pré-requisitos (p. 247)"
-     ],
-     "vetorial": 2,
-     "bm25": 6,
-     "fusao": 3,
-     "final": 3
-    },
-    {
-     "id": "0f9d08010221c9a8d140",
-     "origens": [
-      "S-2210 1.5 (p. 248)"
-     ],
-     "vetorial": 3,
-     "bm25": 5,
-     "fusao": 4,
-     "final": 4
-    },
-    {
-     "id": "d35141d426357294008f",
-     "origens": [
-      "S-2210 7.1 (p. 249)"
-     ],
-     "vetorial": 5,
-     "bm25": 4,
-     "fusao": 5,
-     "final": 5
     },
     {
      "id": "f857ee750c1803be5ecf",
      "origens": [
       "S-2210 1.2 (p. 247)"
      ],
-     "vetorial": 6,
-     "bm25": 7,
-     "fusao": 6,
-     "final": 6
+     "vetorial": 3,
+     "bm25": null,
+     "fusao": 3,
+     "final": 3
     },
     {
-     "id": "55b3a70414bf6f1768dc",
+     "id": "d35141d426357294008f",
      "origens": [
-      "S-2210 6.1 (p. 249)"
+      "S-2210 7.1 (p. 249)"
      ],
-     "vetorial": 7,
-     "bm25": 12,
-     "fusao": 7,
-     "final": 7
+     "vetorial": 4,
+     "bm25": null,
+     "fusao": 4,
+     "final": 4
     },
     {
-     "id": "6734397b4ce195912328",
+     "id": "7d88f0f46db08e9b46ef",
      "origens": [
-      "S-2210 7.2 (p. 250)"
+      "S-2210 1.6 (p. 248)"
      ],
-     "vetorial": 11,
-     "bm25": 10,
-     "fusao": 8,
-     "final": 8
-    },
-    {
-     "id": "75b4902d6340060a4eed",
-     "origens": [
-      "S-2210 11.1 (p. 250)"
-     ],
-     "vetorial": 24,
-     "bm25": 2,
-     "fusao": 9,
-     "final": 9
-    },
-    {
-     "id": "7523f329e1effbb20e13",
-     "origens": [
-      "S-2210 4.1 (p. 249)"
-     ],
-     "vetorial": 8,
-     "bm25": 20,
-     "fusao": 10,
-     "final": 10
-    },
-    {
-     "id": "41729be8d2206e9cdfc4",
-     "origens": [
-      "S-2210 1.10 (p. 248)"
-     ],
-     "vetorial": 10,
-     "bm25": 19,
-     "fusao": 11,
-     "final": 11
+     "vetorial": 5,
+     "bm25": null,
+     "fusao": 5,
+     "final": 5
     },
     {
      "id": "30d877f87457a6d64a74",
      "origens": [
       "S-2210 Quem está obrigado (p. 247)"
      ],
-     "vetorial": 13,
-     "bm25": 16,
+     "vetorial": 6,
+     "bm25": null,
+     "fusao": 6,
+     "final": 6
+    },
+    {
+     "id": "3112362266bcd846d69c",
+     "origens": [
+      "S-2230 4.3 (p. 263)"
+     ],
+     "vetorial": 7,
+     "bm25": null,
+     "fusao": 7,
+     "final": 7
+    },
+    {
+     "id": "34343d0c9f9829070b33",
+     "origens": [
+      "S-2299 26.1 (p. 298)"
+     ],
+     "vetorial": 8,
+     "bm25": null,
+     "fusao": 8,
+     "final": 8
+    },
+    {
+     "id": "41729be8d2206e9cdfc4",
+     "origens": [
+      "S-2210 1.10 (p. 248)"
+     ],
+     "vetorial": 9,
+     "bm25": null,
+     "fusao": 9,
+     "final": 9
+    },
+    {
+     "id": "767da3f7ac235f5bad93",
+     "origens": [
+      "S-2210 Pré-requisitos (p. 247)"
+     ],
+     "vetorial": 10,
+     "bm25": null,
+     "fusao": 10,
+     "final": 10
+    },
+    {
+     "id": "17317355c01594e99a46",
+     "origens": [
+      "S-2230 5.3 (p. 264)"
+     ],
+     "vetorial": 11,
+     "bm25": null,
+     "fusao": 11,
+     "final": 11
+    },
+    {
+     "id": "7be45dc02087213f5ef8",
+     "origens": [
+      "S-1200 39.1 (p. 165)"
+     ],
+     "vetorial": 12,
+     "bm25": null,
      "fusao": 12,
      "final": 12
     },
     {
-     "id": "9b55344a0df5bff685ad",
+     "id": "9744e667e5585398fd92",
      "origens": [
-      "S-2210 1.1 (p. 247)"
+      "S-2230 Prazo de envio (p. 256)"
      ],
-     "vetorial": 15,
-     "bm25": 15,
+     "vetorial": 13,
+     "bm25": null,
      "fusao": 13,
      "final": 13
     },
     {
-     "id": "20897424fbe50285578d",
+     "id": "6734397b4ce195912328",
      "origens": [
-      "S-2210 1.9 (p. 248)"
+      "S-2210 7.2 (p. 250)"
      ],
-     "vetorial": 20,
-     "bm25": 11,
+     "vetorial": 14,
+     "bm25": null,
      "fusao": 14,
      "final": 14
     },
     {
-     "id": "1fff35bb4a20bbb43a75",
+     "id": "2624f5e43f14adf71678",
      "origens": [
-      "S-2210 4.2 (p. 249)"
+      "S-2230 4.1 (p. 262)"
      ],
-     "vetorial": 21,
-     "bm25": 13,
+     "vetorial": 15,
+     "bm25": null,
      "fusao": 15,
      "final": 15
     },
     {
-     "id": "6f309634cfec9bf9b82f",
+     "id": "e97952253517454cc4d8",
      "origens": [
-      "S-2210 5.1 (p. 249)"
+      "S-2500 (Justiça do Trabalho, CCP ou Ninter) 3.7 (p. 337)"
      ],
      "vetorial": 16,
-     "bm25": 18,
+     "bm25": null,
      "fusao": 16,
      "final": 16
     },
     {
-     "id": "969143210c10b0ba9169",
+     "id": "c7d82245761f9ff47de3",
      "origens": [
-      "S-2210 4.3 (p. 249)"
+      "S-2500 (Justiça Comum) 4.1 (p. 366)"
      ],
-     "vetorial": 18,
-     "bm25": 17,
+     "vetorial": 17,
+     "bm25": null,
      "fusao": 17,
      "final": 17
     },
     {
-     "id": "feb952ec8cfa1be3468d",
+     "id": "8f90739b219c61382afb",
      "origens": [
-      "S-2210 3.1 (p. 248)"
+      "S-2500 (Justiça Comum) 10 (p. 369)"
      ],
-     "vetorial": 33,
-     "bm25": 8,
+     "vetorial": 18,
+     "bm25": null,
      "fusao": 18,
      "final": 18
     },
     {
-     "id": "e168c9d1dc59351ef4e1",
+     "id": "75b4902d6340060a4eed",
      "origens": [
-      "S-2210 1.4 (p. 248)"
+      "S-2210 11.1 (p. 250)"
      ],
-     "vetorial": 9,
-     "bm25": 33,
+     "vetorial": 19,
+     "bm25": null,
      "fusao": 19,
      "final": 19
     },
     {
-     "id": "3221ba881c29d7e812ec",
+     "id": "ff6ba5106fb4a9a1be96",
      "origens": [
-      "S-2210 1.3 (p. 247)"
+      "S-2399 12.1 (p. 317)"
      ],
-     "vetorial": 12,
-     "bm25": 31,
+     "vetorial": 20,
+     "bm25": null,
      "fusao": 20,
      "final": 20
     }
@@ -447,9 +447,14 @@
  ],
  "decisao": {
   "basta": false,
-  "falta": "Falta saber qual é a multa aplicável pelo envio da CAT fora do prazo.",
-  "consulta": "S-2210 Comunicação de Acidente de Trabalho; prazo de envio; penalidade por atraso; multa",
-  "itens": [],
+  "falta": "Falta o valor ou critério da multa aplicável ao envio da CAT fora do prazo.",
+  "consulta": "S-2210 multa atraso comunicação acidente de trabalho valor penalidade legislação",
+  "itens": [
+   {
+    "secao": "S-2210",
+    "item": "Informações adicionais"
+   }
+  ],
   "versoes": [
    "13.2026"
   ]
@@ -457,24 +462,24 @@
  "chamadas": [
   {
    "modelo": "gpt-6-luna",
-   "entrada": 1447,
+   "entrada": 1687,
    "em_cache": 0,
-   "saida": 263,
-   "segundos": 2.516503266058862,
-   "custo_usd": 0.00027620000000000005
+   "saida": 278,
+   "segundos": 3.0921383099630475,
+   "custo_usd": 0.00030770000000000005
   },
   {
    "modelo": "gpt-6-luna",
-   "entrada": 3071,
+   "entrada": 3231,
    "em_cache": 0,
    "saida": 24,
-   "segundos": 1.0960837630555034,
-   "custo_usd": 0.0003191
+   "segundos": 0.8895355211570859,
+   "custo_usd": 0.0003351
   }
  ],
  "problemas": [
   []
  ],
- "custo_usd": 0.0005953,
- "segundos": 4.758905779570341
+ "custo_usd": 0.0006428,
+ "segundos": 4.420919765718281
 }

@@ -1,0 +1,169 @@
+# Assistente do Manual do eSocial
+
+[Read in English](README.md)
+
+**Um assistente que responde perguntas sobre um manual do governo de 435 páginas, mostra a frase exata e a página, e avisa quando o manual não responde. Nas perguntas de desenvolvimento, acertou 55 de 64 execuções.**
+
+- **Problema.** O eSocial é por onde as empresas enviam dados da folha ao governo. O manual passa de 400 páginas e muda várias vezes por ano. Achar a regra certa, na versão certa, leva tempo, e um LLM sozinho pode inventar uma.
+- **Solução.** O assistente busca no manual, responde com a frase citada e o link da página, e recusa quando não acha evidência.
+- **O que tem de diferente.** Busca e resposta são medidas separadamente, então cada erro tem endereço. O código confere se cada citação existe no manual.
+- **Resultados.** Com perguntas nas palavras do RH, 19 de 20 execuções certas. Cada pergunta custa cerca de US$ 0,0014 e leva 7 segundos (mediana).
+- **Situação.** Ainda não foi lançado. As 16 perguntas reservadas só rodam no lançamento, e o resultado pode ser menor.
+
+![Uma resposta com a frase citada, e o modo técnico mostrando a posição de cada trecho na busca](docs/imagens/resposta.png)
+
+## Como funciona
+
+```mermaid
+flowchart LR
+    pergunta([Pergunta]) --> versao[Escolhe a versão<br/>do manual<br/>código]
+    versao --> busca[Busca<br/>por sentido]
+    busca --> basta{Basta?<br/>LLM}
+    basta -->|Não, 1ª vez| extra[Pede uma parte específica<br/>LLM]
+    extra --> busca
+    basta -->|Sim| escreve[Escreve, com citações<br/>LLM]
+    escreve --> existe{A citação<br/>existe?<br/>código}
+    existe --> sustenta{Sustenta a<br/>afirmação?<br/>LLM}
+    sustenta -->|Sim| resposta([Resposta com fontes])
+    existe -.->|Não, 1ª vez| escreve
+    sustenta -.->|Não, 1ª vez| escreve
+    sustenta -.->|Não, 2ª vez| recusa([Não encontrei no manual])
+```
+
+- **O código confere cada citação.** Ela precisa estar no manual, palavra por palavra, na versão certa.
+- **Uma segunda leitura confere o sentido.** O que falha volta uma vez. Se falhar de novo, a informação extra é cortada, e a resposta que perde a parte principal vira recusa.
+- **As versões nunca se misturam.** Algumas regras dependem da data do fato, então cada versão tem o seu índice.
+- **No máximo uma busca extra.** Ela segue uma remissão ou pede uma parte pelo nome, como "Prazo de envio do S-2230". Um teste garante o limite.
+
+## Qual busca funciona melhor?
+
+Comparei jeitos de cortar e de buscar no manual, com 27 perguntas e 39 fontes conhecidas:
+
+| Busca | Fontes no top 5 | recall@5 | MRR |
+|---|---|---|---|
+| Corte por tamanho, por sentido | 24 | 0,67 | 0,58 |
+| Corte por tamanho, híbrida | 29 | 0,78 | 0,66 |
+| Corte por item do manual, híbrida | 32 | 0,80 | 0,71 |
+| A mesma, com reranker local (mLateOn) | 34 | 0,87 | 0,74 |
+| **Corte por item, por sentido, embedding maior** | **35** | **0,89** | **0,77** |
+
+- **Cortar pelos itens do próprio manual venceu o corte por tamanho.**
+- **A busca por palavra (BM25) atrapalhou as perguntas do dia a dia.** As pessoas não usam os termos do manual.
+- **O embedding maior dispensou o reranker.** Indexar custa US$ 0,18 em vez de US$ 0,03, sem modelo local para rodar.
+
+As quatro primeiras linhas estão no [relatório da busca](docs/relatorios/onda-3-busca.md), e a última está nele e na [comparação posterior](docs/decisoes.md).
+
+## A resposta está certa?
+
+| Versão | 32 perguntas | Palavras do dia a dia | Citações que não sustentam a afirmação |
+|---|---|---|---|
+| Corte por tamanho, uma busca | 19 de 32 | não medido | – |
+| Melhor busca da primeira rodada, uma busca | 20 de 32 | não medido | – |
+| Com a busca extra | 27 de 32 | não medido | – |
+| Antes da última troca de busca, duas rodadas | 50 de 64 | 7 de 10 | 1 grave e 2 leves |
+| **Atual, duas rodadas** | **55 de 64** | **19 de 20** | 1 leve, mais 2 nas do dia a dia |
+
+Um LLM mais forte dá as notas, e eu confiro cada citação suspeita. Grave é a que poderia levar alguém a fazer algo errado.
+
+**Leia com cuidado:** estas perguntas também serviram para escolher a versão, são poucas, e as notas variam alguns pontos entre rodadas. O método, todos os números e os arquivos estão em [evals/README.md](evals/README.md).
+
+## Do zero à produção
+
+Eu defini o produto, tomei as decisões e dirigi um agente de código. Ele escreveu o código, com o Claude Code. Cada entrega só avançou depois do meu teste e do meu merge.
+
+| Etapa | O que aconteceu | Onde ver |
+|---|---|---|
+| **1. Problema e desenho** | Objetivos, metas e travas de lançamento escritos antes do código | [Expectativas](docs/01-expectativas.md), [desenho](docs/02-desenho.md), [especificação](docs/especificacao.md) |
+| **2. Prova de risco** | Dá para ler o PDF bem o bastante para citar item e página? | [PR 1](https://github.com/igorazevedo3/esocial-docs-rag/pull/1) |
+| **3. Busca** | Índice, busca híbrida e comparação de 10 configurações | [PR 2](https://github.com/igorazevedo3/esocial-docs-rag/pull/2), [PR 3](https://github.com/igorazevedo3/esocial-docs-rag/pull/3) |
+| **4. Resposta** | Citações conferidas, depois a busca extra e o juiz | [PR 4](https://github.com/igorazevedo3/esocial-docs-rag/pull/4), [PR 5](https://github.com/igorazevedo3/esocial-docs-rag/pull/5) |
+| **5. Correção das citações** | Confirmei citações que não sustentavam a afirmação, e entrou a segunda leitura | [PR 6](https://github.com/igorazevedo3/esocial-docs-rag/pull/6) |
+| **6. Página e API** | Feitas a partir de um protótipo que aprovei antes | [PR 7](https://github.com/igorazevedo3/esocial-docs-rag/pull/7) |
+| **7. Palavras do dia a dia** | A primeira correção não atingiu a regra e ficou de fora. Uma busca nova passou | [PR 8](https://github.com/igorazevedo3/esocial-docs-rag/pull/8), [PR 9](https://github.com/igorazevedo3/esocial-docs-rag/pull/9) |
+
+### As decisões que moldaram o produto
+
+| Escolhi | Em vez de | Por quê |
+|---|---|---|
+| Uma página simples para o RH, com modo técnico | O diagnóstico da busca sempre aberto | Quem tem a dúvida vem primeiro. Quem avalia está a um clique |
+| Manter a regra de aprovação quando uma correção ficou a uma pergunta dela | Uma exceção, que o agente de código recomendou | Uma regra que cede depois do resultado não prova nada |
+| Travas além das médias: resposta inventada e citação grave bloqueiam o lançamento | Só uma nota média | Uma resposta errada e confiante pode custar mais que uma recusa |
+| Melhorar a busca antes de lançar | Publicar com metas não atingidas | Duas metas estavam abaixo |
+
+### O que deu errado e mudou o caminho
+
+- **O embedding melhor foi recusado no começo.** A regra de escolha somava dois jeitos de cortar o manual, e o que não usamos o puxou para baixo. O dado estava ali desde a terceira entrega.
+- **O gabarito era fácil demais.** As perguntas costumavam citar o evento ou o campo. O meu teste, com palavras comuns, mostrou a falha.
+- **O juiz e eu discordávamos por causa da tela.** A concordância foi 11, 10 e depois 15 de 15, quando a página passou a perguntar um fato por vez.
+- **Comparação justa pede o mesmo momento.** Entre duas medições, a mesma versão caiu de 53 para 50 respostas certas, sem mudança que explique.
+- **As avaliações gastaram créditos da API sem aviso.** Reclamei, e agora toda rodada paga pede estimativa e a minha autorização antes.
+
+As [decisões](docs/decisoes.md) trazem a lista completa.
+
+## Rode na sua máquina
+
+Precisa de Docker e de uma [chave da OpenAI](https://platform.openai.com/api-keys) com crédito. Indexar custa cerca de US$ 0,18, uma vez.
+
+```bash
+git clone https://github.com/igorazevedo3/esocial-docs-rag.git
+cd esocial-docs-rag
+cp .env.example .env    # preencha a OPENAI_API_KEY
+docker compose up       # baixa o manual, liga o banco e indexa
+```
+
+- **Página:** http://localhost:8501. Os exemplos gravados abrem sem chave. Para perguntar, espere a indexação terminar.
+- **API:** http://localhost:8010/docs. `POST /perguntar` responde, e `GET /exemplos/acidente` devolve um exemplo gravado.
+- **Terminal:**
+
+```bash
+docker compose run --rm app exemplo acidente
+docker compose run --rm app perguntar "Até quando comunico um acidente de trabalho?"
+docker compose run --rm app buscar "Alterei a jornada de um empregado. O que envio?"
+```
+
+Com `--diagnostico`, o `perguntar` mostra a busca e a conferência. No `buscar`, use `--modo`, `--chunking` e `--versao` para comparar configurações. Cada pergunta fica registrada em `dados/execucoes.jsonl`.
+
+Para desenvolver, use o [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv sync
+docker compose up -d banco
+uv run --env-file .env python -m assistente indexar
+uv run --env-file .env streamlit run pagina.py
+./scripts/verify.sh
+```
+
+**Privacidade:** as perguntas vão para a OpenAI. Não inclua dados pessoais.
+
+## Tecnologias
+
+| Parte | Feita com |
+|---|---|
+| Resposta | LangGraph, OpenAI `gpt-6-luna` |
+| Busca | Postgres com pgvector, `text-embedding-3-large`. BM25 e rerankers locais para comparação |
+| Leitura do PDF | pdfplumber |
+| Página e API | Streamlit, FastAPI |
+| Avaliação | Juiz `gpt-6.1-terra`, Ragas, conferência humana |
+| Observabilidade | Langfuse, opcional |
+
+```text
+assistente/  leitura, busca, resposta, API e exemplos gravados
+pagina.py    a página
+evals/       perguntas, notas e resultados
+docs/        desenho, especificação, plano e decisões
+scripts/     verify.sh: estilo, tipos e testes, sem chamar o LLM
+```
+
+## Limitações
+
+- **Ele pode errar.** Confira no manual antes de agir. É um projeto independente, não um canal oficial.
+- **Cobre duas versões do manual,** 05.2025 e 13.2026, e não trata de leis nem de multas.
+- **Cada pergunta é independente.** Ele não lembra da anterior.
+- **Às vezes omite um dos fatos pedidos.** Três perguntas falharam nas duas rodadas por isso.
+- **Testado só no Chrome.** Ainda não foi testado com usuários.
+
+## Licença
+
+Código sob [MIT](LICENSE). Feito por [Igor Vaz](https://www.linkedin.com/in/igor-vaz/).
+
+O manual é publicado pelo [governo federal](https://www.gov.br/esocial/pt-br/documentacao-tecnica) sob licença CC BY-ND 3.0. Este repositório não redistribui o arquivo. Só cita trechos curtos, com a fonte.

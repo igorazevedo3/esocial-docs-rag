@@ -1,0 +1,332 @@
+{
+ "data": "2026-12-22T21:01:14+00:00",
+ "pergunta": "O empregado fez o exame médico periódico da empresa. Quando tenho que mandar isso?",
+ "config": "agentic-conferido",
+ "resposta": {
+  "situacao": "respondida",
+  "versoes": [
+   "13.2026"
+  ],
+  "aviso": "Respondi pela versão mais recente, 13.2026, publicada em 02/12/2026.",
+  "afirmacoes": [
+   {
+    "texto": "Para o exame médico periódico, envie o evento S-2220 até o dia 15 do mês subsequente ao da emissão do ASO correspondente.",
+    "citacoes": [
+     1
+    ],
+    "ressalva": ""
+   },
+   {
+    "texto": "O prazo é postergado para o primeiro dia útil quando o dia 15 cair em dia não útil para fins fiscais. O evento só deve ser enviado quando houver emissão de ASO após a realização de exame clínico; exames complementares sem ASO não devem ser enviados isoladamente, mas em conjunto com o ASO no qual foram avaliados.",
+    "citacoes": [
+     2,
+     3
+    ],
+    "ressalva": ""
+   }
+  ],
+  "citacoes": [
+   {
+    "versao": "13.2026",
+    "secao": "S-2220",
+    "bloco": "Prazo de envio",
+    "item": "Prazo de envio",
+    "pagina": 252,
+    "link": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf#page=252",
+    "frase": "o evento deve ser enviado até o dia 15 (quinze) do mês subsequente ao da emissão do correspondente ASO"
+   },
+   {
+    "versao": "13.2026",
+    "secao": "S-2220",
+    "bloco": "Prazo de envio",
+    "item": "Prazo de envio",
+    "pagina": 252,
+    "link": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf#page=252",
+    "frase": "Esses prazos são postergados para o primeiro dia útil quando caírem em dia não útil para fins fiscais"
+   },
+   {
+    "versao": "13.2026",
+    "secao": "S-2220",
+    "bloco": "Informações adicionais",
+    "item": "1.8",
+    "pagina": 253,
+    "link": "https://www.gov.br/esocial/pt-br/documentacao-tecnica/manuais/mos-s-1-3-consolidada-ate-a-no-s-1-3-13-2026.pdf#page=253",
+    "frase": "Somente deve ser enviado este evento quando for emitido um Atestado de Saúde Ocupacional (ASO), ou seja, quando houver a realização de um exame clínico, sendo que exames complementares realizados sem que haja um ASO emitido não devem ser enviados de forma isolada, mas sim em conjunto com o ASO no qual foram avaliados"
+   }
+  ]
+ },
+ "erro": null,
+ "buscas": [
+  {
+   "versao": "13.2026",
+   "consulta": "O empregado fez o exame médico periódico da empresa. Quando tenho que mandar isso?",
+   "lidos": [
+    "9a8ac65cc794b266e21b",
+    "ca5226c925b4ee550e92",
+    "df28b215f9296bbf1aad",
+    "2cb18ee13a83e9f6558a",
+    "ed4f8073e2f242a80be9"
+   ],
+   "trechos": [
+    {
+     "id": "9a8ac65cc794b266e21b",
+     "origens": [
+      "S-2220 Prazo de envio (p. 252)"
+     ],
+     "vetorial": 1,
+     "bm25": null,
+     "fusao": 1,
+     "final": 1
+    },
+    {
+     "id": "ca5226c925b4ee550e92",
+     "origens": [
+      "S-2221 Prazo de envio (p. 255)"
+     ],
+     "vetorial": 2,
+     "bm25": null,
+     "fusao": 2,
+     "final": 2
+    },
+    {
+     "id": "df28b215f9296bbf1aad",
+     "origens": [
+      "S-2221 1.3 (p. 255)"
+     ],
+     "vetorial": 3,
+     "bm25": null,
+     "fusao": 3,
+     "final": 3
+    },
+    {
+     "id": "2cb18ee13a83e9f6558a",
+     "origens": [
+      "S-2220 1.8 (p. 253)"
+     ],
+     "vetorial": 4,
+     "bm25": null,
+     "fusao": 4,
+     "final": 4
+    },
+    {
+     "id": "ed4f8073e2f242a80be9",
+     "origens": [
+      "S-2240 Prazo de envio (p. 272)"
+     ],
+     "vetorial": 5,
+     "bm25": null,
+     "fusao": 5,
+     "final": 5
+    },
+    {
+     "id": "417e0165e60b5e642a38",
+     "origens": [
+      "S-2220 3.1 (p. 254)"
+     ],
+     "vetorial": 6,
+     "bm25": null,
+     "fusao": 6,
+     "final": 6
+    },
+    {
+     "id": "b491c935210a91e84acd",
+     "origens": [
+      "S-2220 1.9 (p. 253)"
+     ],
+     "vetorial": 7,
+     "bm25": null,
+     "fusao": 7,
+     "final": 7
+    },
+    {
+     "id": "bbce7dc119f4cbf1ddc9",
+     "origens": [
+      "S-2220 1.3 (p. 253)"
+     ],
+     "vetorial": 8,
+     "bm25": null,
+     "fusao": 8,
+     "final": 8
+    },
+    {
+     "id": "a02ac0ea348c56e61684",
+     "origens": [
+      "S-2220 1.5 (p. 253)"
+     ],
+     "vetorial": 9,
+     "bm25": null,
+     "fusao": 9,
+     "final": 9
+    },
+    {
+     "id": "95625cf1b0b49ab05d4f",
+     "origens": [
+      "S-2220 2.1 (p. 254)"
+     ],
+     "vetorial": 10,
+     "bm25": null,
+     "fusao": 10,
+     "final": 10
+    },
+    {
+     "id": "52ee60e3ff82337c105d",
+     "origens": [
+      "S-2220 1.1 (p. 253)"
+     ],
+     "vetorial": 11,
+     "bm25": null,
+     "fusao": 11,
+     "final": 11
+    },
+    {
+     "id": "25d58a0ba48c586d8af5",
+     "origens": [
+      "S-2220 Quem está obrigado (p. 252)"
+     ],
+     "vetorial": 12,
+     "bm25": null,
+     "fusao": 12,
+     "final": 12
+    },
+    {
+     "id": "4e8305310702330c3cac",
+     "origens": [
+      "S-2221 1.2 (p. 255)"
+     ],
+     "vetorial": 13,
+     "bm25": null,
+     "fusao": 13,
+     "final": 13
+    },
+    {
+     "id": "14d665030ea5f77551a7",
+     "origens": [
+      "S-2221 1.4 (p. 255)"
+     ],
+     "vetorial": 14,
+     "bm25": null,
+     "fusao": 14,
+     "final": 14
+    },
+    {
+     "id": "15b056b85c0abf2e71c4",
+     "origens": [
+      "S-2220 7.1 (p. 254)"
+     ],
+     "vetorial": 15,
+     "bm25": null,
+     "fusao": 15,
+     "final": 15
+    },
+    {
+     "id": "d64d8bf2d0a1468ef075",
+     "origens": [
+      "S-2220 1.6 (p. 253)"
+     ],
+     "vetorial": 16,
+     "bm25": null,
+     "fusao": 16,
+     "final": 16
+    },
+    {
+     "id": "0444c7e748339156fc61",
+     "origens": [
+      "S-2221 1.8 (p. 256)"
+     ],
+     "vetorial": 17,
+     "bm25": null,
+     "fusao": 17,
+     "final": 17
+    },
+    {
+     "id": "9744e667e5585398fd92",
+     "origens": [
+      "S-2230 Prazo de envio (p. 256)"
+     ],
+     "vetorial": 18,
+     "bm25": null,
+     "fusao": 18,
+     "final": 18
+    },
+    {
+     "id": "5905a2f5e16f6fe19efe",
+     "origens": [
+      "S-2221 Pré-requisitos (p. 255)"
+     ],
+     "vetorial": 19,
+     "bm25": null,
+     "fusao": 19,
+     "final": 19
+    },
+    {
+     "id": "263260facb8c6d450009",
+     "origens": [
+      "S-2240 1.7 (p. 273)"
+     ],
+     "vetorial": 20,
+     "bm25": null,
+     "fusao": 20,
+     "final": 20
+    }
+   ]
+  }
+ ],
+ "decisao": {
+  "basta": true,
+  "falta": "",
+  "consulta": "",
+  "itens": [],
+  "versoes": []
+ },
+ "chamadas": [
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 1406,
+   "em_cache": 0,
+   "saida": 133,
+   "segundos": 1.4294996093958616,
+   "custo_usd": 0.0002071
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 1652,
+   "em_cache": 0,
+   "saida": 216,
+   "segundos": 1.5700189927592874,
+   "custo_usd": 0.0002732
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 1581,
+   "em_cache": 0,
+   "saida": 140,
+   "segundos": 1.788632931187749,
+   "custo_usd": 0.00022810000000000001
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 2103,
+   "em_cache": 0,
+   "saida": 291,
+   "segundos": 1.9023536648601294,
+   "custo_usd": 0.00035580000000000003
+  },
+  {
+   "modelo": "gpt-6-luna",
+   "entrada": 1656,
+   "em_cache": 0,
+   "saida": 112,
+   "segundos": 1.3746133325621486,
+   "custo_usd": 0.00022160000000000002
+  }
+ ],
+ "problemas": [
+  [
+   "As frases citadas não sustentam a afirmação \"Envie o evento S-2220 até o dia 15 do mês subsequente ao da emissão do ASO do exame periódico.\". A citação não especifica que se trata de exame periódico, embora indique o prazo geral contado da emissão do ASO; aplica a regra ao caso sem que o trecho citado o identifique. Diga só o que elas dizem, cite a frase que falta ou retire a afirmação.",
+   "As frases citadas não sustentam a afirmação \"Se o dia 15 cair em dia não útil para fins fiscais, o prazo passa para o primeiro dia útil. O evento só deve ser enviado quando houver emissão de ASO; exames complementares sem ASO não devem ser enviados isoladamente.\". A citação do item 1.8 sustenta que o evento depende da emissão de ASO, mas a afirmação omite que o ASO deve corresponder à realização de exame clínico. Diga só o que elas dizem, cite a frase que falta ou retire a afirmação."
+  ],
+  []
+ ],
+ "custo_usd": 0.0012858000000000001,
+ "segundos": 8.326489799655974
+}
