@@ -133,3 +133,10 @@ Os números estão no [relatório](relatorios/onda-3-busca.md).
 - **Correção:** a resposta com problema volta uma vez. No segundo erro, vira `nao_encontrada`, sem afirmações.
 - **Versão:** um padrão de texto a encontra na pergunta. Sem versão, vale a mais recente, e a resposta avisa. Com duas versões, esta onda usa só a mais recente e avisa. A comparação é da onda 5.
 - **O que esta onda mede:** situação devolvida, citação da fonte do gabarito, tentativas, custo e tempo. Correção e fidelidade precisam do juiz e ficam para a onda 5.
+
+### Mudanças depois da primeira execução
+
+A primeira rodada nas 32 perguntas de desenvolvimento seguiu as regras acima (commit `e444629`). Lendo as respostas, mudei duas coisas:
+
+- **Citação:** maiúsculas e a pontuação do fim deixaram de contar. Em M01 e F03, o modelo copiou um pedaço certo da frase, mas começou com maiúscula ou fechou com um ponto que não existe ali. A resposta era barrada duas vezes e virava recusa. A tela mostra sempre o texto original do manual.
+- **Instrução:** ficou proibido afirmar o que os trechos não informam. O modelo escrevia "os trechos não informam o valor da multa" com uma citação que não sustentava isso.

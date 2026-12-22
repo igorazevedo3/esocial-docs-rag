@@ -33,10 +33,14 @@ class Citacao(BaseModel):
 
 
 def achar(frase: str, texto: str) -> str | None:
-    """Devolve a frase como está no texto. Ignora espaços, tipo de aspas e tipo de travessão."""
+    """Devolve a frase como está no texto, ou None quando alguma palavra é diferente.
+
+    Não contam: espaços, maiúsculas, tipo de aspas e de travessão, e a pontuação final. O modelo costuma
+    copiar um pedaço da frase, começar com maiúscula e fechar com um ponto que não existe ali.
+    """
     posicoes = [i for i, letra in enumerate(texto) if not letra.isspace()]
-    compacto = "".join(texto[i] for i in posicoes).translate(_IGUAIS)
-    procurada = "".join(frase.split()).translate(_IGUAIS)
+    compacto = "".join(texto[i] for i in posicoes).translate(_IGUAIS).lower()
+    procurada = "".join(frase.split()).translate(_IGUAIS).lower().rstrip(".,;:")
     inicio = compacto.find(procurada) if procurada else -1
     return texto[posicoes[inicio] : posicoes[inicio + len(procurada) - 1] + 1] if inicio >= 0 else None
 

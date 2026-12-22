@@ -72,7 +72,8 @@ def _mostrar_execucao(execucao: Execucao, diagnostico: bool) -> None:
     chamadas = execucao.chamadas or []
     print(
         f"\n{len(chamadas)} chamada(s) ao modelo · {sum(c.entrada for c in chamadas)} tokens de entrada "
-        f"e {sum(c.saida for c in chamadas)} de saída · US$ {execucao.custo_usd:.5f} · {execucao.segundos:.1f}s"
+        f"e {sum(c.saida for c in chamadas)} de saída · "
+        f"US$ {execucao.custo_usd:.5f} · {execucao.segundos:.1f}s"
     )
 
 

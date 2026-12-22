@@ -68,6 +68,11 @@ def test_citacao_traz_item_pagina_e_link_do_indice() -> None:
     assert citacao.frase == "do mês seguinte ao da “alteração”"
 
 
+def test_maiuscula_e_ponto_final_nao_contam() -> None:
+    assert achar("Observar o item 10.10.", "Deve observar o item 10.10 do S-2200.") == "observar o item 10.10"
+    assert achar("observar o item. 10.10", "Deve observar o item 10.10 do S-2200.") is None
+
+
 def test_achar_devolve_none_quando_muda_uma_palavra() -> None:
     assert achar("prazo é o dia 20", "O prazo é o dia 15") is None
     assert achar("", "O prazo") is None
