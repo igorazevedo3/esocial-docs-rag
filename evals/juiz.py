@@ -143,6 +143,8 @@ def julgar(caso: dict[str, Any], execucao: dict[str, Any], lidos: list[Trecho]) 
 
 async def fidelidades(pedidos: list[tuple[str, str, list[str]]]) -> list[float | None]:
     """Ragas: quebra a resposta em afirmações e vê quantas os trechos lidos sustentam."""
+    if not pedidos:
+        return []
     os.environ["RAGAS_DO_NOT_TRACK"] = "true"
     from openai import AsyncOpenAI
     from ragas.llms import llm_factory
