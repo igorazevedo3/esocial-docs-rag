@@ -22,11 +22,11 @@ def conferir_chave() -> None:
 
 
 @cache
-def _cliente() -> OpenAI:
+def cliente() -> OpenAI:
     conferir_chave()
     return OpenAI(timeout=60, max_retries=4)
 
 
 def gerar(textos: list[str], modelo: str) -> list[list[float]]:
-    resposta = _cliente().embeddings.create(model=modelo, input=textos)
+    resposta = cliente().embeddings.create(model=modelo, input=textos)
     return [x.embedding for x in sorted(resposta.data, key=lambda x: x.index)]

@@ -8,17 +8,20 @@ Em construção. Um assistente que responde perguntas sobre o Manual de Orienta�
 
 ## O que já funciona
 
-A leitura do manual e a busca. Ainda não há resposta escrita, só os trechos encontrados. Precisa de Docker e de uma chave da OpenAI.
+O assistente responde no terminal, com citação conferida, ou diz que não encontrou. Precisa de Docker e de uma chave da OpenAI.
 
 ```bash
 cp .env.example .env    # preencha a OPENAI_API_KEY
 docker compose up       # baixa o manual, liga o banco e indexa em cerca de 1 minuto
 
 # em outro terminal, quando a indexação terminar
+docker compose run --rm app perguntar "Até quando comunico um acidente de trabalho?"
 docker compose run --rm app buscar "Alterei a jornada de um empregado. O que envio?"
 ```
 
-O resultado mostra a posição de cada trecho na busca por sentido (vetorial), na busca por palavra (BM25) e na lista final. Com `--modo`, `--chunking` e `--versao`, dá para comparar configurações.
+O `perguntar` busca 5 trechos, escreve com o `gpt-6-luna` e confere cada citação no texto do manual. Uma frase que não existe volta para correção uma vez e depois vira recusa. Com `--diagnostico`, aparecem a busca e a conferência. Cada pergunta fica registrada em `dados/execucoes.jsonl`, com tokens, custo e tempo. Se o `.env` tiver as chaves do [Langfuse](https://langfuse.com), vai também para lá.
+
+O `buscar` mostra a posição de cada trecho na busca por sentido (vetorial), na busca por palavra (BM25) e na lista final. Com `--modo`, `--chunking` e `--versao`, dá para comparar configurações.
 
 Para desenvolver, use o [uv](https://docs.astral.sh/uv/):
 
@@ -40,6 +43,15 @@ uv sync --extra completo
 uv run --env-file .env python -m evals.busca embeddings
 uv run --env-file .env python -m evals.busca matriz     # cerca de 20 minutos na primeira vez
 uv run python -m evals.relatorio_busca
+```
+
+## Resultados da resposta
+
+Ainda sem juiz: não sabemos quantas respostas estão certas. Nas 32 perguntas de desenvolvimento, o assistente recusou as 5 que o manual não responde e respondeu 23 das 27 que ele responde, com custo médio de US$ 0,00025. Veja o [relatório](docs/relatorios/onda-4-resposta.md). Para repetir:
+
+```bash
+uv run --env-file .env python -m evals.resposta
+uv run python -m evals.resposta --relatorio
 ```
 
 Veja o [relatório da leitura](docs/relatorios/onda-1-leitura.md) e as [decisões](docs/decisoes.md).

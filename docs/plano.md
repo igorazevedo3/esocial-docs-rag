@@ -83,10 +83,10 @@ flowchart LR
 
 **Aceite**
 
-- [ ] Citação com frase inexistente é barrada em teste.
-- [ ] Versão fora da base devolve `versao_nao_coberta`.
-- [ ] Falha do LLM vira mensagem clara, sem resposta pela metade.
-- [ ] Custo e tokens ficam registrados por pergunta.
+- [x] Citação com frase inexistente é barrada em teste.
+- [x] Versão fora da base devolve `versao_nao_coberta`.
+- [x] Falha do LLM vira mensagem clara, sem resposta pela metade.
+- [x] Custo e tokens ficam registrados por pergunta.
 
 ## Onda 5: agentic e medir a resposta
 
