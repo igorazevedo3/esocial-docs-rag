@@ -90,6 +90,14 @@ def guardar_vetores(conexao: Conexao, modelo: str, vetores: dict[str, list[float
         )
 
 
+def ler_vetores(conexao: Conexao, modelo: str, ids: list[str]) -> dict[str, list[float]]:
+    linhas = conexao.execute(
+        "SELECT trecho_id, vetor::real[] FROM vetores WHERE modelo = %s AND trecho_id = ANY(%s)",
+        (modelo, ids),
+    )
+    return dict(linhas.fetchall())
+
+
 def mais_parecidos(
     conexao: Conexao, versao: str, chunking: str, modelo: str, vetor: list[float], quantos: int
 ) -> list[str]:

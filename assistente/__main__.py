@@ -8,14 +8,14 @@ from typing import Any
 import psycopg
 from openai import OpenAIError
 
-from assistente import banco, exemplos, servico
+from assistente import banco, exemplos, publico, servico
 from assistente.apresentacao import RESSALVA, onde, passos
 from assistente.busca import MODOS, Buscador, IndiceIncompleto, Resultado
 from assistente.embeddings import MODELO, FaltaChave, conferir_chave, gerar
 from assistente.fontes import FONTES, MAIS_RECENTE, PdfDiferente
 from assistente.indexar import indexar
 from assistente.itens import Item
-from assistente.leitura import itens_do_manual
+from assistente.leitura import itens_do_manual, linhas_do_manual
 from assistente.rerank import RERANKERS, FaltaModoCompleto
 from assistente.responder import CONFIGS, PADRAO
 from assistente.trechos import CHUNKINGS
@@ -107,6 +107,7 @@ def main() -> int:
         "indexar", help="corta o manual em trechos e guarda no banco, com os vetores"
     )
     indexacao.add_argument("--modelo", default=MODELO, help="modelo de embedding da OpenAI")
+    comandos.add_parser("publicar", help="copia o índice pronto para o banco da página pública")
     buscar = comandos.add_parser("buscar", help='exemplo: buscar "prazo do S-2206"')
     buscar.add_argument("pergunta")
     buscar.add_argument("--versao", choices=FONTES, default=MAIS_RECENTE)
@@ -149,6 +150,12 @@ def main() -> int:
             with banco.conectar() as conexao:
                 conferir_chave()
                 indexar(conexao, gerar, args.modelo)
+        elif args.comando == "publicar":
+            if not (endereco := publico.endereco()):
+                print("Falta a DATABASE_URL_PUBLICO. Veja o .env.example.", file=sys.stderr)
+                return 1
+            with banco.conectar() as origem, banco.conectar(endereco) as destino:
+                publico.publicar(origem, destino, {v: linhas_do_manual(v) for v in FONTES})
         elif args.comando == "buscar":
             with banco.conectar() as conexao:
                 buscador = Buscador(conexao, args.versao, args.chunking, gerar, args.modelo)

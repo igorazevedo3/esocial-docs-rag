@@ -10,7 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 from streamlit.testing.v1 import AppTest
 
-from assistente import exemplos, servico
+from assistente import exemplos, publico, servico
 from assistente.__main__ import mostrar_execucao
 from assistente.api import app
 from assistente.apresentacao import passos, posicao_do_citado, quadros
@@ -26,6 +26,10 @@ def pagina() -> AppTest:
 def tela(aberta: AppTest) -> str:
     assert not aberta.exception
     return " ".join(h.proto.body for h in aberta.get("html")).replace('<span class="inteiro">', "")
+
+
+def legendas(aberta: AppTest) -> str:
+    return " ".join(c.value for c in aberta.caption)
 
 
 def limpo(texto: str) -> str:
@@ -118,7 +122,7 @@ def test_api_explica_o_que_falta(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_banco_desligado_vira_mensagem_clara(monkeypatch: pytest.MonkeyPatch) -> None:
-    def desligado() -> None:
+    def desligado(endereco: str | None = None) -> None:
         raise psycopg.OperationalError("connection refused")
 
     monkeypatch.setenv("OPENAI_API_KEY", "falsa")
@@ -136,7 +140,9 @@ def test_api_nao_devolve_resposta_quando_o_modelo_falha(monkeypatch: pytest.Monk
 
 
 def falso(resultado: Callable[[], dict[str, Any]]) -> Callable[..., dict[str, Any]]:
-    def responder(pergunta: str, versao: str | None, avisar: Callable[[str], None]) -> dict[str, Any]:
+    def responder(
+        pergunta: str, versao: str | None, avisar: Callable[[str], None], visitante: str
+    ) -> dict[str, Any]:
         avisar("buscar")
         return resultado()
 
@@ -184,3 +190,59 @@ def test_limpar_conversa_volta_para_os_exemplos() -> None:
     next(b for b in aberta.button if b.label == "Limpar conversa").click().run()
     assert aberta.session_state.mensagens == []
     assert len([b for b in aberta.button if (b.key or "").startswith("sugestao-")]) == len(NOMES)
+
+
+# --- página pública
+
+REMOTO = "postgresql://esocial_app:segredo@127.0.0.1:1/postgres"
+
+
+@pytest.fixture
+def no_ar(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "falsa")
+    monkeypatch.setenv("DATABASE_URL_PUBLICO", REMOTO)
+
+
+def test_pagina_publica_avisa_que_e_teste_e_conta_as_perguntas(
+    no_ar: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    respostas = iter([4, 0])
+    monkeypatch.setattr(
+        servico,
+        "responder",
+        falso(lambda: exemplos.carregar()["acidente"] | {"restam": next(respostas)}),
+    )
+    aberta = pagina()
+    assert "Versão de teste" in tela(aberta) and "38 de 48" in tela(aberta)
+    assert "Até 5 perguntas" in legendas(aberta) and "dados pessoais" in legendas(aberta)
+    aberta.chat_input[0].set_value("Qual é o prazo?").run()
+    assert "Restam 4 de 5" in legendas(terminar(aberta))
+    aberta.chat_input[0].set_value("E o outro?").run()
+    assert "Restam 0 de 5" in legendas(terminar(aberta))
+    assert aberta.chat_input[0].disabled
+
+
+def test_sem_banco_publico_nao_ha_aviso_de_teste(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "falsa")
+    monkeypatch.delenv("DATABASE_URL_PUBLICO", raising=False)
+    assert "Versão de teste" not in tela(pagina())
+
+
+def test_pagina_publica_com_banco_fora_do_ar_mantem_os_exemplos_e_nao_mostra_o_endereco(no_ar: None) -> None:
+    aberta = pagina()
+    aberta.chat_input[0].set_value("Qual é o prazo?").run()
+    visto = tela(terminar(aberta))
+    assert "fora do ar agora" in visto and "Os exemplos continuam abrindo." in visto
+    assert "esocial_app" not in visto and "127.0.0.1" not in visto
+    aberta.button(key="sugestao-multa").click().run()
+    assert "Não encontrei no manual" in tela(aberta)
+
+
+def test_visitante_vira_um_codigo_que_nao_mostra_o_ip(no_ar: None) -> None:
+    um = publico.identificar("8.8.8.8", "a")
+    assert um == publico.identificar("8.8.8.8", "b") != publico.identificar("8.8.4.4", "a")
+    assert "8.8.8.8" not in um
+    # Sem IP, ou com o IP interno da hospedagem, conta por sessão. Senão, todos dividiriam as 5 perguntas.
+    for interno in (None, "10.0.0.1", "nada"):
+        assert publico.identificar(interno, "a") != publico.identificar(interno, "b")
+    assert publico.identificar("2001:4860::1", "a") == publico.identificar("2001:4860::2", "a")

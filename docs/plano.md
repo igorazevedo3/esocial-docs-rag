@@ -161,13 +161,13 @@ Fora do plano original. Tenta corrigir o erro que bloqueou o lançamento, antes 
 
 ## Onda 8: pergunta ao vivo
 
-Confirmada por Igor em 22/12/2026: quem não é técnico precisa fazer a própria pergunta. Deixou de ser a primeira da lista de cortes. Entra só depois do lançamento.
+Confirmada por Igor em 22/12/2026: quem não é técnico precisa fazer a própria pergunta. Deixou de ser a primeira da lista de cortes. Entraria só depois do lançamento. Como a prova final reprovou, Igor decidiu abri-la como versão de teste, com aviso na tela.
 
 **Aceite**
 
-- [ ] Limite de 5 perguntas por visitante e 50 no total, por dia, com teste.
+- [x] Limite de 5 perguntas por visitante e 50 no total, por dia, com teste.
 - [ ] Limite rígido de gasto ligado na OpenAI.
-- [ ] Com o banco fora do ar, as execuções gravadas continuam abrindo.
+- [x] Com o banco fora do ar, as execuções gravadas continuam abrindo.
 
 ## Prazo
 

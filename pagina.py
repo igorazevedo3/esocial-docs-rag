@@ -8,13 +8,14 @@ import os
 import re
 import threading
 import time
+import uuid
 from dataclasses import dataclass, field
 from html import escape
 from typing import Any
 
 import streamlit as st
 
-from assistente import exemplos, servico
+from assistente import exemplos, publico, servico
 from assistente.apresentacao import RESSALVA, medidas, passos, posicao_do_citado, quadros
 from assistente.fontes import FONTES
 from assistente.responder import CANCELADA, Cancelada
@@ -25,6 +26,10 @@ ETAPAS = {
     "conferir": "Conferindo as frases citadas…",
     "sustentar": "Conferindo as frases citadas…",
 }
+AVISO_DE_TESTE = (
+    "Na prova final, o assistente acertou 38 de 48 respostas. Ele pode apresentar um caso particular "
+    "como regra geral. Confira a página do manual antes de agir."
+)
 PROCURANDO = "Procurando no manual…"
 COMO_RODAR = "https://github.com/igorazevedo3/esocial-docs-rag/blob/main/README.pt.md#rode-na-sua-máquina"
 SITUACOES = {
@@ -102,14 +107,14 @@ class Trabalho:
     linha: threading.Thread | None = None
 
 
-def trabalhar(trabalho: Trabalho, pergunta: str, versao: str | None) -> None:
+def trabalhar(trabalho: Trabalho, pergunta: str, versao: str | None, visitante: str) -> None:
     def avisar(etapa: str) -> None:
         if trabalho.cancelado.is_set():
             raise Cancelada
         trabalho.etapa = ETAPAS.get(etapa, PROCURANDO)
 
     try:
-        execucao = servico.responder(pergunta, versao=versao, avisar=avisar)
+        execucao = servico.responder(pergunta, versao=versao, avisar=avisar, visitante=visitante)
         trabalho.execucao, trabalho.falha = execucao, execucao["erro"] or ""
     except servico.Indisponivel as erro:
         trabalho.falha = f"{erro} Os exemplos continuam abrindo."
@@ -217,7 +222,10 @@ def enviar() -> None:
         return
     trabalho = Trabalho()
     versao = st.session_state.get("versao")
-    trabalho.linha = threading.Thread(target=trabalhar, args=(trabalho, pergunta, versao), daemon=True)
+    sessao = st.session_state.setdefault("sessao", uuid.uuid4().hex)
+    visitante = publico.identificar(st.context.ip_address, sessao)
+    dados = (trabalho, pergunta, versao, visitante)
+    trabalho.linha = threading.Thread(target=trabalhar, args=dados, daemon=True)
     trabalho.linha.start()
     nova_mensagem(pergunta, trabalho=trabalho)
 
@@ -240,7 +248,9 @@ def esperar(mensagem: dict[str, Any], numero: int) -> None:
     if trabalho.falha:
         mensagem["nota"] = trabalho.falha
     else:
+        assert trabalho.execucao is not None
         mensagem["execucao"] = trabalho.execucao
+        st.session_state.restam = trabalho.execucao.get("restam")
     st.session_state.rolar = True
     st.rerun()
 
@@ -264,6 +274,8 @@ if "mensagens" not in st.session_state:
 mensagens: list[dict[str, Any]] = st.session_state.mensagens
 ocupada = any("trabalho" in m for m in mensagens)
 ao_vivo = bool(os.environ.get("OPENAI_API_KEY"))
+aberta_ao_publico = ao_vivo and publico.endereco() is not None
+restam = st.session_state.get("restam")
 
 with st.container(key="topo", horizontal=True, vertical_alignment="center"):
     st.html(
@@ -289,10 +301,16 @@ with st.bottom:
         key="pergunta",
         on_submit=enviar,
         max_chars=MAXIMO_DE_LETRAS,
-        disabled=ocupada or not ao_vivo,
+        disabled=ocupada or not ao_vivo or restam == 0,
     )
     custo = " Usa a sua chave da OpenAI, cerca de US$ 0,001 por pergunta." if tecnico else ""
-    if ao_vivo:
+    if aberta_ao_publico:
+        if restam is None:
+            limite = f"Até {publico.POR_VISITANTE} perguntas em 24 horas."
+        else:
+            limite = f"Restam {restam} de {publico.POR_VISITANTE} perguntas em 24 horas."
+        st.caption(f"{limite} Não escreva dados pessoais. O assistente não lembra das perguntas anteriores.")
+    elif ao_vivo:
         st.caption(f"Escreva a pergunta completa: o assistente não usa as anteriores.{custo}")
     else:
         st.caption(
@@ -300,6 +318,8 @@ with st.bottom:
             f"Se você programa, [rode o projeto no seu computador]({COMO_RODAR})."
         )
 
+if aberta_ao_publico:
+    st.html(f'<div class="r"><div class="ressalva"><b>Versão de teste</b>{AVISO_DE_TESTE}</div></div>')
 conversa, sugestoes = st.container(), st.container()
 with sugestoes:
     faltam = [n for n in exemplos.PERGUNTAS if n not in [m.get("exemplo") for m in mensagens]]

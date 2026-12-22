@@ -46,11 +46,18 @@ class Buscador:
     """Busca em uma versão do manual e em um tipo de corte. Nunca mistura versões."""
 
     def __init__(
-        self, conexao: banco.Conexao, versao: str, chunking: str, gerar: Gerador, modelo: str = MODELO
+        self,
+        conexao: banco.Conexao,
+        versao: str,
+        chunking: str,
+        gerar: Gerador,
+        modelo: str = MODELO,
+        trechos: dict[str, Trecho] | None = None,
     ) -> None:
+        """`trechos` evita ler de novo do banco o que já foi lido."""
         self._conexao, self._versao, self._chunking = conexao, versao, chunking
         self._gerar, self._modelo = gerar, modelo
-        self._trechos = banco.ler_trechos(conexao, versao, chunking)
+        self._trechos = trechos or banco.ler_trechos(conexao, versao, chunking)
         if not self._trechos:
             raise IndiceIncompleto(f"A versão {versao} não está no banco. Rode antes o comando indexar.")
         self._bm25 = IndiceBM25({id_: t.texto_da_busca for id_, t in self._trechos.items()})
