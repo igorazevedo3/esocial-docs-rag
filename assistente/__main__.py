@@ -3,11 +3,12 @@
 import argparse
 import random
 import sys
+from functools import cache
 
 import psycopg
 from openai import OpenAIError
 
-from assistente import banco
+from assistente import banco, rastro
 from assistente.busca import MODOS, Buscador, IndiceIncompleto, Resultado
 from assistente.embeddings import MODELO, FaltaChave, conferir_chave, gerar
 from assistente.fontes import FONTES, MAIS_RECENTE, PdfDiferente
@@ -15,6 +16,7 @@ from assistente.indexar import indexar
 from assistente.itens import Item
 from assistente.leitura import itens_do_manual
 from assistente.rerank import RERANKERS, FaltaModoCompleto
+from assistente.responder import CONFIGS, Assistente, Execucao
 from assistente.trechos import CHUNKINGS
 
 
@@ -39,6 +41,39 @@ def _mostrar_busca(resultados: list[Resultado]) -> None:
             + (f" e mais {resto}" if resto > 0 else "")
         )
         print(f"{'':27}{r.trecho.texto[:110].replace(chr(10), ' ')}...")
+
+
+TITULOS = {
+    "respondida": "Resposta",
+    "nao_encontrada": "Não encontrei a resposta no manual.",
+    "versao_nao_coberta": "Versão fora da base.",
+}
+
+
+def _mostrar_execucao(execucao: Execucao, diagnostico: bool) -> None:
+    resposta = execucao.resposta
+    if resposta:
+        print(TITULOS[resposta.situacao])
+        if resposta.situacao == "nao_encontrada" and resposta.afirmacoes:
+            print("\nO que o manual diz de mais próximo:")
+        for afirmacao in resposta.afirmacoes:
+            print(f"\n- {afirmacao.texto} " + "".join(f"[{n}]" for n in afirmacao.citacoes))
+        print(f"\n{resposta.aviso}")
+        for n, c in enumerate(resposta.citacoes, 1):
+            onde = " · ".join(p for p in (c.secao, c.bloco, f"item {c.item}", f"p. {c.pagina}") if p)
+            print(
+                f'\n[{n}] MOS S-1.3, consolidado até a NO {c.versao} · {onde}\n    {c.link}\n    "{c.frase}"'
+            )
+    if diagnostico:
+        print("\n--- Diagnóstico")
+        _mostrar_busca((execucao.resultados or [])[:5])
+        for i, problemas in enumerate(execucao.problemas or [], 1):
+            print(f"Tentativa {i}: " + ("citações conferidas" if not problemas else " | ".join(problemas)))
+    chamadas = execucao.chamadas or []
+    print(
+        f"\n{len(chamadas)} chamada(s) ao modelo · {sum(c.entrada for c in chamadas)} tokens de entrada "
+        f"e {sum(c.saida for c in chamadas)} de saída · US$ {execucao.custo_usd:.5f} · {execucao.segundos:.1f}s"
+    )
 
 
 def main() -> int:
@@ -66,6 +101,13 @@ def main() -> int:
         "--reranker", choices=RERANKERS, help="relê os 20 primeiros. Precisa do modo completo"
     )
     buscar.add_argument("--modelo", default=MODELO, help="modelo de embedding usado na indexação")
+    pergunta = comandos.add_parser("perguntar", help='exemplo: perguntar "Qual é o prazo do S-2299?"')
+    pergunta.add_argument("pergunta")
+    pergunta.add_argument(
+        "--versao", choices=FONTES, help="sem ela, vale a citada na pergunta ou a mais nova"
+    )
+    pergunta.add_argument("--config", choices=CONFIGS, default="melhor-busca")
+    pergunta.add_argument("--diagnostico", action="store_true", help="mostra a busca e a conferência")
     args = opcoes.parse_args()
 
     try:
@@ -93,6 +135,17 @@ def main() -> int:
                 buscador = Buscador(conexao, args.versao, args.chunking, gerar, args.modelo)
                 reordenador = RERANKERS[args.reranker]() if args.reranker else None
                 _mostrar_busca(buscador.buscar(args.pergunta, args.modo, args.quantos, reordenador))
+        elif args.comando == "perguntar":
+            with banco.conectar() as conexao:
+                conferir_chave()
+                assistente = Assistente(lambda v, c: Buscador(conexao, v, c, gerar), cache(itens_do_manual))
+                execucao = assistente.perguntar(args.pergunta, args.config, args.versao)
+            rastro.gravar(execucao.para_gravar())
+            rastro.enviar()
+            _mostrar_execucao(execucao, args.diagnostico)
+            if execucao.erro:
+                print(execucao.erro, file=sys.stderr)
+                return 1
         else:
             todos = [i for versao in FONTES for i in itens_do_manual(versao)]
             for item in random.Random(args.semente).sample(todos, args.quantos):
