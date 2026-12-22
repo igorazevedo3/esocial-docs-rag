@@ -113,7 +113,7 @@ def test_citacao_invalida(frase: str, motivo: str) -> None:
 
 def test_citacao_inventada_e_barrada_depois_de_uma_correcao() -> None:
     modelo = ModeloFalso(escrita(RUIM), escrita(RUIM))
-    execucao = assistente(modelo).perguntar("Qual é o prazo?")
+    execucao = assistente(modelo).perguntar("Qual é o prazo?", "melhor-busca")
     assert execucao.resposta is not None
     assert execucao.resposta.situacao == "nao_encontrada"
     assert execucao.resposta.afirmacoes == [] and execucao.resposta.citacoes == []
@@ -122,7 +122,7 @@ def test_citacao_inventada_e_barrada_depois_de_uma_correcao() -> None:
 
 def test_correcao_mostra_o_problema_e_vale_a_segunda_resposta() -> None:
     modelo = ModeloFalso(escrita(BOA, RUIM), escrita(BOA))
-    execucao = assistente(modelo).perguntar("Qual é o prazo?")
+    execucao = assistente(modelo).perguntar("Qual é o prazo?", "melhor-busca")
     assert "Problemas" not in modelo.mensagens[0]
     assert f'A frase "{RUIM}" não existe' in modelo.mensagens[1]
     assert execucao.resposta is not None
@@ -134,19 +134,23 @@ def test_trecho_que_nao_existe_e_resposta_sem_citacao_sao_problemas() -> None:
     sem_citacao = Escrita.model_validate(
         {"situacao": "respondida", "afirmacoes": [{"texto": "x", "citacoes": []}]}
     )
-    execucao = assistente(ModeloFalso(escrita(BOA, trecho=9), sem_citacao)).perguntar("Qual é o prazo?")
+    execucao = assistente(ModeloFalso(escrita(BOA, trecho=9), sem_citacao)).perguntar(
+        "Qual é o prazo?", "melhor-busca"
+    )
     assert execucao.problemas == [["O trecho 9 não existe."], ['A afirmação "x" não tem citação.']]
     assert execucao.resposta is not None and execucao.resposta.situacao == "nao_encontrada"
 
 
 def test_recusa_mostra_so_o_mais_proximo_que_foi_comprovado() -> None:
-    execucao = assistente(ModeloFalso(escrita(BOA, RUIM, situacao="nao_encontrada"))).perguntar("E a multa?")
+    execucao = assistente(ModeloFalso(escrita(BOA, RUIM, situacao="nao_encontrada"))).perguntar(
+        "E a multa?", "melhor-busca"
+    )
     assert execucao.resposta is not None
     assert [a.texto for a in execucao.resposta.afirmacoes] == [f"Afirmação {BOA}"]
 
 
 def test_mesma_frase_em_duas_afirmacoes_vira_uma_citacao() -> None:
-    execucao = assistente(ModeloFalso(escrita(BOA, BOA))).perguntar("Qual é o prazo?")
+    execucao = assistente(ModeloFalso(escrita(BOA, BOA))).perguntar("Qual é o prazo?", "melhor-busca")
     assert execucao.resposta is not None
     assert len(execucao.resposta.citacoes) == 1
     assert [a.citacoes for a in execucao.resposta.afirmacoes] == [[1], [1]]
@@ -154,7 +158,7 @@ def test_mesma_frase_em_duas_afirmacoes_vira_uma_citacao() -> None:
 
 def test_versao_fora_da_base_nao_busca_nem_paga() -> None:
     modelo = ModeloFalso()
-    execucao = assistente(modelo).perguntar("O que diz a versão 02.2024 sobre férias?")
+    execucao = assistente(modelo).perguntar("O que diz a versão 02.2024 sobre férias?", "melhor-busca")
     assert execucao.resposta is not None
     assert execucao.resposta.situacao == "versao_nao_coberta"
     assert "05.2025 e 13.2026" in execucao.resposta.aviso
@@ -163,7 +167,9 @@ def test_versao_fora_da_base_nao_busca_nem_paga() -> None:
 
 @pytest.mark.parametrize("segunda", [None, llm.FalhaLLM("O modelo não respondeu.")])
 def test_falha_do_modelo_vira_mensagem_sem_resposta_pela_metade(segunda: Exception | None) -> None:
-    execucao = assistente(ModeloFalso(escrita(BOA, RUIM), segunda)).perguntar("Qual é o prazo?")
+    execucao = assistente(ModeloFalso(escrita(BOA, RUIM), segunda)).perguntar(
+        "Qual é o prazo?", "melhor-busca"
+    )
     assert execucao.resposta is None
     assert execucao.erro is not None and execucao.erro.startswith("O modelo")
     assert execucao.custo_usd > 0, "o que já foi gasto continua registrado"
@@ -175,13 +181,15 @@ def test_falha_do_embedding_tambem_vira_mensagem() -> None:
     def buscador(versao: str, corte: str) -> Any:
         raise OpenAIError("chave recusada")
 
-    execucao = Assistente(buscador, itens, ModeloFalso()).perguntar("Qual é o prazo?")
+    execucao = Assistente(buscador, itens, ModeloFalso()).perguntar("Qual é o prazo?", "melhor-busca")
     assert execucao.resposta is None
     assert execucao.erro is not None and "Confira a chave" in execucao.erro
 
 
 def test_custo_e_tokens_somam_as_duas_chamadas(tmp_path: Path) -> None:
-    execucao = assistente(ModeloFalso(escrita(RUIM), escrita(BOA))).perguntar("Qual é o prazo?")
+    execucao = assistente(ModeloFalso(escrita(RUIM), escrita(BOA))).perguntar(
+        "Qual é o prazo?", "melhor-busca"
+    )
     # Cada chamada: 500 mil novos x 0,10 + 500 mil em cache x 0,01 + 100 mil de saída x 0,50 = 0,105
     assert execucao.custo_usd == pytest.approx(0.21)
     rastro.gravar(execucao.para_gravar(), tmp_path / "x.jsonl")

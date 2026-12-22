@@ -20,6 +20,8 @@ from assistente.fontes import FONTES
 from assistente.trechos import Trecho
 from assistente.versao import escolher
 
+PADRAO = "agentic"
+"""A vencedora da onda 5, pela regra da especificação."""
 PARA_O_MODELO = 5
 """Trechos de cada busca que o modelo lê."""
 TENTATIVAS = 2
@@ -314,7 +316,7 @@ class Assistente:
         )
         self._grafo = grafo.compile()
 
-    def perguntar(self, pergunta: str, config: str = "melhor-busca", versao: str | None = None) -> Execucao:
+    def perguntar(self, pergunta: str, config: str = PADRAO, versao: str | None = None) -> Execucao:
         """Uma falha do modelo não vira exceção: fica em `erro`, com o que já foi gasto e buscado."""
         execucao = Execucao(pergunta, config, datetime.now(UTC).isoformat(timespec="seconds"))
         inicio = time.perf_counter()

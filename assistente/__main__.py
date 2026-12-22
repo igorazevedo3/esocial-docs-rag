@@ -16,7 +16,7 @@ from assistente.indexar import indexar
 from assistente.itens import Item
 from assistente.leitura import itens_do_manual
 from assistente.rerank import RERANKERS, FaltaModoCompleto
-from assistente.responder import CONFIGS, Assistente, Execucao
+from assistente.responder import CONFIGS, PADRAO, Assistente, Execucao
 from assistente.trechos import CHUNKINGS
 
 
@@ -116,7 +116,7 @@ def main() -> int:
     pergunta.add_argument(
         "--versao", choices=FONTES, help="sem ela, vale a citada na pergunta ou a mais nova"
     )
-    pergunta.add_argument("--config", choices=CONFIGS, default="melhor-busca")
+    pergunta.add_argument("--config", choices=CONFIGS, default=PADRAO)
     pergunta.add_argument("--diagnostico", action="store_true", help="mostra a busca e a conferência")
     args = opcoes.parse_args()
 
