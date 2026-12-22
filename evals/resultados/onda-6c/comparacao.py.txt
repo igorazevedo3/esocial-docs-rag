@@ -1,0 +1,46 @@
+import json
+from concurrent.futures import ThreadPoolExecutor
+from pydantic import BaseModel
+from assistente import banco,llm
+from assistente.busca import Buscador,fundir
+from assistente.embeddings import gerar
+from evals.busca import _compacto
+from evals.gabarito import carregar_tudo
+from evals.metricas import recall,rr
+S='/tmp/claude-1000/s/414626850871/scratchpad/'
+class Consulta(BaseModel):
+    consulta: str
+I='''Você prepara uma busca no Manual de Orientação do eSocial (MOS). Reescreva a pergunta com as palavras que o manual usaria: o nome e o código do evento, o nome oficial da situação e a parte do manual que responde, como "Conceito" ou "Prazo de envio". Mantenha campos, códigos e datas que a pergunta citar. Não responda à pergunta. Uma linha, até 30 palavras.'''
+casos=[c for c in carregar_tudo() if c.get('fontes')]
+custo=0
+def re(c):
+    s,u=llm.perguntar(I,c['pergunta'],Consulta); return (s.consulta if s else c['pergunta']),u.custo_usd,u.segundos
+with ThreadPoolExecutor(8) as f: R=[list(f.map(re,casos)) for _ in range(2)]
+custo=sum(x[1] for r in R for x in r); print('reescrita US$',round(custo,4),'mediana s',sorted(x[2] for x in R[0])[len(casos)//2])
+json.dump([[c['id'],c['pergunta'],R[0][i][0],R[1][i][0]] for i,c in enumerate(casos)],open(S+'reescritas.json','w'),ensure_ascii=False,indent=1)
+with banco.conectar() as con:
+    for m in('text-embedding-3-small','text-embedding-3-large'):
+        cache={}
+        def g(t,mod):
+            if t[0] not in cache: cache[t[0]]=gerar(t,mod)[0]
+            return [cache[t[0]]]
+        todos=[c['pergunta'] for c in casos]+[x[0] for r in R for x in r]
+        for i in range(0,len(todos),100):
+            for t,v in zip(todos[i:i+100],gerar(todos[i:i+100],m)): cache[t]=v
+        B={v:Buscador(con,v,'item',g,m) for v in('05.2025','13.2026')}
+        for modo in('vetorial','hibrida'):
+            for k in(None,0,1):
+                pos={}
+                for i,c in enumerate(casos):
+                    L={}
+                    for v in {f['versao'] for f in c['fontes']}:
+                        b=B[v]; T=b.trechos(); ls=[]
+                        for q in [c['pergunta']]+([R[k][i][0]] if k is not None else []):
+                            ls.append(b._vetorial(q))
+                            if modo=='hibrida': ls.append(b._bm25.buscar(q,50))
+                        L[v]=[T[x] for x,_ in fundir(*ls)]
+                    pos[c['id']]=[next((n for n,t in enumerate(L[f['versao']],1) if _compacto(f['trecho']) in _compacto(t.texto)),None) for f in c['fontes']]
+                A=[p for i,p in pos.items() if i[0]!='C']; C=[p for i,p in pos.items() if i[0]=='C']
+                n=lambda P,k:sum(x is not None and x<=k for p in P for x in p)
+                md=lambda P,f:round(sum(map(f,P))/len(P),2)
+                print(m[-7:],modo,'reescrita',k,'| top5',n(A,5)+n(C,5),'antigas',n(A,5),'/39 rec5',md(A,lambda p:recall(p,5)),'mrr',md(A,rr),'| C top5',n(C,5),'/15 top10',n(C,10),'| perdidas',{i:p for i,p in pos.items() if any(x is None or x>5 for x in p)} if k!=1 and modo=='hibrida' else '')

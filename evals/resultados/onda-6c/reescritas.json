@@ -1,0 +1,224 @@
+[
+ [
+  "D01",
+  "Até quando preciso comunicar um acidente de trabalho no eSocial?",
+  "Evento S-2210 — Comunicação de Acidente de Trabalho: Prazo de envio da comunicação de acidente de trabalho.",
+  "S-2210 – Comunicação de Acidente de Trabalho (CAT): qual é o prazo de envio do evento?"
+ ],
+ [
+  "D02",
+  "Quais empregadores precisam informar o exame toxicológico?",
+  "S-2221 – Exame Toxicológico do Motorista Profissional Empregado: Quem está obrigado a informar o evento?",
+  "S-2221 — Exame Toxicológico do Motorista Profissional Empregado: Conceito — empregadores obrigados a informar o exame toxicológico."
+ ],
+ [
+  "D03",
+  "Qual é o prazo geral para informar o desligamento de um empregado?",
+  "No evento S-2299 – Desligamento, qual é o prazo de envio para informar o desligamento de empregado?",
+  "S-2299 – Desligamento: qual o prazo de envio para informar o desligamento de empregado, conforme a seção “Prazo de envio”? "
+ ],
+ [
+  "D04",
+  "Já fechei a folha do mês e preciso corrigir um evento periódico. Qual evento reabre o movimento?",
+  "Evento S-1298 — Reabertura dos Eventos Periódicos: Conceito.",
+  "S-1298 – Reabertura dos Eventos Periódicos: Conceito da reabertura do movimento após o fechamento da folha."
+ ],
+ [
+  "D05",
+  "O registro preliminar de admissão, S-2190, é obrigatório?",
+  "S-2190 – Registro Preliminar de Trabalhador: qual é a obrigatoriedade de envio do evento, conforme a seção “Quem está obrigado”?.",
+  "No evento S-2190 — Registro Preliminar de Trabalhador, quem está obrigado ao envio?"
+ ],
+ [
+  "D06",
+  "No fim de um afastamento, informo o último dia afastado ou o dia em que a pessoa voltou?",
+  "S-2230 – Afastamento Temporário: término do afastamento; data do último dia afastado ou do retorno (Informações adicionais).",
+  "S-2230 – Afastamento Temporário: preenchimento do campo {dtTerm} na situação de término do afastamento temporário — leiaute do evento."
+ ],
+ [
+  "T01",
+  "O que informo em {ultDiaTrab}?",
+  "No evento S-2230 – Afastamento Temporário, na situação de afastamento temporário, o que informar no campo {ultDiaTrab}, conforme a descrição dos campos?",
+  "No evento S-2230 – Afastamento Temporário, o que informar no campo {ultDiaTrab}, conforme o Leiaute?"
+ ],
+ [
+  "T02",
+  "Quando o campo {remunSuc} deve ser [S]?",
+  "No evento S-1200 – Remuneração de trabalhador vinculado ao RGPS, em que situação informar {remunSuc} como [S]? Seção: Conceito.",
+  "No evento S-1200 – Remuneração de trabalhador vinculado ao RGPS, em que situação de remuneração devida a trabalhador sucessor deve ser informado [S] no campo {remunSuc} (Conceito)?."
+ ],
+ [
+  "T03",
+  "Como preencho {transDCTFWeb} para transmitir a DCTFWeb automaticamente?",
+  "No evento S-1299 — Fechamento dos Eventos Periódicos, como preencher {transDCTFWeb} para transmissão automática da DCTFWeb? Leiaute do evento.",
+  "No evento S-1299 – Fechamento dos Eventos Periódicos, como preencher {transDCTFWeb} para transmitir a DCTFWeb automaticamente? (Informações adicionais)"
+ ],
+ [
+  "T04",
+  "Posso usar o código [6] em {racaCor} para um empregado admitido em 2026?",
+  "No evento S-2200 – Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador, no Leiaute, qual regra se aplica ao código 6 do campo {racaCor} para empregado admitido em 2026?",
+  "Evento S-2200 – Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador: campo {racaCor}, código [6], na situação de admissão de empregado em 2026 — leiaute do evento."
+ ],
+ [
+  "T05",
+  "Para que serve {perRef} dentro do grupo [infoPerAnt] do S-1200?",
+  "S-1200 – Remuneração de trabalhador vinculado ao RGPS: descrição do campo {perRef} no grupo [infoPerAnt] (Informações de períodos anteriores).",
+  "Conceito do evento S-1200 – Remuneração de trabalhador vinculado ao RGPS: finalidade do campo {perRef} no grupo [infoPerAnt] (Informações de períodos anteriores)."
+ ],
+ [
+  "T06",
+  "Em que situação uso rubrica com natureza [9253]?",
+  "Evento S-1010 – Tabela de Rubricas: natureza da rubrica [9253]; seção “Conceito” — em que situação se utiliza essa rubrica?",
+  "No evento S-1010 – Tabela de Rubricas, Tabela 3 – Natureza das Rubricas da Folha de Pagamento: situação de uso da natureza [9253] – Auxílio-creche."
+ ],
+ [
+  "M01",
+  "Alterei a jornada de um empregado em 20/12/2026. Que orientação sigo no S-2206?",
+  "S-2206 – Alteração de Contrato de Trabalho: qual orientação do Prazo de envio se aplica à alteração da jornada em 20/12/2026?",
+  "S-2206 – Alteração de Contrato de Trabalho: alteração da jornada de trabalho em 20/12/2026; seção “Prazo de envio”."
+ ],
+ [
+  "M02",
+  "Um empregado se afastou para o serviço militar obrigatório. Além do afastamento, o que informo na remuneração?",
+  "Evento S-1200 — Remuneração de trabalhador vinculado ao RGPS: situação “Afastamento para prestação do serviço militar obrigatório”; seção “Informações adicionais”: o que informar na remuneração além do afastamento registrado no S-2230 — Afastamento Temporário?",
+  "No evento S-1200 – Remuneração de trabalhador vinculado ao RGPS, o que informar na remuneração durante afastamento temporário por serviço militar obrigatório (motivo 7), conforme Informações adicionais?"
+ ],
+ [
+  "M03",
+  "Vou retificar um desligamento e isso reduz a base do FGTS. Que procedimento o manual manda seguir, e a retificação fora do prazo exige algo?",
+  "Evento S-2299 – Desligamento: procedimento para retificação com redução da base de cálculo do FGTS e exigências para envio fora do prazo, em “Retificação” e “Prazo de envio”.",
+  "Evento S-2299 – Desligamento: retificação com redução da base de cálculo do FGTS e retificação extemporânea; procedimento e exigências (Prazo de envio)."
+ ],
+ [
+  "M04",
+  "Minha empresa não teve nenhum fato gerador neste ano. Preciso enviar o S-1299 todo mês? E se eu fosse MEI?",
+  "S-1299 – Fechamento dos Eventos Periódicos: situação “Sem Movimento”; envio mensal por empregador sem fatos geradores neste ano e tratamento para MEI — Conceito e Prazo de envio.",
+  "S-1299 – Fechamento dos Eventos Periódicos: ausência de fatos geradores (“Sem Movimento”), obrigatoriedade e prazo de envio mensal, inclusive para MEI — Conceito e Prazo de envio."
+ ],
+ [
+  "M05",
+  "No desligamento, já sei que devo valores de meses anteriores ao empregado. Onde lanço e como indico o mês de cada valor?",
+  "No evento S-2299 – Desligamento, como informar valores devidos de competências anteriores e indicar a competência de cada valor? Conceito e informações adicionais.",
+  "S-2299 – Desligamento: remuneração de períodos anteriores; em qual grupo informar as verbas e como preencher perRef? (Informações de períodos anteriores)"
+ ],
+ [
+  "M06",
+  "A Receita mudou o CPF de um beneficiário. Corrijo com o S-2205?",
+  "S-2205 – Alteração de Dados Cadastrais do Trabalhador: alteração do CPF pela Receita Federal; seção “Conceito”.",
+  "S-2205 – Alteração de Dados Cadastrais do Trabalhador: alteração do CPF do beneficiário pela Receita Federal; Conceito."
+ ],
+ [
+  "V01",
+  "O que mudou entre as versões 05.2025 e 13.2026 quando o S-2190 é enviado sem o grupo [infoRegCTPS]?",
+  "Quais alterações ocorreram, nas versões 05.2025 e 13.2026, no evento S-2190 — Registro Preliminar de Trabalhador, no envio sem o grupo [infoRegCTPS], conforme o Conceito?",
+  "No evento S-2190 — Registro Preliminar de Trabalhador —, quais diferenças há entre as versões 05.2025 e 13.2026 para envio sem o grupo [infoRegCTPS], nas Informações adicionais?"
+ ],
+ [
+  "V02",
+  "As formas de enviar um evento de afastamento mudaram da versão 05.2025 para a 13.2026?",
+  "Evento S-2230 – Afastamento Temporário: procedimento de envio nas versões 05.2025 e 13.2026.",
+  "Evento S-2230 – Afastamento Temporário: houve alteração nas formas de envio entre as versões 05.2025 e 13.2026? (Conceito)"
+ ],
+ [
+  "V03",
+  "Qual código de {tpPgto} o manual indica no S-1210 para verbas de desligamento de servidor informadas no S-1202? Compare as versões 05.2025 e 13.2026.",
+  "S-1210 – Pagamentos de Rendimentos do Trabalho, «Informações adicionais»: código de {tpPgto} para verbas de desligamento de servidor informadas no S-1202; comparar versões 05.2025 e 13.2026.",
+  "S-1210 – Pagamentos de Rendimentos do Trabalho: código de {tpPgto} para pagamento de verbas rescisórias de servidor informado no S-1202 – Remuneração de servidor vinculado a RPPS; seção «Informações adicionais», versões 05.2025 e 13.2026."
+ ],
+ [
+  "V04",
+  "Na transferência de empregados entre CPF, qual {mtvDeslig} o manual manda usar em cada versão?",
+  "S-2299 – Desligamento, Tabela 19 – Motivos de Desligamento: códigos de mtvDeslig aplicáveis à transferência de empregado entre empregadores pessoa física, conforme cada versão do MOS.",
+  "S-2299 – Desligamento: situação de transferência de empregado entre empregadores CPF, tabela de motivos do desligamento (mtvDeslig) e alterações em cada versão do MOS."
+ ],
+ [
+  "V05",
+  "Não acho mais o campo {qtdHorSem} no item 10.9 do S-2200. Ele mudou de nome?",
+  "S-2200 – Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador: item 10.9, campo {qtdHorSem} — houve mudança de nome?",
+  "No evento S-2200 – Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador, na seção Leiaute, item 10.9, houve alteração do nome do campo {qtdHorSem}? "
+ ],
+ [
+  "V06",
+  "Pela versão 05.2025, o que eu fazia quando uma pessoa com deficiência deixava de contar para a cota?",
+  "No evento S-2200 — Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador, qual procedimento para trabalhador com deficiência que deixa de ser considerado para a cota? Conceito — MOS versão 05.2025.",
+  "MOS eSocial versão 05.2025 — evento S-2205, Alteração de Dados Cadastrais do Trabalhador: deixar de ser considerado pessoa com deficiência ou reabilitado para fins de cota; seção Conceito."
+ ],
+ [
+  "F01",
+  "Preciso preencher {infoCota} ao admitir uma pessoa com deficiência?",
+  "S-2200 — Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador: preenchimento de {infoCota} na admissão de pessoa com deficiência — Informações de deficiência",
+  "S-2200 – Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador: admissão de pessoa com deficiência, campo infoCota — seção Leiaute."
+ ],
+ [
+  "F02",
+  "Minha indústria recolhia contribuições a terceiros por convênio. Para a competência 06/2026, que código de terceiros uso na lotação?",
+  "No evento S-1020 – Tabela de Lotações Tributárias, em Informações adicionais sobre o campo {codTercs}: para a competência 06/2026, qual código de terceiros informar no caso de recolhimento por convênio?",
+  "S-1020 – Tabela de Lotações Tributárias: Leiaute, campo codTercs (Código de Terceiros), recolhimento por convênio na competência 06/2026"
+ ],
+ [
+  "F03",
+  "Admiti um empregado em 10/12/2026 com um único descanso semanal e usei o código 4 em {tpJornada}. Preciso enviar mais alguma coisa?",
+  "No evento S-2200, em {tpJornada}, código 4 — jornada semanal com um descanso semanal: há informação adicional a enviar? MOS: Informações do horário contratual.",
+  "S-2200 – Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador: empregado admitido em 10/12/2026, com um único descanso semanal e {tpJornada}=4; preenchimento e informações adicionais."
+ ],
+ [
+  "C01",
+  "Preciso informar alguma coisa quando um empregado sai de férias? Até quando?",
+  "S-2230 – Afastamento Temporário: situação “Gozo de férias ou recesso”; Conceito e Prazo de envio.",
+  "Evento S-2230 – Afastamento Temporário: situação “Gozo de férias ou recesso”; seção “Prazo de envio”."
+ ],
+ [
+  "C02",
+  "Contratei um funcionário que começa na segunda-feira. Até quando mando a admissão?",
+  "Evento S-2200 – Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador: Prazo de envio da admissão de empregado com início das atividades na segunda-feira?",
+  "S-2200 – Cadastramento Inicial do Vínculo e Admissão/Ingresso de Trabalhador: Prazo de envio da admissão de empregado com início na segunda-feira."
+ ],
+ [
+  "C03",
+  "Uma funcionária se casou e mudou o estado civil. Preciso avisar o eSocial? Qual é o prazo?",
+  "S-2205 – Alteração de Dados Cadastrais do Trabalhador: alteração do estado civil da trabalhadora; qual o prazo de envio?",
+  "No evento S-2205 — Alteração de Dados Cadastrais do Trabalhador, como registrar a alteração do estado civil e qual é o prazo de envio?"
+ ],
+ [
+  "C04",
+  "Dei um aumento de salário para um empregado. O que envio e até quando?",
+  "S-2206 — Alteração de Contrato de Trabalho: aumento salarial; quais informações devem ser enviadas e qual o prazo de envio?",
+  "No evento S-2206 – Alteração de Contrato de Trabalho, qual procedimento se aplica à alteração salarial e qual o prazo de envio? Consulte “Conceito” e “Prazo de envio”."
+ ],
+ [
+  "C05",
+  "Mandei uma informação por engano e quero apagar. Como faço?",
+  "Evento Exclusão de Eventos (S-3000): exclusão de informação enviada indevidamente — Conceito e procedimento de exclusão.",
+  "S-3000 – Exclusão de Eventos: exclusão de evento enviado indevidamente — Conceito e procedimento de envio."
+ ],
+ [
+  "C06",
+  "A Justiça mandou aceitar de volta um empregado que eu tinha demitido. O que envio e até quando?",
+  "Evento S-2298 – Reintegração: Conceito e Prazo de envio para reintegração de empregado por determinação judicial.",
+  "Evento S-2298 – Reintegração: reintegração de empregado por determinação judicial; Conceito e Prazo de envio."
+ ],
+ [
+  "C07",
+  "Vou ter um estagiário na empresa. Preciso cadastrar? Tem prazo?",
+  "Evento S-2300 – Trabalhador Sem Vínculo de Emprego/Estatutário – Início: Conceito e Prazo de envio do cadastramento de estagiário.",
+  "S-2300 — Trabalhador Sem Vínculo de Emprego/Estatutário – Início: Estagiário (categoria 901); Conceito e Prazo de envio."
+ ],
+ [
+  "C08",
+  "O empregado fez o exame médico periódico da empresa. Quando tenho que mandar isso?",
+  "Evento S-2220 – Monitoramento da Saúde do Trabalhador: Prazo de envio do exame médico periódico?",
+  "S-2220 – Monitoramento da Saúde do Trabalhador: qual o Prazo de envio do evento referente ao exame médico periódico?"
+ ],
+ [
+  "C09",
+  "Fiz um acordo na Justiça do Trabalho com um ex-empregado. Que evento envio e qual é o prazo?",
+  "No evento S-2500 – Processo Trabalhista, qual é o procedimento para acordo celebrado na Justiça do Trabalho e qual o Prazo de envio?",
+  "S-2500 – Processo Trabalhista: acordo judicial homologado; consulte as seções Conceito e Prazo de envio."
+ ],
+ [
+  "C10",
+  "Uma empregada teve bebê e entrou de licença. Qual evento e qual código uso?",
+  "No evento S-2230 – Afastamento Temporário, qual código da Tabela 18 – Motivos de Afastamento corresponde à situação Licença-Maternidade?",
+  "No evento S-2230 – Afastamento Temporário, qual código da Tabela 18 – Motivos de Afastamento corresponde à situação “Licença maternidade”?"
+ ]
+]

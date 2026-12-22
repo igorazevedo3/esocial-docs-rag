@@ -453,3 +453,21 @@ Igor tinha escolhido publicar como estudo de caso e mudou de ideia: melhorar ant
 - **Perguntas:** as 27 antigas que têm fonte e as 10 do dia a dia, 54 fontes.
 - **Escolho** a que põe mais fontes entre as 5 primeiras. Até 2 de diferença é empate, e vence a mais simples: sem reescrita, depois a híbrida, que é a atual, depois o `3-small`. A escolhida precisa atingir recall@5 de 0,85 e MRR de 0,70 nas antigas.
 - A reescrita roda duas vezes, porque o texto dela varia, e vale a pior das duas.
+
+### Resultado: `3-large` na busca vetorial, sem reescrita
+
+| Busca, corte por item | Fontes no top 5, de 54 | recall@5 antigas | MRR antigas | Dia a dia no top 5, de 15 |
+| --- | ---: | ---: | ---: | ---: |
+| `3-small` híbrida (atual) | 35 | 0,80 | 0,71 | 3 |
+| `3-small` híbrida, com reescrita | 41 e 41 | 0,89 e 0,85 | 0,76 e 0,80 | 6 e 7 |
+| `3-small` vetorial | 38 | 0,83 | 0,65 | 6 |
+| `3-small` vetorial, com reescrita | 38 e 41 | 0,74 e 0,83 | 0,69 e 0,73 | 8 e 8 |
+| `3-large` híbrida | 37 | 0,87 | 0,78 | 3 |
+| `3-large` híbrida, com reescrita | 42 e 43 | 0,89 e 0,93 | 0,75 e 0,81 | 7 e 7 |
+| **`3-large` vetorial** | **40** | **0,89** | **0,77** | 5 |
+| `3-large` vetorial, com reescrita | 43 e 40 | 0,93 e 0,85 | 0,81 e 0,81 | 7 e 7 |
+
+- **Escolhida pela regra:** `3-large` vetorial. Fica a 2 fontes da melhor (42 na pior rodada), então é empate, e não paga outra chamada nem os 2,5 s da reescrita. As duas metas da busca são atingidas.
+- **A BM25 atrapalha as perguntas do dia a dia:** quem não usa a palavra do manual recebe trechos de outro assunto.
+- **O dia a dia continua fraco na primeira busca,** com 5 de 15 fontes. Quem precisa resolver o resto é a segunda busca.
+- **Custo:** cerca de US$ 0,01.
