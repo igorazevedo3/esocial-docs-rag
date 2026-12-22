@@ -104,3 +104,27 @@ def test_indice_incompleto_avisa_em_vez_de_buscar_pela_metade(conexao: banco.Con
     ]
     with pytest.raises(IndiceIncompleto, match="1 trechos"):
         Buscador(conexao, "a", incompletos[0], gerar_falso).buscar("jornada")
+
+
+class ReordenadorFalso:
+    """Dá nota maior a quem fala de multa. Serve para saber de antemão a nova ordem."""
+
+    nome = "falso"
+    preparados: list[str] = []
+
+    def preparar(self, trechos: list) -> None:  # type: ignore[type-arg]
+        self.preparados += [t.texto for t in trechos]
+
+    def pontuar(self, pergunta: str, trechos: list) -> list[float]:  # type: ignore[type-arg]
+        return [t.texto.count("multa") for t in trechos]
+
+
+def test_reranker_reordena_e_guarda_a_posicao_da_fusao(conexao: banco.Conexao) -> None:
+    indexar_itens(conexao, manual("a", "Jornada, jornada.", "Jornada e multa.", "Um acidente."), gerar_falso)
+    buscador = Buscador(conexao, "a", "item", gerar_falso)
+    sem = buscador.buscar("jornada")
+    com = buscador.buscar("jornada", reordenador=ReordenadorFalso())
+    assert [r.trecho.texto for r in sem][:2] == ["1. Jornada, jornada.", "2. Jornada e multa."]
+    assert com[0].trecho.texto == "2. Jornada e multa."
+    assert (com[0].posicao, com[0].fusao) == (1, 2)
+    assert {"embedding", "busca", "preparo", "reranker"} <= set(buscador.tempos)
