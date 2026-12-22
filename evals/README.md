@@ -73,7 +73,7 @@ Veja os relatórios da [onda 5](../docs/relatorios/onda-5-resposta.md) e da [ond
 
 ```bash
 uv run --env-file .env python -m evals.resposta --configs agentic-conferido
-uv run --env-file .env --group juiz python -m evals.juiz    # cerca de US$ 0,09 com --sem-ragas. O Ragas gasta à parte
+uv run --env-file .env --group juiz python -m evals.juiz    # cerca de US$ 0,09 com --sem-ragas. O Ragas gasta mais, e o valor fica registrado
 uv run python -m evals.conferir                             # a conferência às cegas
 uv run python -m evals.relatorio_resposta
 ```

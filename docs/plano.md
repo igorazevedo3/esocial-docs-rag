@@ -145,7 +145,7 @@ Fora do plano original. Atinge a meta da busca e melhora as perguntas do dia a d
 
 **Aceite**
 
-- [ ] Configuração congelada em commit antes da rodada reservada.
+- [x] Configuração congelada em commit antes da rodada reservada.
 - [ ] Metas e travas atendidas.
 - [ ] Todo número do README aponta para um resultado salvo.
 - [x] Fonte, licença do manual e autoria com IA declaradas.

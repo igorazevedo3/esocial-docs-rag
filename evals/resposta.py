@@ -20,7 +20,7 @@ from assistente.embeddings import conferir_chave, gerar
 from assistente.leitura import itens_do_manual
 from assistente.responder import CONFIGS, PARA_O_MODELO, Assistente
 from evals.busca import PASTA, estado_do_codigo
-from evals.gabarito import carregar_tudo
+from evals.gabarito import carregar_reservadas, carregar_tudo
 from evals.metricas import percentil
 
 EM_PARALELO = 4
@@ -82,9 +82,12 @@ def uma_por_linha(saida: dict[str, Any]) -> str:
     return texto + "\n"
 
 
-def rodar(pasta: Path, configs: list[str], tipos: list[str] | None = None) -> Path:
+def rodar(
+    pasta: Path, configs: list[str], tipos: list[str] | None = None, reservadas: Path | None = None
+) -> Path:
     conferir_chave()
-    casos = [c for c in carregar_tudo() if not tipos or c["tipo"] in tipos]
+    todos = carregar_reservadas(reservadas) if reservadas else carregar_tudo()
+    casos = [c for c in todos if not tipos or c["tipo"] in tipos]
     ler_itens = cache(itens_do_manual)
     for versao in ("05.2025", "13.2026"):
         ler_itens(versao)
@@ -128,8 +131,9 @@ def main() -> int:
     opcoes.add_argument("--pasta", type=Path, default=PASTA, help="onde gravar o resultado")
     opcoes.add_argument("--configs", nargs="+", choices=CONFIGS, default=list(CONFIGS)[:3])
     opcoes.add_argument("--tipos", nargs="+", help="só estes tipos de pergunta, como dia_a_dia")
+    opcoes.add_argument("--reservadas", type=Path, help="roda só as perguntas deste arquivo congelado")
     args = opcoes.parse_args()
-    arquivo = rodar(args.pasta, args.configs, args.tipos)
+    arquivo = rodar(args.pasta, args.configs, args.tipos, args.reservadas)
     for linha in json.loads(arquivo.read_text("utf-8"))["linhas"]:
         print({k: v for k, v in linha.items() if k != "perguntas"})
         for x in linha["perguntas"]:

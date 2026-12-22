@@ -510,3 +510,13 @@ O juiz apontou 4 suspeitas, e Igor conferiu todas, sabendo o motivo do juiz: C04
 | Licença MIT só para o código | Uma licença para tudo | O manual é CC BY-ND 3.0 e não está no repositório. |
 
 Igor confirmou a pergunta ao vivo (onda 8), com 5 perguntas por visitante e 50 no total, por dia.
+
+### Parte 2: regra da rodada reservada, escrita antes de rodar
+
+- **Configuração congelada:** o assistente como está neste commit. Nada em `assistente/` muda até o resultado.
+- **Arquivo:** só roda se o código de conferência for o do `manifesto.json`, de antes do código.
+- **Rodadas:** três, com as 16 perguntas, 48 execuções. Todas contam. Se uma cair por falha de rede, só o que faltou roda de novo.
+- **Metas nas reservadas:** ao menos 39 certas em 48 (80%), recusa indevida até 10%, recall@5 de 0,85, MRR de 0,70, fidelidade média de 0,90 e custo médio até US$ 0,01.
+- **Fidelidade:** medida na primeira rodada reservada e na primeira rodada da onda 6c, para completar as metas de desenvolvimento. As outras rodadas não são medidas, para poupar créditos.
+- **Travas:** resposta inventada, regra de versão ou data errada, uma citação grave, ou mais de 3 respostas com citação leve. Igor confirma cada suspeita.
+- **Passou em tudo:** o projeto é lançado. **Falhou em algo:** sai como estudo de caso, com o que falhou no README. Nada é ajustado depois de ver o resultado.

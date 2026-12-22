@@ -118,3 +118,10 @@ def test_nota_ja_paga_nao_e_pedida_de_novo(tmp_path: Path, monkeypatch: pytest.M
         nota = juiz.julgar_guardando("agentic D01", tmp_path / "x.parcial", {"id": "D01"}, {}, [])
         assert nota == {"certa": True}
     assert pedidas == ["D01"]
+
+
+def test_custo_da_chamada_do_ragas_usa_o_preco_do_modo() -> None:
+    uso = {"prompt_tokens": 1_000_000, "completion_tokens": 200_000}
+    assert juiz.custo_da_chamada({"usage": uso, "service_tier": "flex"}) == pytest.approx(1.0)
+    assert juiz.custo_da_chamada({"usage": uso, "service_tier": "default"}) == pytest.approx(2.0)
+    assert juiz.custo_da_chamada({}) == 0

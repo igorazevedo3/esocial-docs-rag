@@ -1,6 +1,6 @@
 # eSocial Docs RAG
 
-[Leia em português](README.pt.md)
+[Leia em português](README.pt.md) · **[Open the page](https://esocial-docs-rag.streamlit.app)**
 
 **An assistant that answers questions about a 435-page Brazilian government manual, quotes the exact sentence and page, and says when the manual has no answer. On the development questions, it got 55 of 64 runs right.**
 
@@ -11,6 +11,8 @@
 - **Status.** Not released yet. The 16 held-back questions run only at release, and the result may be lower.
 
 ![An answer with the quoted sentence, and technical mode showing where the search ranked each passage](docs/imagens/resposta.png)
+
+The page opens with recorded examples. Live questions are not on yet. If nobody has visited it for 12 hours, it asks you to wake it up with one click.
 
 The page, the code, the docs and the pull requests are in Portuguese, like the manual.
 

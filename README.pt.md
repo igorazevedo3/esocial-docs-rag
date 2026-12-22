@@ -1,6 +1,6 @@
 # Assistente do Manual do eSocial
 
-[Read in English](README.md)
+[Read in English](README.md) · **[Abra a página](https://esocial-docs-rag.streamlit.app)**
 
 **Um assistente que responde perguntas sobre um manual do governo de 435 páginas, mostra a frase exata e a página, e avisa quando o manual não responde. Nas perguntas de desenvolvimento, acertou 55 de 64 execuções.**
 
@@ -11,6 +11,8 @@
 - **Situação.** Ainda não foi lançado. As 16 perguntas reservadas só rodam no lançamento, e o resultado pode ser menor.
 
 ![Uma resposta com a frase citada, e o modo técnico mostrando a posição de cada trecho na busca](docs/imagens/resposta.png)
+
+A página abre com exemplos gravados. A pergunta ao vivo ainda não está ligada. Se ninguém a visitou nas últimas 12 horas, ela pede um clique para acordar.
 
 ## Como funciona
 
