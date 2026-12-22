@@ -558,3 +558,21 @@ Corrige o erro que bloqueou o lançamento, antes de abrir a pergunta ao vivo com
 - **Entra só se,** somando as duas: nenhuma citação grave nas 128 respostas, com a confirmação de Igor; ao menos 52 certas em 64 nas antigas, 16 em 20 no dia a dia, 26 em 32 nas da prova final e 10 em 12 nas novas.
 - **Se não passar,** não há nova rodada nesta onda.
 - **Nota da RN2:** o código passa a aceitar "não tenho essa versão" como recusa certa. Os resultados antigos não são recalculados.
+
+### Resultado: não passou, e a correção não entra
+
+Rodou em 22/12/2026, com o código do commit `97b1095`.
+
+| Soma das duas rodadas | Mínimo | Resultado |
+| --- | ---: | ---: |
+| 32 antigas | 52 de 64 | 54 (27 e 27) |
+| 10 do dia a dia | 16 de 20 | **15** (7 e 8) |
+| 16 da prova final | 26 de 32 | **25** (12 e 13) |
+| 6 novas, com o caso não dito | 10 de 12 | 11 (6 e 5) |
+
+- **O que melhorou:** na RM2, o assistente parou de supor que o sindicato paga. Mas continuou errado nas duas rodadas: em uma, omitiu o pagamento só pelo empregador, e na outra, recusou.
+- **O que piorou:** as recusas indevidas foram 7 em 106. A versão atual não teve nenhuma nas últimas rodadas das 32 antigas, nem na prova final. Em P04, ele listou as exceções, perdeu a regra geral dos 10 dias e recusou.
+- **As suspeitas não foram conferidas por Igor.** O juiz apontou 10 respostas, mas o resultado já estava decidido pelas notas.
+- **Limites:** a versão atual não rodou nas 6 perguntas novas, e a comparação com ela usa rodadas de outro momento.
+- **O que fica:** as perguntas, os resultados e o conserto da nota. As três instruções voltaram ao que eram. A versão testada está no commit `97b1095`.
+- **Custo:** US$ 0,45, com teto de US$ 0,55.

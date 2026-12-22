@@ -150,6 +150,15 @@ Fora do plano original. Atinge a meta da busca e melhora as perguntas do dia a d
 - [x] Todo número do README aponta para um resultado salvo.
 - [x] Fonte, licença do manual e autoria com IA declaradas.
 
+## Onda 7b: não supor o que a pessoa não disse
+
+Fora do plano original. Tenta corrigir o erro que bloqueou o lançamento, antes da pergunta ao vivo.
+
+**Aceite**
+
+- [x] Seis perguntas novas em que falta dizer o caso, com fonte conferida.
+- [x] Correção medida com a regra escrita antes. Não passou e não foi adotada.
+
 ## Onda 8: pergunta ao vivo
 
 Confirmada por Igor em 22/12/2026: quem não é técnico precisa fazer a própria pergunta. Deixou de ser a primeira da lista de cortes. Entra só depois do lançamento.

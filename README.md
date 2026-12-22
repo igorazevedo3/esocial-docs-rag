@@ -160,7 +160,7 @@ scripts/     verify.sh: lint, types and tests, without calling the LLM
 
 ## Limitations
 
-- **It can turn a special case into a general rule.** This is the error that blocked the release.
+- **It can turn a special case into a general rule.** This is the error that blocked the release. [A fix was tested](docs/decisoes.md) and not adopted: it stopped the assumption, but the assistant started refusing questions it should answer.
 - **It can be wrong.** Check the manual before acting. This is an independent project, not an official channel.
 - **It covers two versions of the manual,** 05.2025 and 13.2026, and does not cover laws or fines.
 - **Each question stands alone.** It does not remember the previous one.
