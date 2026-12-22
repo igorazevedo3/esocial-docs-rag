@@ -143,6 +143,8 @@ def julgar(caso: dict[str, Any], execucao: dict[str, Any], lidos: list[Trecho]) 
 
 async def fidelidades(pedidos: list[tuple[str, str, list[str]]]) -> list[float | None]:
     """Ragas: quebra a resposta em afirmações e vê quantas os trechos lidos sustentam."""
+    if not pedidos:
+        return []
     os.environ["RAGAS_DO_NOT_TRACK"] = "true"
     from openai import AsyncOpenAI
     from ragas.llms import llm_factory
@@ -190,12 +192,17 @@ def main() -> int:
     opcoes = argparse.ArgumentParser(prog="python -m evals.juiz")
     opcoes.add_argument("--arquivo", type=Path, help="a execução a julgar. Sem isso, a mais recente")
     opcoes.add_argument("--pasta", type=Path, default=PASTA, help="onde gravar as notas")
+    opcoes.add_argument(
+        "--sem-ragas", action="store_true", help="não mede a fidelidade, que gasta à parte e sem registro"
+    )
     args = opcoes.parse_args()
     arquivo, dados = ler_execucao(args.arquivo)
     casos, guardados = {c["id"]: c for c in carregar()}, todos_os_trechos()
     pares = [(linha["config"], p) for linha in dados["linhas"] for p in linha["perguntas"]]
     lidos = [trechos_lidos(p["execucao"], guardados) for _, p in pares]
     respondidas = [i for i, (_, p) in enumerate(pares) if p["situacao"] == "respondida"]
+    if args.sem_ragas:
+        respondidas = []
     pedidos = [
         (
             pares[i][1]["execucao"]["pergunta"],

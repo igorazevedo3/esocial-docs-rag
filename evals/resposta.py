@@ -82,7 +82,7 @@ def uma_por_linha(saida: dict[str, Any]) -> str:
     return texto + "\n"
 
 
-def rodar(pasta: Path) -> Path:
+def rodar(pasta: Path, configs: list[str]) -> Path:
     conferir_chave()
     casos = carregar()
     ler_itens = cache(itens_do_manual)
@@ -100,7 +100,7 @@ def rodar(pasta: Path) -> Path:
             return [conferir(c, assistente.perguntar(c["pergunta"], config).para_gravar()) for c in minhas]
 
     linhas = []
-    for config in CONFIGS:
+    for config in configs:
         inicio = time.perf_counter()
         with ThreadPoolExecutor(EM_PARALELO) as filas:
             partes = filas.map(lambda i, c=config: responder(c, casos[i::EM_PARALELO]), range(EM_PARALELO))
@@ -126,8 +126,9 @@ def rodar(pasta: Path) -> Path:
 def main() -> int:
     opcoes = argparse.ArgumentParser(prog="python -m evals.resposta")
     opcoes.add_argument("--pasta", type=Path, default=PASTA, help="onde gravar o resultado")
+    opcoes.add_argument("--configs", nargs="+", choices=CONFIGS, default=list(CONFIGS)[:3])
     args = opcoes.parse_args()
-    arquivo = rodar(args.pasta)
+    arquivo = rodar(args.pasta, args.configs)
     for linha in json.loads(arquivo.read_text("utf-8"))["linhas"]:
         print({k: v for k, v in linha.items() if k != "perguntas"})
         for x in linha["perguntas"]:

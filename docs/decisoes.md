@@ -258,3 +258,57 @@ Igor escolheu repetir às cegas, em vez de revisar só as cinco. Regras, escrita
 - **Ressalva:** 4 das 15 eram recusas certas, fáceis de julgar.
 - **Vencedora: `agentic`**, com 27 de 32. As três configurações têm trava confirmada, então a regra vale entre todas. Ela passa a ser o padrão do comando `perguntar`.
 - **Em aberto, e bloqueia o lançamento:** citações que não sustentam a afirmação, confirmadas em M02 e V01. A instrução não resolveu.
+
+## Onda 5b: citação que sustenta a afirmação
+
+Onda curta, fora do plano original. Igor confirmou travas de citação na onda 5 e escolheu corrigi-las antes da página.
+
+### Regras escritas antes da primeira execução
+
+- **`agentic-conferido`:** o `agentic` com uma etapa a mais, depois de escrever. Outra chamada ao `gpt-6-luna` lê cada afirmação com suas citações e diz se elas a sustentam.
+- **Se não sustentam:** a resposta volta uma vez para correção, na mesma tentativa extra que já existia. O que falhar de novo é cortado. Se a primeira afirmação for cortada, vira `nao_encontrada`, porque é ela que responde à pergunta.
+- **Se a correção sair pior,** com citação que não existe, vale a primeira versão, já sem o que não se sustentava.
+- **Em uma recusa,** o que não se sustenta é cortado direto, sem outra chamada.
+- **Comparação:** `agentic` e `agentic-conferido` na mesma rodada, com o mesmo juiz, sem mexer nele. Rodo duas vezes e publico a primeira.
+- **Adoto se:** as suspeitas caírem nas duas rodadas, sem perder mais de 2 respostas certas em nenhuma. As suspeitas que sobrarem na rodada publicada, Igor confirma. A trava só fecha com zero confirmadas.
+
+### Mudança depois da primeira medição
+
+As duas primeiras rodadas passaram na regra de adoção: as suspeitas foram de 3 para 0 e de 4 para 1, e as certas, de 25 para 25 e de 27 para 25. Mesmo assim, não parei ali. O revisor derrubava respostas certas, as recusas indevidas subiram para 3 de 27 e as duas metas, de correção e de recusa, deixaram de ser atingidas.
+
+Mudei a instrução do revisor uma vez: só reprovar por diferença que muda o que a pessoa faria, e não pedir citação para o que ela mesma contou na pergunta. A regra de adoção continua a mesma e vale para as duas rodadas novas.
+
+### Segunda mudança, e a última
+
+O ajuste anterior não melhorou. Somando as duas rodadas de cada versão, o revisor rigoroso deixou 1 suspeita e o afrouxado deixou 4, com as mesmas 50 respostas certas de 64.
+
+O problema era usar um rigor só. Cortar uma informação extra não custa nada, e cortar a parte que responde vira recusa. O revisor agora diz se a afirmação é essencial e dá um de três vereditos. No que é extra, sai qualquer dúvida. No que é essencial, sai só o que está errado.
+
+**Critério de parada, escrito antes de medir:** duas rodadas. Fica esta versão se a soma das suspeitas for de até 2 e a das certas, de pelo menos 50. Se não, volta o revisor rigoroso, porque a trava bloqueia o lançamento. Nos dois casos, não mexo mais na instrução. São as mesmas 32 perguntas, e cada ajuste me deixa mais perto de decorá-las.
+
+### Resultado: a conferência foi adotada
+
+- **Passou no critério de parada.** Nas duas rodadas, a versão final somou 1 suspeita e 53 certas. O limite era 2 suspeitas e o mínimo era 50 certas. Contra o `agentic` da mesma rodada, as suspeitas caíram de 3 para 1 e de 4 para 0, e as certas, de 27 para 27 e de 27 para 26.
+- **`agentic-conferido` vira o padrão** do `perguntar`.
+- **Ponto fraco:** as recusas indevidas foram 1 e 4 de 27. A segunda rodada passou da meta de 10%.
+- **Resultado otimista:** é a terceira versão do revisor, medida nas mesmas 32 perguntas.
+- **A trava segue aberta** até Igor conferir a suspeita que sobrou, V01.
+
+### O que deu errado: gastei créditos sem avisar
+
+Rodei seis rodadas de avaliação sem dizer o custo antes, e Igor reclamou. As respostas e o juiz custaram US$ 1,77. O Ragas e o pedaço interrompido do juiz gastaram à parte, sem registro. Interrompi a sexta rodada no meio do juiz e, com a autorização de Igor, julguei as respostas já gravadas, sem o Ragas. Por isso essa rodada não tem fidelidade.
+
+**O que mudou:** o juiz ganhou a opção `--sem-ragas`, e as instruções globais de Igor para agentes agora pedem estimativa e autorização antes de gastar mais de US$ 0,10.
+
+### Igor achou uma recusa errada no roteiro
+
+- **O que houve:** "Até quando comunico um acidente de trabalho?" voltou como `nao_encontrada`. No meu teste, a mesma pergunta tinha sido respondida.
+- **Causa:** a busca, e não a conferência nova. O trecho do prazo ficou em 7º, e o modelo lê 5. A segunda busca depende das palavras que o modelo escolhe, e naquela vez não trouxe o trecho.
+- **Correção:** quando o modelo decide buscar mais, ele também lê do 6º ao 10º da primeira busca. Isso não depende da consulta nova.
+- **Conferido:** 4 respostas certas em 4 com a mesma pergunta, 1 em 1 com "Qual o prazo da CAT?", e a do salário mínimo seguiu recusada. Nas rodadas gravadas, a simulação não perdeu nenhuma fonte e ganhou 1 em 468, então o ganho nas 32 perguntas deve ser pequeno.
+- **O que isso mostra:** o gabarito tem essa pergunta com outra redação, e nela tudo funciona. As 32 perguntas não medem bem a mudança de palavras.
+- **Pendente:** os números da onda 5b são do commit `7d41915`, anterior a esta correção. Medir de novo é gasto e depende da autorização de Igor.
+
+### V01 confirmada: a trava segue aberta
+
+Igor confirmou a suspeita, com gravidade baixa: a resposta omitiu "se optante pelo registro eletrônico", mas os fatos do gabarito estão certos. A regra foi escrita antes de medir e não distingue gravidade, então não a afrouxo depois do resultado. A trava precisa ser resolvida antes da onda 7.

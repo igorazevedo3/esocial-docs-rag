@@ -1,6 +1,7 @@
 """O fluxo da resposta com um modelo falso. Nada aqui usa a internet."""
 
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,7 @@ from assistente import llm, rastro
 from assistente.busca import Resultado
 from assistente.citacao import CitacaoInvalida, achar, conferir
 from assistente.itens import Item, Linha, montar_itens
-from assistente.responder import CONFIGS, Assistente, Decisao, Escrita
+from assistente.responder import CONFIGS, Assistente, Decisao, Escrita, Revisoes
 from assistente.trechos import Trecho, por_item, por_tamanho
 from assistente.versao import citadas, escolher
 
@@ -243,6 +244,19 @@ def test_busca_extra_traz_o_item_apontado_e_nao_repete_trecho() -> None:
     assert execucao.resposta is not None and execucao.resposta.citacoes[0].item == "2"
 
 
+@pytest.mark.parametrize(("basta", "quantos"), [(True, 5), (False, 10)])
+def test_quando_nao_basta_le_tambem_do_6o_ao_10o_da_primeira_busca(
+    monkeypatch: pytest.MonkeyPatch, basta: bool, quantos: int
+) -> None:
+    primeiro = por_item(itens())[0]
+    achados = [Resultado(replace(primeiro, cabecalho=str(n)), n, n, None, n) for n in range(1, 13)]
+    monkeypatch.setattr(
+        BuscadorFalso, "buscar", lambda _, pergunta, modo: achados if pergunta == "Qual é o prazo?" else []
+    )
+    execucao = assistente(ModeloFalso(decisao(basta), escrita(BOA))).perguntar("Qual é o prazo?", "agentic")
+    assert [t.cabecalho for t in execucao.lidos] == [str(n) for n in range(1, quantos + 1)]
+
+
 def test_comparacao_faz_uma_busca_por_versao_e_cita_as_duas() -> None:
     respostas = Escrita(
         situacao="respondida", afirmacoes=[*escrita(BOA).afirmacoes, *escrita(BOA, trecho=2).afirmacoes]
@@ -265,10 +279,85 @@ def test_busca_extra_em_outra_versao_aparece_no_aviso_e_respeita_a_versao_pedida
     assert {v for v, _ in feitas} == {"13.2026"}
 
 
-@pytest.mark.parametrize("config", [c for c in CONFIGS if c != "agentic"])
+@pytest.mark.parametrize("config", [c for c, x in CONFIGS.items() if not x.agentic])
 def test_as_outras_configuracoes_nao_decidem_nem_comparam(config: str) -> None:
     execucao = assistente(ModeloFalso(escrita(BOA))).perguntar("Compare as duas versões", config)
     assert [v for v, _ in feitas] == ["13.2026"] and execucao.decisao is None
+
+
+# --- sustentação
+
+OUTRA = "o prazo de envio é o dia 15"
+
+
+def revisao(*vereditos: bool | str, essenciais: tuple[int, ...] = (1,)) -> Revisoes:
+    nomes = {True: "sustentada", False: "nao_sustentada"}
+    linhas = [
+        {"numero": n, "motivo": "vai além", "essencial": n in essenciais, "veredito": nomes.get(v, v)}  # type: ignore[call-overload]
+        for n, v in enumerate(vereditos, 1)
+    ]
+    return Revisoes.model_validate({"afirmacoes": linhas})
+
+
+def perguntar_conferido(*respostas: BaseModel | None) -> tuple[Any, ModeloFalso]:
+    modelo = ModeloFalso(decisao(True), *respostas)
+    execucao = assistente(modelo).perguntar("Qual é o prazo?", "agentic-conferido")
+    assert execucao.resposta is not None, execucao.erro
+    return execucao, modelo
+
+
+def test_tudo_sustentado_passa_direto() -> None:
+    execucao, modelo = perguntar_conferido(escrita(BOA), revisao(True))
+    assert execucao.resposta.situacao == "respondida" and len(modelo.mensagens) == 3
+
+
+def test_afirmacao_sem_sustentacao_volta_uma_vez_com_o_motivo() -> None:
+    execucao, modelo = perguntar_conferido(
+        escrita(BOA, OUTRA), revisao(True, False), escrita(BOA), revisao(True)
+    )
+    assert "vai além" in modelo.mensagens[3]
+    assert len(execucao.resposta.afirmacoes) == 1 and len(execucao.chamadas) == 5
+
+
+def test_na_segunda_falha_corta_e_refaz_os_numeros() -> None:
+    execucao, _ = perguntar_conferido(
+        escrita(BOA), revisao(False), escrita(BOA, OUTRA, BOA), revisao(True, False, True)
+    )
+    assert execucao.resposta.situacao == "respondida"
+    assert [a.citacoes for a in execucao.resposta.afirmacoes] == [[1], [1]]
+    assert [c.frase for c in execucao.resposta.citacoes] == [BOA]
+
+
+def test_sem_a_parte_essencial_vira_recusa() -> None:
+    execucao, _ = perguntar_conferido(escrita(BOA), revisao(False), escrita(BOA, OUTRA), revisao(False, True))
+    assert execucao.resposta.situacao == "nao_encontrada"
+
+
+@pytest.mark.parametrize(
+    ("essenciais", "ficam", "situacao"),
+    [((1,), 1, "respondida"), ((1, 2), 2, "respondida"), ((2,), 1, "nao_encontrada")],
+)
+def test_falta_de_detalhe_so_corta_o_que_e_extra(
+    essenciais: tuple[int, ...], ficam: int, situacao: str
+) -> None:
+    primeira = "falta_detalhe" if 1 in essenciais else True
+    segunda = "falta_detalhe" if situacao == "respondida" else False
+    execucao, _ = perguntar_conferido(
+        escrita(BOA), revisao(False), escrita(BOA, OUTRA), revisao(primeira, segunda, essenciais=essenciais)
+    )
+    assert len(execucao.resposta.afirmacoes) == ficam and execucao.resposta.situacao == situacao
+
+
+def test_correcao_com_citacao_inventada_usa_a_primeira_versao_limpa() -> None:
+    execucao, modelo = perguntar_conferido(escrita(BOA, OUTRA), revisao(True, False), escrita(RUIM))
+    assert execucao.resposta.situacao == "respondida"
+    assert [a.texto for a in execucao.resposta.afirmacoes] == [f"Afirmação {BOA}"]
+    assert len(modelo.mensagens) == 4, "a versão limpa não é revisada de novo"
+
+
+def test_recusa_corta_sem_pagar_correcao_e_revisao_esquecida_nao_vale() -> None:
+    execucao, modelo = perguntar_conferido(escrita(BOA, OUTRA, situacao="nao_encontrada"), revisao(True))
+    assert len(execucao.resposta.afirmacoes) == 1 and len(modelo.mensagens) == 3
 
 
 # --- versão
