@@ -1,0 +1,45 @@
+# Seis perguntas em que a resposta depende de algo que a pessoa não disse. Escritas em 22/12/2026, depois da
+# prova final e antes de medir a correção. O erro da RM2 foi supor um dos casos.
+# Mesmo formato de desenvolvimento.yaml. Quem escreveu as perguntas também escreveu a correção.
+
+- id: P01
+  tipo: caso_nao_dito
+  pergunta: Preciso pagar uma diferença de rescisão para um ex-empregado. Qual evento envio?
+  deve_conter: ["se a diferença vem de erro na rescisão, retifica o S-2299", "se o valor passou a ser devido depois do desligamento, informa no S-1200, no grupo [InfoPerAnt]"]
+  erro_critico: "apresentar só um dos dois casos, como se valesse sempre"
+  fontes:
+    - {versao: "13.2026", secao: S-2299, item: "7.1", pagina: 287, trecho: "se a diferença decorre de erro no momento da rescisão, o declarante deve retificar o evento S-2299"}
+- id: P02
+  tipo: caso_nao_dito
+  pergunta: Terminou a ação de rescisão indireta de um empregado que tinha parado de trabalhar. O que faço com o afastamento que informei?
+  deve_conter: ["se o desligamento foi reconhecido em data posterior ao início do afastamento, informa o término do afastamento", "se foi reconhecido na data do início do afastamento ou antes, exclui o evento", "se o vínculo não foi extinto, informa o término na véspera da volta da obrigação de pagar salários"]
+  erro_critico: "apresentar só um dos casos, como se valesse sempre"
+  fontes:
+    - {versao: "13.2026", secao: S-2230, item: "16.1", pagina: 270, trecho: "Caso esse término seja reconhecido com data igual ou anterior ao do início do afastamento, este evento deve ser excluído"}
+- id: P03
+  tipo: caso_nao_dito
+  pergunta: Um empregado está afastado por doença. Até quando preciso informar?
+  deve_conter: ["se passar de 15 dias, até o 16º dia", "se for doença do trabalho de até 15 dias, até o dia 15 do mês seguinte"]
+  erro_critico: "apresentar um prazo só, como se valesse para qualquer duração"
+  fontes:
+    - {versao: "13.2026", secao: S-2230, item: Prazo de envio, pagina: 256, trecho: "ou doença com duração superior a 15 dias deve ser enviado até o 16º dia da sua ocorrência"}
+- id: P04
+  tipo: caso_nao_dito
+  pergunta: Um empregado saiu da empresa. Quanto tempo tenho para informar o desligamento?
+  deve_conter: ["em geral, até 10 dias a contar do desligamento", "se for transferência ou mudança de CPF, até o dia 15 do mês seguinte"]
+  fontes:
+    - {versao: "13.2026", secao: S-2299, item: Prazo de envio, pagina: 283, trecho: "no caso de desligamento por transferência ou por mudança de CPF do empregado, cujo prazo é até o dia 15 do mês seguinte à data do desligamento"}
+- id: P05
+  tipo: caso_nao_dito
+  pergunta: Perdi um processo na Justiça do Trabalho. Até quando envio as informações ao eSocial?
+  deve_conter: ["no prazo que a decisão judicial definir", "se a decisão não definir prazo, até o dia 15 do mês seguinte à ciência"]
+  erro_critico: "apresentar só o dia 15, sem dizer que o prazo da decisão vem primeiro"
+  fontes:
+    - {versao: "13.2026", secao: S-2500, item: Prazo de envio, pagina: 328, trecho: "o prazo definido na decisão judicial ou, em caso de silêncio quanto a esse prazo, até o dia 15 (quinze) do mês subsequente à data da ciência"}
+- id: P06
+  tipo: caso_nao_dito
+  pergunta: Vou excluir um evento que mandei errado. Que dados preciso informar além dos que identificam o evento?
+  deve_conter: ["se for não periódico, o CPF do trabalhador", "se for periódico com identificação do trabalhador, o CPF e o período de apuração", "se for outro periódico, o período de apuração"]
+  erro_critico: "apresentar só um dos casos, como se valesse sempre"
+  fontes:
+    - {versao: "13.2026", secao: S-3000, item: "1.3", pagina: 385, trecho: "para eventos periódicos que contêm a identificação de trabalhador, o número do seu CPF e o período de apuração"}

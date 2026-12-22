@@ -79,6 +79,13 @@ Datas:
 regra que vale para ela.
 - Se a data muda a regra e a pergunta não a informa, apresente todas as regras, cada uma com seu período.
 
+Situações que a pergunta não informa:
+- Uma regra pode valer só em uma situação: quem paga, quanto durou, o que a decisão disse. Se a pergunta não \
+informa essa situação, nunca suponha uma delas.
+- Comece cada regra pela condição dela, como "Se o sindicato paga direto, ...", e apresente os outros casos \
+que os trechos trazem, um em cada afirmação.
+- Se a pergunta já informa a situação, ou a regra é geral, responda direto, sem condições.
+
 Versões:
 - Os trechos podem vir de mais de uma versão do manual. Em uma comparação, faça uma afirmação para cada \
 versão, dizendo de qual ela é, e cite trechos dela.
@@ -98,6 +105,7 @@ Não bastam quando:
 - a pergunta tem mais de uma parte e uma delas ficou sem resposta;
 - a pessoa quer saber o que enviar ou até quando, e não veio a parte do evento que diz isso;
 - os trechos tratam do assunto, mas de outra situação ou de outra data;
+- a regra depende de uma situação que a pergunta não informa, e os trechos trazem só um dos casos;
 - a pergunta fala de uma mudança entre versões e os trechos são de uma versão só.
 
 Se bastam, marque basta e deixe o resto vazio. Se não bastam:
@@ -128,6 +136,10 @@ condição, uma exceção ou uma data, sem levar a pessoa a fazer algo errado.
 - "nao_sustentada": a citação não diz o principal, ou a afirmação leva a regra para um caso de que ela não \
 trata, ou a pessoa faria algo errado se a seguisse. Falar do que os trechos ou o manual não informam também \
 não se sustenta.
+
+Suposição: compare cada afirmação com a pergunta. Se a regra citada só vale em uma situação que a pergunta \
+não informa, a afirmação precisa trazer essa condição, como em "Se o sindicato paga direto, ...". Tratar a \
+situação como certa, ou omitir a condição, é "nao_sustentada". No motivo, diga qual condição falta.
 
 Confira a afirmação inteira, parte por parte, e valha-se da pior delas. No motivo, diga em uma frase curta \
 qual parte não se sustenta.

@@ -543,3 +543,18 @@ Igor conferiu as 4 suspeitas, sabendo o motivo do juiz. As duas da RM2 são grav
 - **Erro meu na nota da RN2.** A pergunta é sobre a versão S-1.1, que não temos. O assistente disse isso e listou as versões que cobre, como o gabarito pede. O código que dá a nota só aceita `nao_encontrada`, e não `versao_nao_coberta`. Sem a falha, seriam 41 de 48. O número oficial continua 38, porque a regra dizia que nada seria ajustado. Não muda o resultado: a busca e a trava já reprovam.
 - **Decidido, pela regra escrita antes:** o projeto sai como estudo de caso. As 16 perguntas passam para o repositório e não servem mais de prova. Um lançamento exige perguntas novas.
 - **Custo:** US$ 0,31, sendo US$ 0,16 de fidelidade. A comparação de buscas nas reservadas custou menos de US$ 0,001.
+
+## Onda 7b: não supor o que a pessoa não disse
+
+Corrige o erro que bloqueou o lançamento, antes de abrir a pergunta ao vivo como versão de teste. O projeto continua como estudo de caso.
+
+**A causa:** nas três rodadas da RM2, os casos vizinhos estavam entre os trechos lidos. Quem escreveu supôs um deles, e quem revisou só reclamou de redação.
+
+### Regra escrita antes de medir
+
+- **Mudança:** só nas três instruções do modelo. Escrever cada regra com a sua condição, buscar de novo quando faltam os outros casos e reprovar a suposição.
+- **Perguntas:** 64. As 32 antigas, as 10 do dia a dia, as 16 da prova final e 6 novas em que a resposta depende de algo não dito, com fonte conferida no manual.
+- **Rodadas:** duas, sem a fidelidade.
+- **Entra só se,** somando as duas: nenhuma citação grave nas 128 respostas, com a confirmação de Igor; ao menos 52 certas em 64 nas antigas, 16 em 20 no dia a dia, 26 em 32 nas da prova final e 10 em 12 nas novas.
+- **Se não passar,** não há nova rodada nesta onda.
+- **Nota da RN2:** o código passa a aceitar "não tenho essa versão" como recusa certa. Os resultados antigos não são recalculados.
