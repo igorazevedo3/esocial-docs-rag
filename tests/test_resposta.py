@@ -12,7 +12,7 @@ from assistente import llm, rastro
 from assistente.busca import Resultado
 from assistente.citacao import CitacaoInvalida, achar, conferir
 from assistente.itens import Item, Linha, montar_itens
-from assistente.responder import CONFIGS, Assistente, Decisao, Escrita, Revisoes
+from assistente.responder import CANCELADA, CONFIGS, Assistente, Cancelada, Decisao, Escrita, Revisoes
 from assistente.trechos import Trecho, por_item, por_tamanho
 from assistente.versao import citadas, escolher
 
@@ -346,6 +346,8 @@ def test_falta_de_detalhe_so_corta_o_que_e_extra(
         escrita(BOA), revisao(False), escrita(BOA, OUTRA), revisao(primeira, segunda, essenciais=essenciais)
     )
     assert len(execucao.resposta.afirmacoes) == ficam and execucao.resposta.situacao == situacao
+    if 1 in essenciais:
+        assert execucao.resposta.afirmacoes[0].ressalva == "vai além", "o que falta aparece na resposta"
 
 
 def test_correcao_com_citacao_inventada_usa_a_primeira_versao_limpa() -> None:
@@ -397,3 +399,31 @@ def test_sem_as_chaves_o_langfuse_nao_e_carregado(monkeypatch: pytest.MonkeyPatc
     with rastro.etapa("pergunta") as etapa:
         etapa.update(output="x")
     rastro.enviar()
+
+
+# --- avisos de andamento
+
+
+def test_avisa_cada_etapa_antes_de_ela_comecar() -> None:
+    vistas: list[tuple[str, int]] = []
+    modelo = ModeloFalso(escrita(BOA))
+    assistente(modelo).perguntar(
+        "Qual é o prazo?", "melhor-busca", avisar=lambda e: vistas.append((e, len(modelo.mensagens)))
+    )
+    assert vistas == [("entender", 0), ("buscar", 0), ("escrever", 0), ("conferir", 1)]
+
+
+def test_cancelar_impede_a_proxima_chamada_e_guarda_o_registro() -> None:
+    def avisar(etapa: str) -> None:
+        if etapa == "escrever":
+            raise Cancelada
+
+    modelo = ModeloFalso(escrita(BOA))
+    execucao = assistente(modelo).perguntar("Qual é o prazo?", "melhor-busca", avisar=avisar)
+    assert modelo.mensagens == [] and execucao.resposta is None
+    assert execucao.erro == CANCELADA and len(execucao.buscas) == 1
+
+
+def test_recusa_diz_que_consultou_e_nao_que_respondeu() -> None:
+    execucao = assistente(ModeloFalso(escrita(situacao="nao_encontrada"))).perguntar("x", "melhor-busca")
+    assert execucao.resposta is not None and execucao.resposta.aviso.startswith("Consultei a versão")

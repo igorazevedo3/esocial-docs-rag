@@ -3,12 +3,13 @@
 import argparse
 import random
 import sys
-from functools import cache
+from typing import Any
 
 import psycopg
 from openai import OpenAIError
 
-from assistente import banco, rastro
+from assistente import banco, exemplos, servico
+from assistente.apresentacao import RESSALVA, onde, passos
 from assistente.busca import MODOS, Buscador, IndiceIncompleto, Resultado
 from assistente.embeddings import MODELO, FaltaChave, conferir_chave, gerar
 from assistente.fontes import FONTES, MAIS_RECENTE, PdfDiferente
@@ -16,7 +17,7 @@ from assistente.indexar import indexar
 from assistente.itens import Item
 from assistente.leitura import itens_do_manual
 from assistente.rerank import RERANKERS, FaltaModoCompleto
-from assistente.responder import CONFIGS, PADRAO, Assistente, Execucao
+from assistente.responder import CONFIGS, PADRAO
 from assistente.trechos import CHUNKINGS
 
 
@@ -50,39 +51,44 @@ TITULOS = {
 }
 
 
-def _mostrar_execucao(execucao: Execucao, diagnostico: bool) -> None:
-    resposta = execucao.resposta
+def _posicoes(busca: dict[str, Any]) -> None:
+    print(f"{'final':>5} {'vetorial':>8} {'bm25':>5} {'fusão':>5}  origem")
+    for t in busca["trechos"][:5]:
+        resto = len(t["origens"]) - 3
+        origens = ", ".join(t["origens"][:3]) + (f" e mais {resto}" if resto > 0 else "")
+        print(f"{t['final']:>5} {t['vetorial'] or '-':>8} {t['bm25'] or '-':>5} {t['fusao']:>5}  {origens}")
+
+
+def mostrar_execucao(execucao: dict[str, Any], diagnostico: bool) -> None:
+    """Recebe o registro gravado, o mesmo que a API devolve e a página mostra."""
+    resposta = execucao["resposta"]
     if resposta:
-        print(TITULOS[resposta.situacao])
-        if resposta.situacao == "nao_encontrada" and resposta.afirmacoes:
+        print(TITULOS[resposta["situacao"]])
+        if resposta["situacao"] == "nao_encontrada" and resposta["afirmacoes"]:
             print("\nO que o manual diz de mais próximo:")
-        for afirmacao in resposta.afirmacoes:
-            print(f"\n- {afirmacao.texto} " + "".join(f"[{n}]" for n in afirmacao.citacoes))
-        print(f"\n{resposta.aviso}")
-        for n, c in enumerate(resposta.citacoes, 1):
-            item = "" if c.item == c.bloco else f"item {c.item}"
-            onde = " · ".join(p for p in (c.secao, c.bloco, item, f"p. {c.pagina}") if p)
-            print(
-                f'\n[{n}] MOS S-1.3, consolidado até a NO {c.versao} · {onde}\n    {c.link}\n    "{c.frase}"'
-            )
+        for afirmacao in resposta["afirmacoes"]:
+            print(f"\n- {afirmacao['texto']} " + "".join(f"[{n}]" for n in afirmacao["citacoes"]))
+            if afirmacao["ressalva"]:
+                print(f"  Atenção: {RESSALVA}. {afirmacao['ressalva']}")
+        print(f"\n{resposta['aviso']}")
+        for n, c in enumerate(resposta["citacoes"], 1):
+            print(f"\n[{n}] MOS S-1.3, consolidado até a NO {c['versao']} · {onde(c)}")
+            print(f'    {c["link"]}\n    "{c["frase"]}"')
     if diagnostico:
         print("\n--- Diagnóstico")
-        for busca in execucao.buscas:
-            print(f"Busca na versão {busca.versao}: {busca.consulta}")
-            _mostrar_busca(busca.resultados[:5])
-            lidos = ", ".join(f"{t.origens[0].secao} {t.origens[0].item}" for t in busca.lidos)
-            print(f"Lidos pelo modelo: {lidos or 'nenhum trecho novo'}")
-            if execucao.decisao and busca is execucao.buscas[-1] and execucao.decisao.basta:
-                print("O que achou basta: sim")
-        if execucao.decisao and not execucao.decisao.basta:
-            print(f"A primeira busca não bastou. Faltava: {execucao.decisao.falta}")
-        for i, problemas in enumerate(execucao.problemas, 1):
+        for busca in execucao["buscas"]:
+            print(f"Busca na versão {busca['versao']}: {busca['consulta']}")
+            _posicoes(busca)
+            print(f"Lidos pelo modelo: {len(busca['lidos'])} trechos novos")
+        for passo in passos(execucao):
+            print(f"- {passo}")
+        for i, problemas in enumerate(execucao["problemas"], 1):
             print(f"Tentativa {i}: " + ("citações conferidas" if not problemas else " | ".join(problemas)))
-    chamadas = execucao.chamadas
+    chamadas = execucao["chamadas"]
     print(
-        f"\n{len(chamadas)} chamada(s) ao modelo · {sum(c.entrada for c in chamadas)} tokens de entrada "
-        f"e {sum(c.saida for c in chamadas)} de saída · "
-        f"US$ {execucao.custo_usd:.5f} · {execucao.segundos:.1f}s"
+        f"\n{len(chamadas)} chamada(s) ao modelo · {sum(c['entrada'] for c in chamadas)} tokens de entrada "
+        f"e {sum(c['saida'] for c in chamadas)} de saída · "
+        f"US$ {execucao['custo_usd']:.5f} · {execucao['segundos']:.1f}s"
     )
 
 
@@ -118,6 +124,9 @@ def main() -> int:
     )
     pergunta.add_argument("--config", choices=CONFIGS, default=PADRAO)
     pergunta.add_argument("--diagnostico", action="store_true", help="mostra a busca e a conferência")
+    exemplo = comandos.add_parser("exemplo", help="mostra uma resposta já gravada, sem chave e sem banco")
+    exemplo.add_argument("nome", choices=exemplos.PERGUNTAS)
+    exemplo.add_argument("--diagnostico", action="store_true")
     args = opcoes.parse_args()
 
     try:
@@ -146,20 +155,20 @@ def main() -> int:
                 reordenador = RERANKERS[args.reranker]() if args.reranker else None
                 _mostrar_busca(buscador.buscar(args.pergunta, args.modo, args.quantos, reordenador))
         elif args.comando == "perguntar":
-            with banco.conectar() as conexao:
-                conferir_chave()
-                assistente = Assistente(lambda v, c: Buscador(conexao, v, c, gerar), cache(itens_do_manual))
-                execucao = assistente.perguntar(args.pergunta, args.config, args.versao)
-            rastro.gravar(execucao.para_gravar())
-            rastro.enviar()
-            _mostrar_execucao(execucao, args.diagnostico)
-            if execucao.erro:
-                print(execucao.erro, file=sys.stderr)
+            execucao = servico.responder(args.pergunta, args.config, args.versao)
+            mostrar_execucao(execucao, args.diagnostico)
+            if execucao["erro"]:
+                print(execucao["erro"], file=sys.stderr)
                 return 1
+        elif args.comando == "exemplo":
+            mostrar_execucao(exemplos.carregar()[args.nome], args.diagnostico)
         else:
             todos = [i for versao in FONTES for i in itens_do_manual(versao)]
             for item in random.Random(args.semente).sample(todos, args.quantos):
                 _mostrar(item)
+    except servico.Indisponivel as erro:
+        print(erro, file=sys.stderr)
+        return 1
     except (PdfDiferente, OSError) as erro:
         print(f"Não consegui ler o manual. {erro}", file=sys.stderr)
         return 1

@@ -115,9 +115,9 @@ Fora do plano original. Corrige a trava de citação confirmada na onda 5.
 
 **Aceite**
 
-- [ ] CLI, API e página dão a mesma resposta para a mesma execução gravada.
-- [ ] O diagnóstico mostra a posição em cada etapa.
-- [ ] Um clone limpo funciona seguindo só o README.
+- [x] CLI, API e página dão a mesma resposta para a mesma execução gravada.
+- [x] O diagnóstico mostra a posição em cada etapa.
+- [x] Um clone limpo funciona seguindo só o README.
 
 ## Onda 7: lançamento
 

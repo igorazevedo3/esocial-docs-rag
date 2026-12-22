@@ -5,6 +5,7 @@ description = "Assistente que responde sobre o Manual do eSocial com citação d
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "bm25s>=0.3.17,<0.4",
+    "fastapi>=0.168,<1",
     "langfuse>=5.3,<6",
     "langgraph>=1.3,<1.4",
     "openai>=3.74",
@@ -13,6 +14,8 @@ dependencies = [
     "psycopg[binary]>=3.3",
     "pydantic>=2.14,<3",
     "pystemmer>=3.2",
+    "streamlit>=1.69,<2",
+    "uvicorn>=0.58,<1",
 ]
 
 [project.optional-dependencies]
@@ -22,6 +25,7 @@ completo = [
 
 [dependency-groups]
 dev = [
+    "httpx>=0.28",
     "mypy>=1",
     "pytest>=8",
     "pyyaml>=6",
@@ -44,7 +48,7 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.mypy]
 strict = true
-files = ["assistente", "evals"]
+files = ["assistente", "evals", "pagina.py"]
 
 [[tool.mypy.overrides]]
 module = ["pdfplumber.*", "yaml.*", "bm25s.*", "Stemmer.*", "fastembed.*", "tiktoken.*", "ragas.*"]
