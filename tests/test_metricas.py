@@ -49,3 +49,15 @@ def test_percentil() -> None:
     assert percentil(tempos, 50) == 10.0  # 20 x 0,5 = 10º menor
     assert percentil(tempos, 95) == 19.0  # 20 x 0,95 = 19º menor
     assert percentil([7.0], 95) == 7.0
+
+
+def test_melhor_busca_desempata_pela_latencia() -> None:
+    from evals.relatorio_busca import melhor
+
+    linhas = [
+        {"id": "a", "fontes_entre_5": 30, "latencia_p50_s": 5.0},
+        {"id": "b", "fontes_entre_5": 28, "latencia_p50_s": 0.2},  # 2 a menos: empate, e é mais rápida
+        {"id": "c", "fontes_entre_5": 27, "latencia_p50_s": 0.1},  # 3 a menos: perde
+    ]
+    assert melhor(linhas)["id"] == "b"
+    assert melhor(linhas[:1] + linhas[2:])["id"] == "a"
