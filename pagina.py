@@ -296,7 +296,8 @@ with st.bottom:
         st.caption(f"Escreva a pergunta completa: o assistente não usa as anteriores.{custo}")
     else:
         st.caption(
-            f"Fazer a sua pergunta aqui ainda não dá. Se você programa, [rode o projeto no seu computador]({COMO_RODAR})."
+            "Fazer a sua pergunta aqui ainda não dá. "
+            f"Se você programa, [rode o projeto no seu computador]({COMO_RODAR})."
         )
 
 conversa, sugestoes = st.container(), st.container()
