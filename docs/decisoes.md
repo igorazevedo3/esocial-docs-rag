@@ -209,15 +209,30 @@ Depois disso, parei. Parte dos erros que sobraram parece rigor do juiz, e quem d
 | Ragas em um grupo separado, sem estatística de uso | Instalar para todos | Ele traz dezenas de pacotes, e quem só usa o assistente não precisa. |
 | Publicar a primeira rodada depois da mudança | Publicar a melhor | A repetição deu 26 certas no `agentic`, contra 24. Escolher a maior seria enganar o leitor. |
 
+### Primeira conferência: 11 de 15, abaixo do mínimo de 13
+
+As notas não valeram. As quatro discordâncias foram para o mesmo lado: Igor aceitou, e o juiz recusou.
+
+- **O juiz foi literal demais (M04 e F03).** Em F03, "envie o S-2206 para mostrar a mudança" só faz sentido se o código 4 podia ser usado, e ele cobrou a frase escrita.
+- **A tela pedia uma nota geral (V05 e M01).** O juiz marca fato por fato, e Igor julgava o conjunto. M01 trouxe 1 dos 3 fatos.
+
+O que mudei, uma vez só:
+
+- **Juiz:** compara o sentido, aceita resposta mais específica e aceita consequência necessária. Continua recusando fato omitido.
+- **Tela:** Igor responde às mesmas perguntas do juiz, e a mesma regra calcula a nota.
+- **Suspeitas de trava:** passam a ser confirmadas em todas as configurações. Antes, só na líder, e ela podia ser eliminada por ser a única olhada.
+- **Escrita, igual para as três:** cada afirmação só com o que as frases dela sustentam. Igor confirmou 2 violações no `agentic` (M05 e V01).
+
+A segunda conferência usa outras 15 respostas. Repetir as mesmas mediria se o juiz decorou, porque ele foi corrigido com base nelas. **O juiz corrigido ainda discorda de 4 daquelas 15**, então a segunda conferência pode não passar.
+
 ### Resultado
 
-Os números estão no [relatório](relatorios/onda-5-resposta.md) e **dependem da conferência do juiz**.
+Os números estão no [relatório](relatorios/onda-5-resposta.md) e **dependem da segunda conferência**.
 
-- **O `agentic` lidera:** 24 de 32 certas, contra 17 e 15. A repetição deu 26, 19 e 16. A ordem não mudou.
-- **O ganho vem quase todo das comparações entre versões:** 6 de 6, contra 1 nas outras. É a busca por versão, e não só a busca extra.
-- **Recusa indevida:** de 4 para 0, sem perder nenhuma recusa certa.
-- **Ainda fraco:** termo exato e duas seções, com 2 de 6 em cada. Quase sempre falta um fato, e não há regra errada.
-- **Meta de correção:** 75% contra 80%. Abaixo na rodada oficial e no limite na repetição (81%).
+- **O `agentic` lidera nas quatro medições:** 21, 24, 26 e 27 certas de 32. As outras ficaram entre 15 e 20.
+- **A subida de 24 para 27 é da régua, e não das respostas.** O juiz corrigido também dá 27 às respostas antigas.
+- **O ganho vem quase todo das comparações entre versões.** É a busca por versão, e não só a busca extra.
+- **As citações que não sustentam continuam.** O juiz suspeita de 6 respostas do `agentic`, contra 3 antes da mudança na escrita. Quase todas são informação a mais, depois da resposta principal. Pedir com jeito ao modelo não resolveu.
 
 ### O que deu errado
 

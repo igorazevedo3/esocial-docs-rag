@@ -26,10 +26,14 @@ def _n(valor: float | None, casas: int = 2) -> str:
     return "sem dado" if valor is None else f"{valor:.{casas}f}".replace(".", ",")
 
 
-def _conferencia(arquivo: Path, notas: dict[str, Any]) -> tuple[list[str], set[str]]:
+def _conferencia(arquivo: Path, notas: dict[str, Any]) -> tuple[list[str], set[str], bool]:
     caminho = PASTA / arquivo.name.replace("juiz-", "conferencia-")
     if not caminho.exists():
-        return ["**As notas ainda não valem.** Falta a conferência de Igor: 15 respostas, às cegas."], set()
+        return (
+            ["**As notas ainda não valem.** Falta a conferência de Igor: 15 respostas, às cegas."],
+            set(),
+            False,
+        )
     feito = json.loads(caminho.read_text("utf-8"))
     iguais, divergentes = concordancias(feito["notas"], notas)
     total = len(feito["notas"])
@@ -42,13 +46,13 @@ def _conferencia(arquivo: Path, notas: dict[str, Any]) -> tuple[list[str], set[s
         texto.append(f"Discordâncias: {', '.join(divergentes)}.")
     confirmadas = [k for k, v in feito["suspeitas"].items() if v]
     texto.append(f"Suspeitas de trava confirmadas: {', '.join(confirmadas) or 'nenhuma'}.")
-    return texto, {k.split(" ")[0] for k in confirmadas}
+    return texto, {k.split(" ")[0] for k in confirmadas}, vale
 
 
 def escrever() -> None:
     arquivo, notas, execucao = ultimas_notas()
     linhas = [e | n for e, n in zip(execucao["linhas"], notas["linhas"], strict=True)]
-    texto_conferencia, com_trava = _conferencia(arquivo, notas)
+    texto_conferencia, com_trava, vale = _conferencia(arquivo, notas)
     primeira = vencedora(linhas, com_trava)
     texto = [
         "# Onda 5: agentic e a qualidade da resposta",
@@ -61,7 +65,7 @@ def escrever() -> None:
         f"[notas](../../evals/resultados/{arquivo.name}).",
         "",
         *[p for x in texto_conferencia for p in (x, "")],
-        f"## Vencedora: {primeira['config']}",
+        f"## Vencedora{'' if vale else ' provisória'}: {primeira['config']}",
         "",
         "Regra: maior correção entre as que não violam travas. Até 2 perguntas é empate, e vence a "
         "mais barata.",
