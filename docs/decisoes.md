@@ -620,3 +620,10 @@ Rodou em 22/12/2026, com o código do commit `97b1095`.
 - **Correção:** o botão saiu da tela. Agora Tab, Enter e clique fora registram a chave. Quem quiser conferir a chave precisa colar de novo.
 - **Sem teste automático:** o simulador do Streamlit não tem teclado nem foco. Conferido no Chrome, contra a versão anterior.
 - **`pillow` 13.0.0, alerta médio:** ainda não há versão corrigida. A falha está no `ImageMath`, que nem o projeto nem as bibliotecas instaladas usam. O alerta fica aberto até sair a correção.
+
+### Topo sem clique no ar, em 23/12/2026
+
+- **O que aconteceu:** no computador, os botões e links do topo não respondiam no endereço publicado. Igor achou no teste depois do merge do contract-extractor, e o eSocial tinha o mesmo defeito.
+- **Causa:** a hospedagem põe uma barra própria, com Fork, GitHub e menu, por cima do topo. Na máquina ela não aparece, e por isso os testes passaram.
+- **Correção:** a barra saiu da tela. O link do repositório já está na página do case.
+- **Como testar daqui em diante:** abrir com `--client.toolbarMode developer`, que mostra uma barra no mesmo lugar.

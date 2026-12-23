@@ -15,7 +15,8 @@
 
 .stMainBlockContainer { max-width: 76rem; padding: 0 clamp(1rem, 3vw, 2rem); }
 .stMainBlockContainer > [data-testid="stVerticalBlock"] { gap: 0; }
-.stAppHeader { background: transparent; }
+/* A hospedagem põe uma barra (Fork, GitHub, menu) por cima do topo, e ela engole os cliques. */
+.stAppHeader { display: none; }
 
 /* Cada seção é uma faixa: o fundo vai de ponta a ponta, e o conteúdo fica no centro. */
 [class*="st-key-lp-escura"],
