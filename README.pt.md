@@ -1,6 +1,6 @@
 # Assistente do Manual do eSocial
 
-[Read in English](README.md) · **[Abra a página](https://esocial-docs-rag.streamlit.app)**
+[Read in English](README.md) · **[Ver o case](https://esocial-docs-rag.streamlit.app/?lang=pt)** · [Abrir a demo](https://esocial-docs-rag.streamlit.app/demo)
 
 **Um assistente que responde perguntas sobre um manual do governo de 435 páginas, mostra a frase exata e a página, e avisa quando o manual não responde. Em 16 perguntas guardadas até o fim, acertou 38 de 48 execuções e não atingiu a meta de lançamento que eu tinha definido. É um estudo de caso, não um produto lançado.**
 
@@ -10,9 +10,16 @@
 - **Resultados.** Na prova final, nunca recusou uma pergunta que o manual responde, nem inventou resposta quando não havia. Cada pergunta custa cerca de US$ 0,001 e leva 7 segundos (mediana).
 - **Por que não foi lançado.** Duas vezes, apresentou como regra geral algo que só vale em uma situação. Um erro desses já bloqueia o lançamento.
 
+| Você quer | Comece por aqui |
+|---|---|
+| Entender o valor, sem código | [Página do case](https://esocial-docs-rag.streamlit.app/?lang=pt) e depois os [exemplos gravados](https://esocial-docs-rag.streamlit.app/demo) |
+| Avaliar a engenharia | [Modo técnico](https://esocial-docs-rag.streamlit.app/demo?tecnico=1), [fluxo da resposta](assistente/responder.py), [evals](evals/README.md) e [decisões](docs/decisoes.md) |
+| Fazer a sua pergunta | [Demo ao vivo](https://esocial-docs-rag.streamlit.app/demo?nova=1): 5 perguntas grátis por dia e, depois, a [sua chave da OpenAI](#a-sua-chave-da-openai) |
+| Clonar e adaptar | [Rodar na sua máquina](#rode-na-sua-máquina), [usar outro documento](#usar-outro-documento) e [trocar a marca](#trocar-a-marca) |
+
 ![Uma resposta com a frase citada, e o modo técnico mostrando a posição de cada trecho na busca](docs/imagens/resposta.png)
 
-A página abre com exemplos gravados. A pergunta ao vivo está aberta como **versão de teste**: 5 por visitante e 50 no total a cada 24 horas. Se ninguém a visitou nas últimas 12 horas, ela pede um clique para acordar.
+A demo abre com exemplos gravados. A pergunta ao vivo está aberta como **versão de teste**: 5 grátis por visitante e 50 no total a cada 24 horas, ou mais com a sua chave da OpenAI. Se ninguém a visitou nas últimas 12 horas, ela pede um clique para acordar.
 
 ## Como funciona
 
@@ -110,6 +117,7 @@ Eu defini o produto, tomei as decisões e dirigi um agente de código. Ele escre
 | Travas além das médias: resposta inventada e citação grave bloqueiam o lançamento | Só uma nota média | Uma resposta errada e confiante pode custar mais que uma recusa |
 | Melhorar a busca antes da prova final | Publicar com metas não atingidas | Duas metas estavam abaixo |
 | Abrir a pergunta ao vivo como teste, com o resultado da prova na tela | Deixar só exemplos gravados | Quem tem a dúvida precisa poder perguntar, sabendo que a resposta pode errar |
+| Depois das perguntas grátis, a chave do visitante | Aumentar a cota grátis | Quem quer mais continua, e o meu gasto fica limitado |
 | Publicar como estudo de caso | Baixar a meta depois do resultado | A meta existe para este momento |
 
 ### O que deu errado e mudou o caminho
@@ -122,6 +130,14 @@ Eu defini o produto, tomei as decisões e dirigi um agente de código. Ele escre
 
 As [decisões](docs/decisoes.md) trazem a lista completa.
 
+## A sua chave da OpenAI
+
+Depois das perguntas grátis, a demo aceita a sua chave. Uma pergunta custa cerca de US$ 0,001, na sua conta.
+
+- **Ela não é gravada.** A chave fica na memória da sua sessão, no servidor da demo, e some ao recarregar a página. Ela não vai para o banco, o log nem o Langfuse. Há [testes](tests/test_banco.py) para isso.
+- **Ela nunca é trocada.** Uma pergunta que começa com a sua chave só usa a sua chave. Se ela falhar, a da página não entra no lugar.
+- **Crie uma chave só para isso,** com [validade curta e limite de gasto](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety), e revogue no fim. Se preferir não enviar uma chave ao servidor de outra pessoa, rode o projeto na sua máquina.
+
 ## Rode na sua máquina
 
 Precisa de Docker e de uma [chave da OpenAI](https://platform.openai.com/api-keys) com crédito. Indexar custa cerca de US$ 0,18, uma vez.
@@ -133,7 +149,7 @@ cp .env.example .env    # preencha a OPENAI_API_KEY
 docker compose up       # baixa o manual, liga o banco e indexa
 ```
 
-- **Página:** http://localhost:8501. Os exemplos gravados abrem sem chave. Para perguntar, espere a indexação terminar.
+- **Página:** http://localhost:8501, com a demo em http://localhost:8501/demo. Os exemplos gravados abrem sem chave. Para perguntar, espere a indexação terminar.
 - **API:** http://localhost:8010/docs. `POST /perguntar` responde, e `GET /exemplos/acidente` devolve um exemplo gravado.
 - **Terminal:**
 
@@ -159,6 +175,28 @@ uv run --env-file .env streamlit run pagina.py
 
 **Para publicar a sua cópia:** siga a parte 2 do [.env.example](.env.example). Ela prepara o Supabase, copia o índice e liga o limite de perguntas.
 
+## Usar outro documento
+
+O projeto foi feito para este manual. Outro documento pede mudança no código, e não só um arquivo novo:
+
+| O quê | Onde |
+|---|---|
+| Endereço, data e hash de cada PDF | `assistente/fontes.py`, mais as versões listadas em `responder.py` e `api.py` |
+| Como reconhecer títulos e itens | `assistente/itens.py`. É a maior mudança: ele segue o padrão visual deste manual |
+| Como a pergunta cita uma versão | `assistente/versao.py` |
+| Instruções para o LLM | começo de `assistente/responder.py` |
+| Exemplos gravados | `assistente/exemplos/` |
+| Perguntas com resposta conhecida | `evals/gabarito/`. Sem elas, não dá para saber se funciona |
+
+## Trocar a marca
+
+| O quê | Onde |
+|---|---|
+| Nome, assinatura e links | `assistente/marca.py` |
+| Cores e fontes | `.streamlit/config.toml`, topo de `assistente/case.css` e o estilo em `demo.py` |
+| Logo | `assistente/logo-iamv.png` |
+| Textos da página do case | `assistente/textos_case.py` |
+
 ## Tecnologias
 
 | Parte | Feita com |
@@ -173,7 +211,7 @@ uv run --env-file .env streamlit run pagina.py
 
 ```text
 assistente/  leitura, busca, resposta, API e exemplos gravados
-pagina.py    a página
+pagina.py    a entrada. case.py é a página do case, e demo.py, a conversa
 evals/       perguntas, notas e resultados
 docs/        desenho, especificação, plano e decisões
 scripts/     verify.sh: estilo, tipos e testes, sem chamar o LLM. supabase.sql: prepara o banco público
@@ -190,6 +228,8 @@ scripts/     verify.sh: estilo, tipos e testes, sem chamar o LLM. supabase.sql: 
 
 ## Licença
 
-Código sob [MIT](LICENSE). Feito por [Igor Vaz](https://www.linkedin.com/in/igor-vaz/).
+Código sob [MIT](LICENSE). O nome e o logo da IAMV Consulting não entram na licença: troque na sua cópia.
+
+Feito por [Igor Vaz](https://www.linkedin.com/in/igor-vaz/) · [IAMV Consulting](https://lp.iamv-consulting.com.br/).
 
 O manual é publicado pelo [governo federal](https://www.gov.br/esocial/pt-br/documentacao-tecnica) sob licença CC BY-ND 3.0. Este repositório não redistribui o arquivo. Só cita trechos curtos, com a fonte.

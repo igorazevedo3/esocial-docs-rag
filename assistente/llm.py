@@ -5,7 +5,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Final
 
-from openai import OpenAIError
+from openai import OpenAI, OpenAIError
 from pydantic import BaseModel, ValidationError
 
 from assistente.embeddings import cliente
@@ -40,10 +40,13 @@ Modelo = Callable[[str, str, type[BaseModel]], tuple[BaseModel | None, Uso]]
 """Recebe a instrução, a mensagem e o formato. Devolve None quando a resposta veio incompleta ou recusada."""
 
 
-def perguntar(instrucao: str, mensagem: str, formato: type[BaseModel]) -> tuple[BaseModel | None, Uso]:
+def perguntar(
+    instrucao: str, mensagem: str, formato: type[BaseModel], por: OpenAI | None = None
+) -> tuple[BaseModel | None, Uso]:
+    """`por` é o cliente de quem paga. Sem ele, vale a chave do ambiente."""
     inicio = time.perf_counter()
     try:
-        resposta = cliente().responses.parse(
+        resposta = (por or cliente()).responses.parse(
             model=MODELO,
             instructions=instrucao,
             input=mensagem,

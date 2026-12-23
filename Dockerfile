@@ -6,7 +6,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 COPY assistente ./assistente
 COPY .streamlit ./.streamlit
-COPY pagina.py ./
+COPY pagina.py case.py demo.py ./
 RUN useradd --create-home app && mkdir dados && chown app dados
 USER app
 ENTRYPOINT ["python", "-m", "assistente"]

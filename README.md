@@ -1,6 +1,6 @@
 # eSocial Docs RAG
 
-[Leia em português](README.pt.md) · **[Open the page](https://esocial-docs-rag.streamlit.app)**
+[Leia em português](README.pt.md) · **[See the case](https://esocial-docs-rag.streamlit.app/?lang=en)** · [Open the demo](https://esocial-docs-rag.streamlit.app/demo)
 
 **An assistant that answers questions about a 435-page Brazilian government manual, quotes the exact sentence and page, and says when the manual has no answer. On 16 questions kept aside until the end, it got 38 of 48 runs right and missed the release bar I had set. This is a case study, not a released product.**
 
@@ -10,11 +10,18 @@
 - **Results.** In the final test, it never refused a question the manual answers, and never made up an answer when there was none. Each question costs about US$0.001 and takes 7 seconds (median).
 - **Why it was not released.** Twice, it presented a rule that only applies in one situation as if it were always valid. One such error is enough to block the release.
 
+| You want to | Start here |
+|---|---|
+| Understand the value, with no code | [Case page](https://esocial-docs-rag.streamlit.app/?lang=en), then the [recorded examples](https://esocial-docs-rag.streamlit.app/demo) |
+| Review the engineering | [Technical mode](https://esocial-docs-rag.streamlit.app/demo?tecnico=1), [answer flow](assistente/responder.py), [evals](evals/README.md) and [decision log](docs/decisoes.md) |
+| Ask your own question | [Live demo](https://esocial-docs-rag.streamlit.app/demo?nova=1): 5 free questions a day, then [your own OpenAI key](#your-own-openai-key) |
+| Clone and adapt | [Run it on your machine](#run-it-on-your-machine), [use another document](#use-another-document) and [change the brand](#change-the-brand) |
+
 ![An answer with the quoted sentence, and technical mode showing where the search ranked each passage](docs/imagens/resposta.png)
 
-The page opens with recorded examples. Live questions are open as a **test version**: 5 per visitor and 50 in total every 24 hours. If nobody has visited it for 12 hours, it asks you to wake it up with one click.
+The demo opens with recorded examples. Live questions are open as a **test version**: 5 free per visitor and 50 in total every 24 hours, or more with your own OpenAI key. If nobody has visited it for 12 hours, it asks you to wake it up with one click.
 
-The page, the code, the docs and the pull requests are in Portuguese, like the manual.
+The case page is in both languages. The demo, the code, the docs and the pull requests are in Portuguese, like the manual.
 
 ## How it works
 
@@ -112,6 +119,7 @@ I defined the product, made the decisions and directed a coding agent. It wrote 
 | Locks besides averages: invented answers and serious citation errors block the release | Only an average score | One confident wrong answer can cost more than a refusal |
 | Improving the search before the final test | Publishing with targets missed | Two targets were below the bar |
 | Opening live questions as a test, with the exam result on screen | Keeping only recorded examples | People with a question need to be able to ask it, knowing the answer can be wrong |
+| After the free questions, the visitor's own key | Raising the free limit | Whoever wants more can continue, and my spending stays capped |
 | Publishing as a case study | Lowering the bar after the result | The bar exists for this moment |
 
 ### What went wrong and changed the path
@@ -124,6 +132,14 @@ I defined the product, made the decisions and directed a coding agent. It wrote 
 
 The [decision log](docs/decisoes.md) has the full list, in Portuguese.
 
+## Your own OpenAI key
+
+After the free questions, the demo accepts your key. A question costs about US$0.001, on your account.
+
+- **It is not stored.** The key stays in the memory of your session, on the demo server, and is gone when you reload. It is not written to the database, the logs or Langfuse. [Tests](tests/test_banco.py) check this.
+- **It is never swapped.** A question that starts with your key only uses your key. If it fails, the page's key does not step in.
+- **Create a key just for this,** with a [short expiration and a spend limit](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety), and revoke it afterwards. If you would rather not send a key to someone else's server, run the project on your machine.
+
 ## Run it on your machine
 
 You need Docker and an [OpenAI key](https://platform.openai.com/api-keys) with credit. Indexing costs about US$0.18, once.
@@ -135,13 +151,35 @@ cp .env.example .env    # fill in OPENAI_API_KEY
 docker compose up       # downloads the manual, starts the database and indexes
 ```
 
-- **Page:** http://localhost:8501. The recorded examples open without a key.
+- **Page:** http://localhost:8501, with the demo at http://localhost:8501/demo. The recorded examples open without a key.
 - **API:** http://localhost:8010/docs
 - **Terminal:** `docker compose run --rm app perguntar "Até quando comunico um acidente de trabalho?"`
 
 **Privacy:** questions are sent to OpenAI. Do not include personal data. The public page stores neither the question nor the IP address. It keeps only a visitor code, used for the limit and deleted after 24 hours, when the next question arrives.
 
 **To publish your own copy:** follow part 2 of [.env.example](.env.example), in Portuguese. It prepares Supabase, copies the index and turns the question limit on.
+
+## Use another document
+
+The project was built for this manual, so another document needs code changes, not only a new file:
+
+| What | Where |
+|---|---|
+| Address, date and hash of each PDF | `assistente/fontes.py`, plus the versions listed in `responder.py` and `api.py` |
+| How titles and items are recognized | `assistente/itens.py`. It is the largest change: it follows the layout of this manual |
+| How a question names a version | `assistente/versao.py` |
+| Instructions to the LLM | top of `assistente/responder.py` |
+| Recorded examples | `assistente/exemplos/` |
+| Questions with a known answer | `evals/gabarito/`. Without them, there is no way to know if it works |
+
+## Change the brand
+
+| What | Where |
+|---|---|
+| Name, signature and links | `assistente/marca.py` |
+| Colors and fonts | `.streamlit/config.toml`, top of `assistente/case.css` and the style in `demo.py` |
+| Logo | `assistente/logo-iamv.png` |
+| Case page text | `assistente/textos_case.py` |
 
 ## Stack
 
@@ -157,7 +195,7 @@ docker compose up       # downloads the manual, starts the database and indexes
 
 ```text
 assistente/  reading, search, answer, API and recorded examples
-pagina.py    the page
+pagina.py    entry point. case.py is the case page, and demo.py, the conversation
 evals/       questions, scores and results
 docs/        design, specification, plan and decisions
 scripts/     verify.sh: lint, types and tests, without calling the LLM. supabase.sql: prepares the public database
@@ -174,6 +212,8 @@ scripts/     verify.sh: lint, types and tests, without calling the LLM. supabase
 
 ## License
 
-Code under [MIT](LICENSE). Made by [Igor Vaz](https://www.linkedin.com/in/igor-vaz/).
+Code under [MIT](LICENSE). The IAMV Consulting name and logo are not included: replace them in your copy.
+
+Made by [Igor Vaz](https://www.linkedin.com/in/igor-vaz/) · [IAMV Consulting](https://lp.iamv-consulting.com.br/).
 
 The manual is published by the [Brazilian government](https://www.gov.br/esocial/pt-br/documentacao-tecnica) under CC BY-ND 3.0. This repository does not redistribute it. It only quotes short passages, with the source.

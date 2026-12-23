@@ -22,6 +22,7 @@ flowchart LR
     o5 --> o6[6. API e<br/>página]
     o6 --> o7[7. Lançamento]
     o7 -.-> o8[8. Ao vivo]
+    o8 --> o9[9. Página do case<br/>e chave]
 ```
 
 | Onda | Branch | Sua parte |
@@ -34,6 +35,7 @@ flowchart LR
 | 6 | `onda/6-pagina` | Usar a página e rodar o Docker |
 | 7 | `onda/7-lancamento` | Entregar as reservadas, confirmar travas, publicar |
 | 8 | `onda/8-ao-vivo` | Configurar Supabase e limite de gasto |
+| 9 | `onda/9-lp-chave` | Testar com uma chave de verdade |
 
 ## Onda 1: prova de risco
 
@@ -168,6 +170,19 @@ Confirmada por Igor em 22/12/2026: quem não é técnico precisa fazer a própri
 - [x] Limite de 5 perguntas por visitante e 50 no total, por dia, com teste.
 - [x] Limite rígido de gasto ligado na OpenAI.
 - [x] Com o banco fora do ar, as execuções gravadas continuam abrindo.
+
+## Onda 9: página do case e chave do visitante
+
+Pedida por Igor em 23/12/2026, com o mesmo modelo do Metric Investigator.
+
+**Aceite**
+
+- [x] O endereço principal abre na página do case, em português e inglês, e a demo abre em `/demo`.
+- [x] A cota grátis segue igual. Quando acaba, a tela oferece a chave do visitante, que não ocupa a cota.
+- [x] A chave não é gravada em banco, log ou Langfuse, com teste.
+- [x] Uma pergunta iniciada com a chave do visitante nunca usa a da página.
+- [x] Cores, fontes, logo e assinatura seguem a IAMV.
+- [x] `./scripts/verify.sh` passa.
 
 ## Prazo
 

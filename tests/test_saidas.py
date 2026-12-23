@@ -20,7 +20,7 @@ NOMES = list(exemplos.PERGUNTAS)
 
 
 def pagina() -> AppTest:
-    return AppTest.from_file("../pagina.py", default_timeout=20).run()
+    return AppTest.from_file("../pagina.py", default_timeout=20).switch_page("demo.py").run()
 
 
 def tela(aberta: AppTest) -> str:
@@ -141,7 +141,7 @@ def test_api_nao_devolve_resposta_quando_o_modelo_falha(monkeypatch: pytest.Monk
 
 def falso(resultado: Callable[[], dict[str, Any]]) -> Callable[..., dict[str, Any]]:
     def responder(
-        pergunta: str, versao: str | None, avisar: Callable[[str], None], visitante: str
+        pergunta: str, versao: str | None, avisar: Callable[[str], None], visitante: str, chave: str | None
     ) -> dict[str, Any]:
         avisar("buscar")
         return resultado()
@@ -246,3 +246,58 @@ def test_visitante_vira_um_codigo_que_nao_mostra_o_ip(no_ar: None) -> None:
     for interno in (None, "10.0.0.1", "nada"):
         assert publico.identificar(interno, "a") != publico.identificar(interno, "b")
     assert publico.identificar("2001:4860::1", "a") == publico.identificar("2001:4860::2", "a")
+
+
+# --- a chave de quem visita
+
+DO_VISITANTE = "sk-proj-visitante-0123456789"
+
+
+def test_pagina_usa_a_chave_digitada_e_nao_mexe_na_cota(no_ar: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    recebidas: list[str | None] = []
+
+    def responder(pergunta: str, chave: str | None, **resto: Any) -> dict[str, Any]:
+        recebidas.append(chave)
+        return exemplos.carregar()["acidente"] | ({} if chave else {"restam": 0})
+
+    monkeypatch.setattr(servico, "responder", responder)
+    aberta = pagina()
+    aberta.chat_input[0].set_value("Grátis?").run()
+    terminar(aberta)
+    assert aberta.chat_input[0].disabled and aberta.expander[0].proto.expanded
+    aberta.text_input(key="chave").set_value(f" {DO_VISITANTE} ").run()
+    assert not aberta.chat_input[0].disabled and "Usa a sua chave" in legendas(aberta)
+    aberta.chat_input[0].set_value("Com a minha?").run()
+    terminar(aberta)
+    aberta.text_input(key="chave").set_value("").run()
+    assert recebidas == [None, DO_VISITANTE]
+    assert "Restam 0 de 5" in legendas(aberta) and aberta.chat_input[0].disabled
+
+
+def test_chave_errada_trava_o_envio_em_vez_de_usar_a_da_pagina(no_ar: None) -> None:
+    aberta = pagina()
+    aberta.text_input(key="chave").set_value("minha senha").run()
+    assert aberta.chat_input[0].disabled
+    assert "não parece ser da OpenAI" in aberta.error[0].value
+
+
+def test_falha_que_outra_chave_resolve_abre_o_campo(no_ar: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    def recusada() -> dict[str, Any]:
+        raise servico.PedeChave("As perguntas de hoje acabaram para todos os visitantes.")
+
+    monkeypatch.setattr(servico, "responder", falso(recusada))
+    aberta = pagina()
+    assert not aberta.expander[0].proto.expanded
+    aberta.chat_input[0].set_value("Qual é o prazo?").run()
+    assert "acabaram para todos" in tela(terminar(aberta))
+    assert aberta.expander[0].proto.expanded
+
+
+def test_chave_do_visitante_libera_a_pergunta_quando_a_pagina_nao_tem_chave(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    aberta = pagina()
+    assert aberta.chat_input[0].disabled
+    aberta.text_input(key="chave").set_value(DO_VISITANTE).run()
+    assert not aberta.chat_input[0].disabled
