@@ -166,7 +166,7 @@ Confirmada por Igor em 22/12/2026: quem não é técnico precisa fazer a própri
 **Aceite**
 
 - [x] Limite de 5 perguntas por visitante e 50 no total, por dia, com teste.
-- [ ] Limite rígido de gasto ligado na OpenAI.
+- [x] Limite rígido de gasto ligado na OpenAI.
 - [x] Com o banco fora do ar, as execuções gravadas continuam abrindo.
 
 ## Prazo
