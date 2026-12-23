@@ -588,3 +588,9 @@ Rodou em 22/12/2026, com o código do commit `97b1095`.
 - **O que não está confirmado:** se o Streamlit entrega o IP de quem visita. A documentação não diz como isso funciona na hospedagem gratuita. Sem o IP, o limite vale por aba aberta, e o teto do dia segura o gasto. O roteiro da PR testa isso.
 - **Limites conhecidos:** quem troca de rede ganha mais 5 perguntas. Quem divide a mesma rede divide as 5. O Supabase gratuito pausa depois de uma semana sem uso, e aí só os exemplos abrem.
 - **Custo dos testes:** 3 perguntas, cerca de US$ 0,005 pela média medida. O valor exato não ficou registrado, porque o modo público não grava as perguntas.
+
+### No ar em 23/12/2026
+
+- **O Streamlit não entregou um IP que sirva para reconhecer o visitante.** Duas janelas na mesma rede receberam 5 perguntas cada uma. Na prática, o limite de 5 vale por aba. **Decidido por Igor:** manter o limite de 5 como está. O teto de 50 por dia e o limite rígido de US$ 3 por mês na OpenAI seguram o gasto. O risco que sobra é uma pessoa sozinha usar as 50 do dia.
+- **Uma recusa indevida no ar.** Em "Contratei um funcionário que começa na segunda-feira. Até quando mando a admissão?", a página mostrou "Não encontrei no manual" e, abaixo, o prazo certo com a citação. Não aconteceu nas 39 respostas da prova final em que isso podia ocorrer. Nada foi ajustado: é um caso só, e mudar o assistente pede nova medição.
+- **Custo do teste no ar:** 2 perguntas, menos de US$ 0,01, sem registro do valor exato.
