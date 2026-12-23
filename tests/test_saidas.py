@@ -1,8 +1,10 @@
 """Terminal, API e página mostram o mesmo registro. Nada aqui usa a internet, a chave ou o banco."""
 
 import copy
+import sys
 import time
 from collections.abc import Callable
+from types import ModuleType
 from typing import Any
 
 import psycopg
@@ -10,6 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 from streamlit.testing.v1 import AppTest
 
+import assistente
 from assistente import exemplos, publico, servico
 from assistente.__main__ import mostrar_execucao
 from assistente.api import app
@@ -301,3 +304,24 @@ def test_chave_do_visitante_libera_a_pergunta_quando_a_pagina_nao_tem_chave(
     assert aberta.chat_input[0].disabled
     aberta.text_input(key="chave").set_value(DO_VISITANTE).run()
     assert not aberta.chat_input[0].disabled
+
+
+@pytest.mark.parametrize("sem_carimbo", [True, False])
+def test_arquivos_trocados_com_a_pagina_no_ar(monkeypatch: pytest.MonkeyPatch, sem_carimbo: bool) -> None:
+    """O Streamlit Cloud troca os arquivos sem reiniciar o Python, e o servico.py antigo fica na memória."""
+    monkeypatch.setenv("OPENAI_API_KEY", "falsa")
+    monkeypatch.delenv("DATABASE_URL_PUBLICO", raising=False)
+    monkeypatch.setenv("DATABASE_URL", "postgresql://ninguem@127.0.0.1:1/nada")
+    for nome in [n for n in sys.modules if n.split(".")[0] == "assistente"]:
+        monkeypatch.setitem(sys.modules, nome, sys.modules[nome])  # Volta ao normal no fim do teste.
+    antigo: Any = ModuleType("assistente.servico")
+    antigo.responder = lambda pergunta, versao, avisar, visitante: {}
+    monkeypatch.setitem(sys.modules, "assistente.servico", antigo)
+    monkeypatch.setattr(assistente, "servico", antigo)
+    if sem_carimbo:
+        monkeypatch.delattr(assistente, "em_dia", raising=False)
+    else:
+        monkeypatch.setattr(assistente, "_AO_CARREGAR", {}, raising=False)
+    aberta = pagina()
+    aberta.chat_input[0].set_value("E a jornada?").run()
+    assert "Não consegui falar com o banco" in tela(terminar(aberta))
