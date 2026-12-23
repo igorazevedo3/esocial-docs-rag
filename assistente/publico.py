@@ -17,6 +17,11 @@ from assistente.itens import Item, Linha, montar_itens
 
 POR_VISITANTE = 5
 POR_DIA = 50
+PROPRIAS_POR_VISITANTE = 20
+PROPRIAS_POR_DIA = 300
+"""Com a chave do visitante, a pergunta não gasta a da página. Este teto só protege o banco."""
+PROPRIA = "propria:"
+"""Vem antes do código do visitante na tabela `uso`, para separar as duas contas."""
 CHUNKING = "item"
 LOTE = 200
 TRAVA = 8_020_126
@@ -55,30 +60,39 @@ def identificar(ip: str | None, sessao: str) -> str:
     return hmac.new((endereco() or "").encode(), origem.encode(), hashlib.sha256).hexdigest()[:32]
 
 
-def reservar(conexao: banco.Conexao, visitante: str) -> tuple[int, int]:
+def reservar(conexao: banco.Conexao, visitante: str, propria: bool = False) -> tuple[int, int]:
     """Conta a pergunta antes de gastar. Devolve o número da reserva e quantas o visitante ainda tem.
+
+    A pergunta com a chave do visitante (`propria`) tem outra conta, e nunca ocupa o lugar de uma grátis.
 
     A trava faz duas perguntas simultâneas passarem uma de cada vez. O commit antes dela é necessário: com uma
     transação já aberta, ela só seria solta no fim da resposta.
     """
+    por_visitante, por_dia = (
+        (PROPRIAS_POR_VISITANTE, PROPRIAS_POR_DIA) if propria else (POR_VISITANTE, POR_DIA)
+    )
+    visitante = f"{PROPRIA}{visitante}" if propria else visitante
     conexao.commit()
     with conexao.transaction():
         conexao.execute("SELECT pg_advisory_xact_lock(%s)", (TRAVA,))
         conexao.execute("DELETE FROM uso WHERE criada_em <= now() - interval '24 hours'")
         contagem = conexao.execute(
-            "SELECT count(*), count(*) FILTER (WHERE visitante = %s AND NOT devolvida) FROM uso", (visitante,)
+            """SELECT count(*), count(*) FILTER (WHERE visitante = %s AND NOT devolvida)
+               FROM uso WHERE starts_with(visitante, %s) = %s""",
+            (visitante, PROPRIA, propria),
         ).fetchone()
         assert contagem is not None
         total, minhas = contagem
-        if minhas >= POR_VISITANTE:
-            raise LimiteAtingido(f"Você já fez as {POR_VISITANTE} perguntas que cabem em 24 horas.")
-        if total >= POR_DIA:
-            raise LimiteAtingido("As perguntas de hoje acabaram para todos os visitantes. Volte amanhã.")
+        seguir = "" if propria else " Para continuar agora, use a sua chave da OpenAI."
+        if minhas >= por_visitante:
+            raise LimiteAtingido(f"Você já fez as {por_visitante} perguntas que cabem em 24 horas.{seguir}")
+        if total >= por_dia:
+            raise LimiteAtingido(f"As perguntas de hoje acabaram para todos os visitantes.{seguir}")
         nova = conexao.execute(
             "INSERT INTO uso (visitante) VALUES (%s) RETURNING id", (visitante,)
         ).fetchone()
         assert nova is not None
-    return nova[0], POR_VISITANTE - minhas - 1
+    return nova[0], por_visitante - minhas - 1
 
 
 def devolver(conexao: banco.Conexao, reserva: int) -> None:

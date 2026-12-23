@@ -27,6 +27,7 @@ def cliente() -> OpenAI:
     return OpenAI(timeout=60, max_retries=4)
 
 
-def gerar(textos: list[str], modelo: str) -> list[list[float]]:
-    resposta = cliente().embeddings.create(model=modelo, input=textos)
+def gerar(textos: list[str], modelo: str, por: OpenAI | None = None) -> list[list[float]]:
+    """`por` é o cliente de quem paga. Sem ele, vale a chave do ambiente."""
+    resposta = (por or cliente()).embeddings.create(model=modelo, input=textos)
     return [x.embedding for x in sorted(resposta.data, key=lambda x: x.index)]

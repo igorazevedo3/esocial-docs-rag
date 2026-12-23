@@ -4,12 +4,14 @@ import json
 import os
 from collections.abc import Iterator
 from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Any, Protocol
 
 from assistente.fontes import PASTA
 
 ARQUIVO = PASTA / "execucoes.jsonl"
+_pausado = ContextVar("pausado", default=False)
 
 
 class Etapa(Protocol):
@@ -21,7 +23,19 @@ class _Nada:
         pass
 
 
+@contextmanager
+def pausado(sim: bool) -> Iterator[None]:
+    """Com a chave do visitante, a pergunta dele não vai para o Langfuse de quem publicou a página."""
+    antes = _pausado.set(sim)
+    try:
+        yield
+    finally:
+        _pausado.reset(antes)
+
+
 def ligado() -> bool:
+    if _pausado.get():
+        return False
     return bool(os.environ.get("LANGFUSE_PUBLIC_KEY") and os.environ.get("LANGFUSE_SECRET_KEY"))
 
 
