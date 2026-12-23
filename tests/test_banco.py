@@ -5,11 +5,14 @@ Pula quando não há banco na máquina. No CI, o banco é obrigatório.
 
 import os
 from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
+from types import SimpleNamespace
+from typing import Any
 
 import psycopg
 import pytest
 
-from assistente import banco
+from assistente import banco, publico, rastro, servico
 from assistente.busca import Buscador, IndiceIncompleto
 from assistente.embeddings import MODELO
 from assistente.indexar import indexar_itens
@@ -127,3 +130,101 @@ def test_reranker_reordena_e_guarda_a_posicao_da_fusao(conexao: banco.Conexao) -
     assert com[0].trecho.texto == "2. Jornada e multa."
     assert (com[0].posicao, com[0].fusao) == (1, 2)
     assert {"embedding", "busca", "preparo", "reranker"} <= set(buscador.tempos)
+
+
+# --- página pública
+
+
+def endereco_do_teste() -> str:
+    return f"{os.environ.get('DATABASE_URL', banco.ENDERECO)}?options=-csearch_path%3Dteste%2Cpublic"
+
+
+@pytest.fixture
+def aberto_ao_publico(conexao: banco.Conexao, monkeypatch: pytest.MonkeyPatch) -> banco.Conexao:
+    conexao.execute(publico.TABELAS)
+    conexao.commit()
+    monkeypatch.setenv("OPENAI_API_KEY", "falsa")
+    monkeypatch.setenv("DATABASE_URL_PUBLICO", endereco_do_teste())
+    monkeypatch.setattr(rastro, "gravar", lambda *a: pytest.fail("gravou a pergunta do visitante"))
+    return conexao
+
+
+def test_visitante_tem_cinco_perguntas_e_a_falha_nao_desconta(aberto_ao_publico: banco.Conexao) -> None:
+    primeira, restam = publico.reservar(aberto_ao_publico, "ana")
+    assert restam == 4
+    publico.devolver(aberto_ao_publico, primeira)
+    assert [publico.reservar(aberto_ao_publico, "ana")[1] for _ in range(5)] == [4, 3, 2, 1, 0]
+    with pytest.raises(publico.LimiteAtingido, match="Você já fez as 5"):
+        publico.reservar(aberto_ao_publico, "ana")
+    assert publico.reservar(aberto_ao_publico, "bia")[1] == 4
+    aberto_ao_publico.execute("UPDATE uso SET criada_em = now() - interval '25 hours'")
+    assert publico.reservar(aberto_ao_publico, "ana")[1] == 4
+    assert aberto_ao_publico.execute("SELECT count(*) FROM uso").fetchone() == (1,)
+
+
+def test_teto_do_dia_vale_com_perguntas_simultaneas_e_conta_as_falhas(
+    aberto_ao_publico: banco.Conexao, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(publico, "POR_DIA", 6)
+    publico.devolver(aberto_ao_publico, publico.reservar(aberto_ao_publico, "falhou")[0])
+
+    def tentar(n: int) -> bool:
+        with banco.conectar(endereco_do_teste()) as outra:
+            try:
+                publico.reservar(outra, f"visitante {n}")
+            except publico.LimiteAtingido:
+                return False
+            return True
+
+    with ThreadPoolExecutor(8) as juntas:
+        assert sum(juntas.map(tentar, range(12))) == 5
+
+
+def test_a_reserva_vale_antes_de_a_resposta_terminar(aberto_ao_publico: banco.Conexao) -> None:
+    """Senão, quem perguntasse durante uma resposta passaria do limite ou ficaria esperando por ela."""
+    with banco.conectar(endereco_do_teste()) as respondendo:
+        publico.reservar(respondendo, "ana")
+        aberto_ao_publico.execute("SET lock_timeout = '2s'")
+        assert publico.reservar(aberto_ao_publico, "ana")[1] == 3
+
+
+@pytest.mark.parametrize(
+    ("erro", "descontada"), [(None, True), (servico.CANCELADA, True), ("O modelo não respondeu.", False)]
+)
+def test_servico_publico_conta_a_pergunta(
+    aberto_ao_publico: banco.Conexao, monkeypatch: pytest.MonkeyPatch, erro: str | None, descontada: bool
+) -> None:
+    execucao = SimpleNamespace(erro=erro, para_gravar=lambda: {"erro": erro})
+    falso: Any = lambda *a: SimpleNamespace(perguntar=lambda *b: execucao)  # noqa: E731
+    monkeypatch.setattr(servico, "Assistente", falso)
+    if descontada:
+        assert servico.responder("Qual é o prazo?", visitante="ana") == {"erro": erro, "restam": 4}
+    else:
+        with pytest.raises(servico.Indisponivel, match="não contou no seu limite"):
+            servico.responder("Qual é o prazo?", visitante="ana")
+    assert publico.reservar(aberto_ao_publico, "ana")[1] == (3 if descontada else 4)
+
+
+def test_publicar_copia_o_indice_e_o_manual_sem_gerar_vetores(conexao: banco.Conexao) -> None:
+    linhas = [Linha(5, "S-2206 – Alteração", 17), Linha(5, "Conceito: a jornada muda.", 9)]
+    with pytest.raises(IndiceIncompleto, match="incompleto"):
+        publico.publicar(conexao, conexao, {"a": linhas})
+    indexar_itens(conexao, montar_itens(linhas, "a"), gerar_falso)
+    conexao.commit()
+    pagas = len(chamadas)
+    with psycopg.connect(endereco_do_teste(), autocommit=True) as admin:
+        admin.execute("DROP SCHEMA IF EXISTS teste_publico CASCADE")
+        admin.execute("CREATE SCHEMA teste_publico")
+        try:
+            remoto = endereco_do_teste().replace("teste%2C", "teste_publico%2C")
+            with banco.conectar(remoto) as destino:
+                for _ in range(2):
+                    publico.publicar(conexao, destino, {"a": linhas})
+                assert banco.ler_trechos(destino, "a", "item") == banco.ler_trechos(conexao, "a", "item")
+                assert not banco.sem_vetor(destino, "a", "item", MODELO)
+                assert publico.ler_itens(destino, "a") == montar_itens(linhas, "a")
+                achados = Buscador(destino, "a", "item", gerar_falso).buscar("jornada", "vetorial")
+                assert achados[0].vetorial == 1
+        finally:
+            admin.execute("DROP SCHEMA teste_publico CASCADE")
+    assert len(chamadas) == pagas + 1  # só a pergunta da busca

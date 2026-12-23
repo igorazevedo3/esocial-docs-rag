@@ -576,3 +576,15 @@ Rodou em 22/12/2026, com o código do commit `97b1095`.
 - **Limites:** a versão atual não rodou nas 6 perguntas novas, e a comparação com ela usa rodadas de outro momento.
 - **O que fica:** as perguntas, os resultados e o conserto da nota. As três instruções voltaram ao que eram. A versão testada está no commit `97b1095`.
 - **Custo:** US$ 0,45, com teto de US$ 0,55.
+
+## Onda 8: pergunta ao vivo, como versão de teste
+
+- **Decidido por Igor em 22/12/2026:** abrir a pergunta ao vivo com o assistente atual. **Em vez de:** manter só os exemplos gravados. **Por quê:** quem tem a dúvida precisa poder perguntar. **É uma exceção à trava da prova final:** o erro grave ainda pode aparecer. Por isso, o projeto continua como estudo de caso, e a tela mostra o resultado da prova antes da primeira pergunta.
+- **Limite:** 5 perguntas por visitante e 50 no total, em 24 horas. A pergunta é contada antes de gastar. A que falha não desconta do visitante, mas fica no total. A cancelada desconta, porque já gastou.
+- **Uma variável liga o banco público e o limite.** Em vez de uma opção separada para o limite, que alguém poderia esquecer. Sem ela, a página publicada não acha banco nenhum e não gasta.
+- **O texto do manual vai para o banco.** Em vez de baixar e ler os dois PDFs sempre que a página acorda. Só o assistente acessa esse banco.
+- **Usuário próprio no Supabase do Metric Investigator.** Em vez da senha principal. O teste em um banco simulado confirmou que ele não lê tabelas de fora do espaço dele.
+- **Privacidade:** a página pública não grava a pergunta nem o IP. O código do visitante sai do IP com um segredo, e some depois de 24 horas, quando chega a pergunta seguinte.
+- **O que não está confirmado:** se o Streamlit entrega o IP de quem visita. A documentação não diz como isso funciona na hospedagem gratuita. Sem o IP, o limite vale por aba aberta, e o teto do dia segura o gasto. O roteiro da PR testa isso.
+- **Limites conhecidos:** quem troca de rede ganha mais 5 perguntas. Quem divide a mesma rede divide as 5. O Supabase gratuito pausa depois de uma semana sem uso, e aí só os exemplos abrem.
+- **Custo dos testes:** 3 perguntas, cerca de US$ 0,005 pela média medida. O valor exato não ficou registrado, porque o modo público não grava as perguntas.

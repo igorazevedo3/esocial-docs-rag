@@ -12,7 +12,7 @@
 
 ![An answer with the quoted sentence, and technical mode showing where the search ranked each passage](docs/imagens/resposta.png)
 
-The page opens with recorded examples. Live questions are not on yet. If nobody has visited it for 12 hours, it asks you to wake it up with one click.
+The page opens with recorded examples. Live questions are open as a **test version**: 5 per visitor and 50 in total every 24 hours. If nobody has visited it for 12 hours, it asks you to wake it up with one click.
 
 The page, the code, the docs and the pull requests are in Portuguese, like the manual.
 
@@ -101,6 +101,7 @@ I defined the product, made the decisions and directed a coding agent. It wrote 
 | **6. Page and API** | Built from a prototype I approved first | [PR 7](https://github.com/igorazevedo3/esocial-docs-rag/pull/7) |
 | **7. Everyday words** | A first fix missed its bar and was not adopted. A new search passed | [PR 8](https://github.com/igorazevedo3/esocial-docs-rag/pull/8), [PR 9](https://github.com/igorazevedo3/esocial-docs-rag/pull/9) |
 | **8. Final test** | The held-back questions ran once. The bar was missed, and the project became a case study | [Decision log](docs/decisoes.md) |
+| **9. Live questions** | A fix for the error that blocked the release missed its bar. Live questions opened anyway, as a test, with a warning and a limit | [PR 12](https://github.com/igorazevedo3/esocial-docs-rag/pull/12), [Decision log](docs/decisoes.md) |
 
 ### The decisions that shaped the product
 
@@ -110,6 +111,7 @@ I defined the product, made the decisions and directed a coding agent. It wrote 
 | Keeping the approval rule when a fix missed it by one question | An exception, as the coding agent recommended | A rule that bends after the result proves nothing |
 | Locks besides averages: invented answers and serious citation errors block the release | Only an average score | One confident wrong answer can cost more than a refusal |
 | Improving the search before the final test | Publishing with targets missed | Two targets were below the bar |
+| Opening live questions as a test, with the exam result on screen | Keeping only recorded examples | People with a question need to be able to ask it, knowing the answer can be wrong |
 | Publishing as a case study | Lowering the bar after the result | The bar exists for this moment |
 
 ### What went wrong and changed the path
@@ -137,7 +139,9 @@ docker compose up       # downloads the manual, starts the database and indexes
 - **API:** http://localhost:8010/docs
 - **Terminal:** `docker compose run --rm app perguntar "Até quando comunico um acidente de trabalho?"`
 
-**Privacy:** questions are sent to OpenAI. Do not include personal data.
+**Privacy:** questions are sent to OpenAI. Do not include personal data. The public page stores neither the question nor the IP address. It keeps only a visitor code, used for the limit and deleted after 24 hours, when the next question arrives.
+
+**To publish your own copy:** follow part 2 of [.env.example](.env.example), in Portuguese. It prepares Supabase, copies the index and turns the question limit on.
 
 ## Stack
 
@@ -148,6 +152,7 @@ docker compose up       # downloads the manual, starts the database and indexes
 | Reading the PDF | pdfplumber |
 | Page and API | Streamlit, FastAPI |
 | Evals | LLM judge `gpt-6.1-terra`, Ragas, human review |
+| Hosting | Streamlit Community Cloud, Supabase |
 | Observability | Langfuse, optional |
 
 ```text
@@ -155,7 +160,7 @@ assistente/  reading, search, answer, API and recorded examples
 pagina.py    the page
 evals/       questions, scores and results
 docs/        design, specification, plan and decisions
-scripts/     verify.sh: lint, types and tests, without calling the LLM
+scripts/     verify.sh: lint, types and tests, without calling the LLM. supabase.sql: prepares the public database
 ```
 
 ## Limitations

@@ -163,7 +163,7 @@ O Hugging Face Spaces, alternativa natural, agora [pede plano pago](https://hugg
 
 As camadas 1 e 2 reaproveitam a lógica de `limites.py` do Metric Investigator.
 
-**Riscos do Supabase:** o [plano gratuito](https://supabase.com/pricing) pausa o projeto após uma semana sem uso e permite dois projetos ativos. Dá para usar o mesmo projeto do Metric Investigator, em um schema separado. Os vetores ocupam cerca de 16 MB dos 500 MB gratuitos.
+**Riscos do Supabase:** o [plano gratuito](https://supabase.com/pricing) pausa o projeto após uma semana sem uso e permite dois projetos ativos. Dá para usar o mesmo projeto do Metric Investigator, em um schema separado. O índice publicado, com os vetores maiores da onda 6c, ocupa cerca de 60 MB dos 500 MB gratuitos (medido em 22/12/2026).
 
 ### Dois modos no clone
 

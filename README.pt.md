@@ -12,7 +12,7 @@
 
 ![Uma resposta com a frase citada, e o modo técnico mostrando a posição de cada trecho na busca](docs/imagens/resposta.png)
 
-A página abre com exemplos gravados. A pergunta ao vivo ainda não está ligada. Se ninguém a visitou nas últimas 12 horas, ela pede um clique para acordar.
+A página abre com exemplos gravados. A pergunta ao vivo está aberta como **versão de teste**: 5 por visitante e 50 no total a cada 24 horas. Se ninguém a visitou nas últimas 12 horas, ela pede um clique para acordar.
 
 ## Como funciona
 
@@ -99,6 +99,7 @@ Eu defini o produto, tomei as decisões e dirigi um agente de código. Ele escre
 | **6. Página e API** | Feitas a partir de um protótipo que aprovei antes | [PR 7](https://github.com/igorazevedo3/esocial-docs-rag/pull/7) |
 | **7. Palavras do dia a dia** | A primeira correção não atingiu a regra e ficou de fora. Uma busca nova passou | [PR 8](https://github.com/igorazevedo3/esocial-docs-rag/pull/8), [PR 9](https://github.com/igorazevedo3/esocial-docs-rag/pull/9) |
 | **8. Prova final** | As reservadas rodaram uma vez. A meta não foi atingida, e o projeto virou estudo de caso | [Decisões](docs/decisoes.md) |
+| **9. Pergunta ao vivo** | Uma correção para o erro que bloqueou o lançamento não atingiu a regra. A pergunta abriu mesmo assim, como teste, com aviso e limite | [PR 12](https://github.com/igorazevedo3/esocial-docs-rag/pull/12), [Decisões](docs/decisoes.md) |
 
 ### As decisões que moldaram o produto
 
@@ -108,6 +109,7 @@ Eu defini o produto, tomei as decisões e dirigi um agente de código. Ele escre
 | Manter a regra de aprovação quando uma correção ficou a uma pergunta dela | Uma exceção, que o agente de código recomendou | Uma regra que cede depois do resultado não prova nada |
 | Travas além das médias: resposta inventada e citação grave bloqueiam o lançamento | Só uma nota média | Uma resposta errada e confiante pode custar mais que uma recusa |
 | Melhorar a busca antes da prova final | Publicar com metas não atingidas | Duas metas estavam abaixo |
+| Abrir a pergunta ao vivo como teste, com o resultado da prova na tela | Deixar só exemplos gravados | Quem tem a dúvida precisa poder perguntar, sabendo que a resposta pode errar |
 | Publicar como estudo de caso | Baixar a meta depois do resultado | A meta existe para este momento |
 
 ### O que deu errado e mudou o caminho
@@ -153,7 +155,9 @@ uv run --env-file .env streamlit run pagina.py
 ./scripts/verify.sh
 ```
 
-**Privacidade:** as perguntas vão para a OpenAI. Não inclua dados pessoais.
+**Privacidade:** as perguntas vão para a OpenAI. Não inclua dados pessoais. A página pública não grava a pergunta nem o IP: guarda só um código do visitante, usado no limite e apagado depois de 24 horas, quando chega a pergunta seguinte.
+
+**Para publicar a sua cópia:** siga a parte 2 do [.env.example](.env.example). Ela prepara o Supabase, copia o índice e liga o limite de perguntas.
 
 ## Tecnologias
 
@@ -164,6 +168,7 @@ uv run --env-file .env streamlit run pagina.py
 | Leitura do PDF | pdfplumber |
 | Página e API | Streamlit, FastAPI |
 | Avaliação | Juiz `gpt-6.1-terra`, Ragas, conferência humana |
+| Hospedagem | Streamlit Community Cloud, Supabase |
 | Observabilidade | Langfuse, opcional |
 
 ```text
@@ -171,7 +176,7 @@ assistente/  leitura, busca, resposta, API e exemplos gravados
 pagina.py    a página
 evals/       perguntas, notas e resultados
 docs/        desenho, especificação, plano e decisões
-scripts/     verify.sh: estilo, tipos e testes, sem chamar o LLM
+scripts/     verify.sh: estilo, tipos e testes, sem chamar o LLM. supabase.sql: prepara o banco público
 ```
 
 ## Limitações
