@@ -226,6 +226,10 @@ scripts/     verify.sh: estilo, tipos e testes, sem chamar o LLM. supabase.sql: 
 - **Às vezes omite um dos fatos pedidos.** Três perguntas falharam nas duas rodadas por isso.
 - **Testado só no Chrome.** Ainda não foi testado com usuários.
 
+## Contribuir
+
+Forks e pull requests são bem-vindos: veja o [CONTRIBUTING.md](CONTRIBUTING.md#como-contribuir). Para avisar de um problema de segurança em particular, veja o [SECURITY.md](SECURITY.md#segurança).
+
 ## Licença
 
 Código sob [MIT](LICENSE). O nome e o logo da IAMV Consulting não entram na licença: troque na sua cópia.

@@ -210,6 +210,10 @@ scripts/     verify.sh: lint, types and tests, without calling the LLM. supabase
 - **It sometimes leaves out one of the facts asked for.** Three questions failed in both rounds for this reason.
 - **Tested only in Chrome.** It has not been tested with users yet.
 
+## Contributing
+
+Forks and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem in private, see [SECURITY.md](SECURITY.md).
+
 ## License
 
 Code under [MIT](LICENSE). The IAMV Consulting name and logo are not included: replace them in your copy.
