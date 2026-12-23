@@ -52,6 +52,8 @@ ESTILO = """<style>
 [data-testid="stBottomBlockContainer"]{max-width:924px!important;padding-top:12px!important;
 padding-bottom:12px!important}
 [data-testid="stChatInputSubmitButton"]:not(:disabled){background:#F48A3E;color:#14284C}
+/* Sem o botão de mostrar a senha: o Tab parava nele, e o Streamlit não registrava a chave. */
+.st-key-chave button{display:none}
 .st-key-topo h1,.r h3{font-family:Montserrat,sans-serif}
 .st-key-topo label>div:first-of-type{background:#5A6E94}
 .st-key-topo label:has(input:checked)>div:first-of-type{background:#C2601A}

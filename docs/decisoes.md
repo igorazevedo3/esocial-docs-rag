@@ -613,3 +613,10 @@ Rodou em 22/12/2026, com o código do commit `97b1095`.
 - **Causa:** a hospedagem trocou os arquivos sem reiniciar o Python. O `demo.py` novo chamou o `servico.py` antigo, que ainda estava na memória e não conhecia o parâmetro `chave`. O mesmo erro apareceu na cópia local, trocando os arquivos com o processo ligado e sem ninguém na página. O log da hospedagem não foi consultado.
 - **Correção:** o `pagina.py` compara a data dos arquivos do assistente com a de quando foram carregados. Se mudou, carrega de novo. Em vez de depender de alguém reiniciar o app a cada merge.
 - **Por que os testes não pegaram:** todos começavam com o processo limpo. Agora um deles troca o código com a página no ar.
+
+### Chave ignorada depois do Tab, em 23/12/2026
+
+- **O que aconteceu:** quem colava a chave e apertava Tab continuava na cota grátis. O Tab parava no botão de mostrar a senha, dentro do campo, e o Streamlit só registra o texto quando a pessoa sai dele.
+- **Correção:** o botão saiu da tela. Agora Tab, Enter e clique fora registram a chave. Quem quiser conferir a chave precisa colar de novo.
+- **Sem teste automático:** o simulador do Streamlit não tem teclado nem foco. Conferido no Chrome, contra a versão anterior.
+- **`pillow` 13.0.0, alerta médio:** ainda não há versão corrigida. A falha está no `ImageMath`, que nem o projeto nem as bibliotecas instaladas usam. O alerta fica aberto até sair a correção.
