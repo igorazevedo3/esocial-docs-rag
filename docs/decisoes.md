@@ -594,3 +594,14 @@ Rodou em 22/12/2026, com o código do commit `97b1095`.
 - **O Streamlit não entregou um IP que sirva para reconhecer o visitante.** Duas janelas na mesma rede receberam 5 perguntas cada uma. Na prática, o limite de 5 vale por aba. **Decidido por Igor:** manter o limite de 5 como está. O teto de 50 por dia e o limite rígido de US$ 3 por mês na OpenAI seguram o gasto. O risco que sobra é uma pessoa sozinha usar as 50 do dia.
 - **Uma recusa indevida no ar.** Em "Contratei um funcionário que começa na segunda-feira. Até quando mando a admissão?", a página mostrou "Não encontrei no manual" e, abaixo, o prazo certo com a citação. Não aconteceu nas 39 respostas da prova final em que isso podia ocorrer. Nada foi ajustado: é um caso só, e mudar o assistente pede nova medição.
 - **Custo do teste no ar:** 2 perguntas, menos de US$ 0,01, sem registro do valor exato.
+
+## Onda 9: página do case e chave do visitante
+
+- **Decidido por Igor em 23/12/2026:** o endereço principal abre em uma página que apresenta o case, e a conversa vai para `/demo`. A cota grátis continua igual, e depois dela a pessoa pode usar a própria chave da OpenAI. A marca é a da IAMV, igual nos quatro cases.
+- **O assistente não mudou.** Instruções, busca e modelos são os mesmos da prova final. Por isso, não houve nova medição.
+- **Uma pergunta usa uma chave só.** Em vez de tentar a da página quando a do visitante falha. Uma chave com formato errado também trava o envio, para ninguém gastar a da página achando que usa a sua.
+- **O erro da OpenAI é trocado pelo tipo da falha.** A mensagem original repete parte da chave, e iria para o log.
+- **Com a chave do visitante, o Langfuse fica desligado.** A pergunta é paga por ele, e não por quem publicou a página.
+- **Conta separada, sem mudar a tabela.** O código do visitante ganha o prefixo `propria:` na tabela `uso`. São 20 perguntas por visitante e 300 no total, em 24 horas. É uma estimativa, só para proteger o banco gratuito.
+- **A chave fica na memória do servidor enquanto a sessão existe.** É como o Streamlit funciona: o que se digita vai para o servidor. A tela pede uma chave com validade e limite de gasto.
+- **Custo dos testes:** zero. A OpenAI foi simulada em um servidor local. Falta testar com uma chave de verdade.
