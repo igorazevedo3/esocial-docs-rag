@@ -598,6 +598,7 @@ Rodou em 22/12/2026, com o código do commit `97b1095`.
 ## Onda 9: página do case e chave do visitante
 
 - **Decidido por Igor em 23/12/2026:** o endereço principal abre em uma página que apresenta o case, e a conversa vai para `/demo`. A cota grátis continua igual, e depois dela a pessoa pode usar a própria chave da OpenAI. A marca é a da IAMV, igual nos quatro cases.
+- **Como a página conta o resultado, decidido por Igor em 23/12/2026:** a prova final não invalida a solução. É um alerta para continuar melhorando, com evals ao longo do tempo. A nota, a meta e os erros graves continuam na tela.
 - **O assistente não mudou.** Instruções, busca e modelos são os mesmos da prova final. Por isso, não houve nova medição.
 - **Uma pergunta usa uma chave só.** Em vez de tentar a da página quando a do visitante falha. Uma chave com formato errado também trava o envio, para ninguém gastar a da página achando que usa a sua.
 - **O erro da OpenAI é trocado pelo tipo da falha.** A mensagem original repete parte da chave, e iria para o log.

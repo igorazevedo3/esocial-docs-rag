@@ -68,18 +68,21 @@ PT = Textos(
         "O assistente busca no manual, escreve a resposta e cita a frase. O código confere se a frase "
         "existe, e uma segunda leitura confere se ela sustenta a resposta. Sem evidência, ele recusa.",
     ),
-    resultado="Na prova final, acertou 38 de 48 respostas. A meta era 39, e ele não foi lançado.",
+    resultado="Na prova final, acertou 38 de 48 respostas. A meta era 39, e os evals mostram o que melhorar.",
     numeros=(
         ("38/48", "respostas certas, em 16 perguntas guardadas até o fim"),
         ("0 de 39", "recusas indevidas, quando o manual tinha a resposta"),
-        ("2", "citações com erro grave. Uma já bastava para impedir o lançamento"),
+        ("2", "citações com erro grave, o primeiro ponto a melhorar"),
         ("US$ 0,0012", "por pergunta, com tempo mediano de 7\u00a0s"),
     ),
     limites=(
-        "O que esses números não dizem",
-        "São só 16 perguntas, feitas três vezes cada. Nos dois erros graves, o assistente tratou um caso "
-        "particular como regra geral. Por isso, a pergunta ao vivo é uma versão de teste: confira a página "
-        "do manual antes de agir.",
+        "Como ler esse resultado",
+        "Ele não invalida a solução. É um alerta para continuar melhorando, com evals ao longo do tempo. Nos "
+        "dois erros graves, o assistente tratou um caso particular como regra geral. A primeira correção já "
+        "foi medida e ficou de fora, porque passou a recusar perguntas que deveria responder. São só 16 "
+        "perguntas, feitas três vezes cada. Por enquanto, a pergunta ao vivo é uma versão de teste: "
+        "confira a "
+        "página do manual antes de agir.",
     ),
     metodo="Ver o método e as notas",
     avaliar="Como avaliar",
@@ -150,18 +153,22 @@ EN = Textos(
         "sentence exists, and a second reading checks that it supports the answer. Without evidence, it "
         "refuses.",
     ),
-    resultado="In the final test, it got 38 of 48 answers right. The bar was 39, and it was not released.",
+    resultado="In the final test, it got 38 of 48 answers right. The bar was 39, and evals "
+    "show what to improve.",
     numeros=(
         ("38/48", "right answers, on 16 questions held back until the end"),
         ("0 of 39", "wrongful refusals, when the manual had the answer"),
-        ("2", "serious citation errors. One was enough to block the release"),
+        ("2", "serious citation errors, the first thing to improve"),
         ("US$0.0012", "per question, with a median time of 7\u00a0s"),
     ),
     limites=(
-        "What these numbers do not say",
-        "There are only 16 questions, asked three times each. In both serious errors, the assistant treated "
-        "a special case as a general rule. That is why live questions are a test version: check the manual "
-        "page before acting.",
+        "How to read this result",
+        "It does not invalidate the solution. It is a warning to keep improving, with evals over time. "
+        "In both "
+        "serious errors, the assistant treated a special case as a general rule. The first fix was measured "
+        "and left out, because it started refusing questions it should answer. There are only 16 questions, "
+        "asked three times each. For now, live questions are a test version: check the manual page before "
+        "acting.",
     ),
     metodo="See the method and the scores (in Portuguese)",
     avaliar="How to review",
