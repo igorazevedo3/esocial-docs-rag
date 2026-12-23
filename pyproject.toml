@@ -48,7 +48,7 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.mypy]
 strict = true
-files = ["assistente", "evals", "pagina.py"]
+files = ["assistente", "evals", "pagina.py", "case.py", "demo.py"]
 
 [[tool.mypy.overrides]]
 module = ["pdfplumber.*", "yaml.*", "bm25s.*", "Stemmer.*", "fastembed.*", "tiktoken.*", "ragas.*"]

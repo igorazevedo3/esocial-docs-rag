@@ -3,5 +3,7 @@
 !uv.lock
 !assistente
 !pagina.py
+!case.py
+!demo.py
 !.streamlit/config.toml
 **/__pycache__
