@@ -606,3 +606,10 @@ Rodou em 22/12/2026, com o código do commit `97b1095`.
 - **Conta separada, sem mudar a tabela.** O código do visitante ganha o prefixo `propria:` na tabela `uso`. São 20 perguntas por visitante e 300 no total, em 24 horas. É uma estimativa, só para proteger o banco gratuito.
 - **A chave fica na memória do servidor enquanto a sessão existe.** É como o Streamlit funciona: o que se digita vai para o servidor. A tela pede uma chave com validade e limite de gasto.
 - **Custo dos testes:** zero. A OpenAI foi simulada em um servidor local. Falta testar com uma chave de verdade.
+
+### Falha no ar em 23/12/2026
+
+- **O que aconteceu:** depois do merge da PR 15, toda pergunta ao vivo falhava com "Algo falhou aqui", na cota grátis e com a chave do visitante. Os exemplos gravados abriam.
+- **Causa:** a hospedagem trocou os arquivos sem reiniciar o Python. O `demo.py` novo chamou o `servico.py` antigo, que ainda estava na memória e não conhecia o parâmetro `chave`. O mesmo erro apareceu na cópia local, trocando os arquivos com o processo ligado e sem ninguém na página. O log da hospedagem não foi consultado.
+- **Correção:** o `pagina.py` compara a data dos arquivos do assistente com a de quando foram carregados. Se mudou, carrega de novo. Em vez de depender de alguém reiniciar o app a cada merge.
+- **Por que os testes não pegaram:** todos começavam com o processo limpo. Agora um deles troca o código com a página no ar.
