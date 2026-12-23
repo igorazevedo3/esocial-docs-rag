@@ -48,7 +48,8 @@ O_QUE_FAZER = (
 )
 ESTILO = """<style>
 .stMainBlockContainer{max-width:924px;padding-top:0;padding-bottom:2rem}
-.stAppHeader{background:transparent}
+/* A hospedagem põe uma barra (Fork, GitHub, menu) por cima do topo, e ela engole os cliques. */
+.stAppHeader{display:none}
 [data-testid="stBottomBlockContainer"]{max-width:924px!important;padding-top:12px!important;
 padding-bottom:12px!important}
 [data-testid="stChatInputSubmitButton"]:not(:disabled){background:#F48A3E;color:#14284C}
